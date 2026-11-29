@@ -115,10 +115,10 @@
     '<div class="intro"><p>Shows, gigs, family days and events across Flintshire, Wrexham, Chester and North Wales.</p><span class="dt">' +
     LONG_DAY[today.getDay()] + ' ' + today.getDate() + ' ' + LONG_MON[today.getMonth()] + ' ' + YR + '</span></div>' +
     '<div class="feat" id="dwh-feat"></div>' +
-    '<nav class="ql" aria-label="Quick links">' +
+    '<div class="ql" role="group" aria-label="Quick links">' +
     '<button type="button" data-ql="weekend">This weekend</button><button type="button" data-ql="free">Free</button>' +
     '<button type="button" data-ql="xmas">Christmas</button><button type="button" data-ql="family">Family</button>' +
-    '<button type="button" data-ql="access">Accessible performances</button><button type="button" data-ql="cinema">Cinema</button></nav>' +
+    '<button type="button" data-ql="access">Accessible performances</button><button type="button" data-ql="cinema">Cinema</button></div>' +
     '<div class="cols"><section aria-label="Coming up" id="dwh-list">' +
     '<h2 class="sec">Coming up</h2><p class="hint">Choose a date, an area or a type of event.</p>' +
     '<div class="f" role="group" aria-label="When"><button type="button" data-when="all" aria-pressed="true">All dates</button>' +

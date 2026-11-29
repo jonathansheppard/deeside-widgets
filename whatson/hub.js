@@ -145,10 +145,11 @@
 
   function featured(feat) {
     var pool = all.filter(function (e) { return e.category !== 'cinema' && e.image && e.status !== 'Sold out'; });
+    var auto = pool.filter(function (e) { return e.category === 'performance' && !e.free && e.price_from; });
     var pick = [];
     (feat.ids || []).forEach(function (id) { var e = pool.filter(function (x) { return x.id === id; })[0]; if (e) pick.push(e); });
     var soon = new Date(today); soon.setDate(soon.getDate() + 45);
-    pool.filter(function (e) { return d(up(e)[0]) <= soon; })
+    auto.filter(function (e) { return d(up(e)[0]) <= soon; })
       .sort(function (a, b) { return (b.dates || []).length - (a.dates || []).length; })
       .forEach(function (e) { if (pick.length < 3 && pick.indexOf(e) < 0 && !pick.some(function (p) { return p.venue.split(' (')[0] === e.venue.split(' (')[0]; })) pick.push(e); });
     if (!pick.length) return '';

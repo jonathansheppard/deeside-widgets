@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send us your event | Deeside.com Things to do</title>
+<meta name="description" content="Tell Deeside.com about your event: send a flyer or fill in the details.">
+<style>
+:root{--ink:#1d1f1c;--muted:#5d6458;--line:#d9d6e4;--p:#5b33d6;--pd:#3f1fa8;--pale:#f4f1fc;--err:#b3261e}
+*{box-sizing:border-box}
+html,body{background:transparent}body{margin:0;font-family:"Open Sans",-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.5}
+a{color:var(--pd)}
+main{padding:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px;margin-bottom:18px}
+.card h2{font-size:20px;margin:0 0 4px}
+.card .lead{color:var(--muted);margin:0 0 16px;font-size:15px}
+.step{display:block;color:var(--p);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+label{display:block;font-weight:600;margin:14px 0 4px;font-size:15px}
+label .opt{font-weight:400;color:var(--muted);font-size:13px}
+.hint{color:var(--muted);font-size:13px;margin:2px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1px solid #c4bfd4;border-radius:4px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9bcf3;border-color:var(--p)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row,.row3,.routes{grid-template-columns:1fr}}
+.route{border:2px solid var(--line);border-radius:4px;padding:14px;cursor:pointer;display:block;margin:0;font-weight:400}
+.route input{margin-right:6px;accent-color:var(--p)}
+.route strong{font-size:16px}
+.route p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.route.on{border-color:var(--p);background:var(--pale)}
+.drop{border:2px dashed #c4bfd4;border-radius:4px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;margin-top:14px}
+.drop.on{border-color:var(--p);background:var(--pale)}
+.drop b{color:var(--ink)}
+.file{border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-top:12px;position:relative;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}
+@media(max-width:480px){.file{grid-template-columns:1fr}}
+.file img{width:110px;height:140px;object-fit:cover;border-radius:2px;background:#eee}
+.file .pdf{width:110px;height:140px;display:flex;align-items:center;justify-content:center;background:var(--pale);color:var(--pd);font-weight:700;border:1px solid var(--line)}
+.file label:first-of-type{margin-top:0}
+.meta{font-size:12px;color:var(--muted);margin-top:4px}
+.rm{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--err);cursor:pointer;font-size:13px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
+.check input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--p)}
+.inl{display:flex;gap:8px;align-items:center;font-weight:400}
+.inl input{width:18px;height:18px;accent-color:var(--p)}
+.freecell{display:flex;align-items:flex-end;padding-bottom:10px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.send{background:var(--p);color:#fff;border:0;border-radius:4px;padding:14px 26px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.send:hover{background:var(--pd)}
+.send:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:14px;padding:12px 14px;border-radius:4px;display:none}
+.msg.err{display:block;background:#fdecea;color:var(--err)}
+.done{text-align:center;padding:40px 22px}
+.done h2{font-size:26px}
+form.flyer .only-details{display:none}
+form.details .only-flyer{display:none}
+.optnote{display:none;color:var(--muted);font-size:14px;margin:0 0 6px}
+form.flyer .optnote{display:block}
+</style>
+</head>
+<body>
+<main id="wrap">
+<form id="f" class="flyer" novalidate>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label></div>
+
+<div class="card">
+<span class="step">Step 1</span>
+<h2>How would you like to send it?</h2>
+<p class="lead">Fairs, gigs, club nights, coffee mornings, walks, talks, sport and shows. We read every one before it goes on the site.</p>
+<div class="routes">
+<label class="route on"><input type="radio" name="route" value="flyer" checked><strong>Send a flyer or poster</strong><p>A photo or PDF of your flyer is all we need. We'll read the details off it.</p></label>
+<label class="route"><input type="radio" name="route" value="details"><strong>Fill in the details</strong><p>No flyer? Tell us the what, when and where.</p></label>
+</div>
+<div class="only-flyer">
+<div class="drop" id="drop" tabindex="0" role="button"><b>Tap to choose your flyer</b>, or drag it here<br><small>JPEG, PNG, WebP or PDF. Photos are resized on your device before sending.</small></div>
+<input type="file" id="flyerfile" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+<div id="flyerbox"></div>
+</div>
+</div>
+
+<div class="card">
+<span class="step">Step 2</span>
+<h2>The event</h2>
+<p class="optnote">Optional with a flyer, but it helps us get it right.</p>
+<label for="title">Name of the event</label>
+<input id="title" name="title" type="text" maxlength="160" placeholder="e.g. Christmas Fair">
+<div class="row">
+<div><label for="type">What kind of event?</label><select id="type" name="type"></select></div>
+<div><label for="town">Town or village</label><input id="town" name="town" type="text" placeholder="e.g. Connah's Quay"></div>
+</div>
+<label for="venue">Venue <span class="opt">or meeting point for a walk</span></label>
+<input id="venue" name="venue" type="text" placeholder="e.g. St Mark's Church Hall">
+<div class="row3">
+<div><label for="date_start">Date</label><input id="date_start" name="date_start" type="date"></div>
+<div><label for="date_end">Ends <span class="opt">if longer</span></label><input id="date_end" name="date_end" type="date"></div>
+<div><label for="times">Times</label><input id="times" name="times" type="text" placeholder="e.g. 10am to 2pm"></div>
+</div>
+<label for="repeat">Does it repeat? <span class="opt">optional</span></label>
+<input id="repeat" name="repeat" type="text" placeholder="e.g. Every Tuesday, or first Saturday of the month">
+<div class="row">
+<div><label for="price">Price <span class="opt">optional</span></label><input id="price" name="price" type="text" placeholder="e.g. £5, children free"></div>
+<div class="freecell"><label class="inl"><input type="checkbox" name="free"> It's free</label></div>
+</div>
+<label for="tickets">Tickets or more information <span class="opt">optional</span></label>
+<input id="tickets" name="tickets" type="url" placeholder="https://">
+<div class="only-details">
+<label for="about">Tell us about it</label>
+<div class="hint">A few lines is plenty: what happens, who it's for, anything to bring.</div>
+<textarea id="about" name="about"></textarea>
+</div>
+<div class="only-flyer">
+<label for="about2">Anything to add? <span class="opt">optional</span></label>
+<textarea id="about2" style="min-height:70px"></textarea>
+</div>
+<label for="accessible">Accessibility <span class="opt">optional</span></label>
+<input id="accessible" name="accessible" type="text" placeholder="e.g. Step-free, accessible toilet, BSL interpreted">
+</div>
+
+<div class="card only-details">
+<span class="step">Step 3</span>
+<h2>Photos <span class="opt" style="font-weight:400;font-size:14px;color:var(--muted)">optional</span></h2>
+<p class="lead">Up to two. Photos of last year's event or the venue work well.</p>
+<div class="drop" id="pdrop" tabindex="0" role="button"><b>Tap to choose photos</b>, or drag them here<br><small>JPEG, PNG or WebP.</small></div>
+<input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div id="photos"></div>
+</div>
+
+<div class="card">
+<span class="step" id="stepme">Step 3</span>
+<h2>Your details</h2>
+<p class="lead">So we can check anything we're not sure of. We won't publish your email or phone number.</p>
+<div class="row">
+<div><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name"></div>
+<div><label for="organiser">Organised by <span class="opt">group, club or business</span></label><input id="organiser" name="organiser" type="text" autocomplete="organization"></div>
+<div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+<div><label for="phone">Phone <span class="opt">optional</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+</div>
+<label for="public_contact">Contact for readers <span class="opt">optional, we will publish this</span></label>
+<input id="public_contact" name="public_contact" type="text" placeholder="e.g. Book on 01244 000000, or our Facebook page">
+</div>
+
+<div class="card">
+<span class="step" id="stepsend">Step 4</span>
+<h2>Before you send</h2>
+<label class="check"><input type="checkbox" name="consent_rights"> <span>I have the right to share this flyer and any photos, and Deeside.com can publish them and the event details.</span></label>
+<label class="check"><input type="checkbox" name="consent_accurate"> <span>To the best of my knowledge, the details are accurate.</span></label>
+<p class="hint">Listing is free and at our discretion. Venues and businesses wanting a featured spot: see <a href="https://www.deeside.com/advertise/" target="_top">advertising</a>.</p>
+<button class="send" id="send" type="submit">Send my event</button>
+<div class="msg" id="msg" role="alert"></div>
+</div>
+</form>
+
+<div class="card done" id="done" hidden>
+<h2>Thank you, that's with us</h2>
+<p>We'll take a look and get in touch if we have questions. We can't list everything. If it's urgent, email <a href="mailto:newsdesk@deeside.com">newsdesk@deeside.com</a> and quote reference <b id="ref"></b>.</p>
+<p><a href="#" onclick="location.reload();return false">Send another event</a></p>
+</div>
+</main>
+<script>
+(function(){
+function resizeFrame(top){ try { parent.postMessage({deesideWidget: "event-form", height: document.getElementById("wrap").offsetHeight + 4, top: !!top}, "*"); } catch(e){} }
+window.addEventListener("load", function(){ resizeFrame(); });
+if (window.ResizeObserver) new ResizeObserver(function(){ resizeFrame(); }).observe(document.getElementById("wrap")); else setInterval(resizeFrame, 1000);
+var ENDPOINT = "https://65-109-143-26.sslip.io/event";
+var TYPES = ["Family","Shows and theatre","Comedy","Music and nightlife","Days out","Walks and outdoors","Talks and workshops","Food and drink","Sport","Charity and community","Markets and fairs","Other"];
+var MAXSIDE = 2400, QUALITY = 0.85, MAXPDF = 10 * 1024 * 1024;
+var f = document.getElementById("f"), flyer = null, photos = [];
+
+var sel = document.getElementById("type");
+sel.innerHTML = '<option value="">Choose one</option>' + TYPES.map(function(t){ return '<option>' + t + '</option>'; }).join("");
+
+function route(){ return f.querySelector('input[name=route]:checked').value; }
+f.addEventListener("change", function(e){
+  if (e.target.name === "route") {
+    f.className = e.target.value;
+    Array.prototype.forEach.call(f.querySelectorAll('input[name=route]'), function(i){ i.parentNode.classList.toggle("on", i.checked); });
+    var d = e.target.value === "details";
+    document.getElementById("stepme").textContent = d ? "Step 4" : "Step 3";
+    document.getElementById("stepsend").textContent = d ? "Step 5" : "Step 4";
+  }
+});
+
+function wireDrop(drop, input, add){
+  drop.onclick = function(){ input.click(); };
+  drop.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } };
+  ["dragenter","dragover"].forEach(function(n){ drop.addEventListener(n, function(e){ e.preventDefault(); drop.classList.add("on"); }); });
+  ["dragleave","drop"].forEach(function(n){ drop.addEventListener(n, function(e){ e.preventDefault(); drop.classList.remove("on"); }); });
+  drop.addEventListener("drop", function(e){ add(e.dataTransfer.files); });
+  input.onchange = function(){ add(input.files); input.value = ""; };
+}
+function resize(fl){
+  return new Promise(function(ok, bad){
+    var url = URL.createObjectURL(fl), img = new Image();
+    img.onload = function(){
+      var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, MAXSIDE / Math.max(w, h));
+      var c = document.createElement("canvas"); c.width = Math.round(w*s); c.height = Math.round(h*s);
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok({data: c.toDataURL("image/jpeg", QUALITY), w: c.width, h: c.height});
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); bad(); };
+    img.src = url;
+  });
+}
+function readRaw(fl){
+  return new Promise(function(ok, bad){ var r = new FileReader(); r.onload = function(){ ok({data: r.result}); }; r.onerror = bad; r.readAsDataURL(fl); });
+}
+function size(d){ var kb = Math.round(d.length * 0.75 / 1024); return kb > 1024 ? (kb/1024).toFixed(1) + " MB" : kb + " KB"; }
+var BADTYPE = " isn't a photo or PDF we can read. iPhone HEIC photos: share them as JPEG, or email the flyer to newsdesk@deeside.com.";
+
+var fdrop = document.getElementById("drop"), fbox = document.getElementById("flyerbox");
+wireDrop(fdrop, document.getElementById("flyerfile"), function(list){
+  var fl = list[0]; if (!fl) return;
+  var pdf = fl.type === "application/pdf";
+  if (!pdf && !/^image\/(jpeg|png|webp)$/.test(fl.type)) { showErr('"' + fl.name + '"' + BADTYPE); return; }
+  if (pdf && fl.size > MAXPDF) { showErr("That PDF is over 10 MB. Try a photo of the flyer instead, or email it to us."); return; }
+  var me = flyer = {name: fl.name, data: null};
+  fbox.innerHTML = '<div class="file"><div>' + (pdf ? '<div class="pdf">PDF</div>' : '<img alt="">') + '<div class="meta">Preparing…</div></div>' +
+    '<div><button type="button" class="rm">Remove</button><b></b><div class="meta">Wrong file? Remove it and choose another.</div></div></div>';
+  fbox.querySelector("b").textContent = fl.name;
+  fdrop.style.display = "none";
+  fbox.querySelector(".rm").onclick = function(){ flyer = null; fbox.innerHTML = ""; fdrop.style.display = ""; };
+  (pdf ? readRaw(fl) : resize(fl)).then(function(r){
+    me.data = r.data; me.width = r.w; me.height = r.h;
+    if (!pdf) fbox.querySelector("img").src = r.data;
+    fbox.querySelector(".meta").textContent = (r.w ? r.w + " × " + r.h + " px, " : "") + size(r.data);
+  }).catch(function(){ me.bad = true; fbox.querySelector(".meta").textContent = "Couldn't read this file. Try another, or email it to us."; });
+});
+
+var pdrop = document.getElementById("pdrop"), pw = document.getElementById("photos");
+wireDrop(pdrop, document.getElementById("pfile"), function(list){
+  Array.prototype.slice.call(list).forEach(function(fl){
+    if (photos.length >= 2) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(fl.type)) { showErr('"' + fl.name + '"' + BADTYPE); return; }
+    var p = {name: fl.name, data: null}; photos.push(p);
+    var d = document.createElement("div"); d.className = "file";
+    d.innerHTML = '<div><img alt=""><div class="meta">Preparing…</div></div><div><button type="button" class="rm">Remove</button>' +
+      '<label>Caption</label><input type="text" class="pc" placeholder="What the photo shows">' +
+      '<label>Photo credit</label><input type="text" class="pr" placeholder="Who took it"></div>';
+    d.querySelector(".rm").onclick = function(){ photos.splice(photos.indexOf(p), 1); d.remove(); pdrop.style.display = ""; };
+    p.el = d; pw.appendChild(d); pdrop.style.display = photos.length >= 2 ? "none" : "";
+    resize(fl).then(function(r){
+      p.data = r.data; p.width = r.w; p.height = r.h;
+      d.querySelector("img").src = r.data;
+      d.querySelector(".meta").textContent = r.w + " × " + r.h + " px, " + size(r.data);
+    }).catch(function(){ p.bad = true; d.querySelector(".meta").textContent = "Couldn't read this photo."; });
+  });
+});
+
+function val(n){ var el = f.elements[n]; return el ? (el.value || "").trim() : ""; }
+function showErr(t){ var m = document.getElementById("msg"); m.className = "msg err"; m.textContent = t; }
+
+f.addEventListener("submit", function(e){
+  e.preventDefault();
+  var r = route(), data = {route: r === "flyer" ? "Sent a flyer" : "Filled in the details"};
+  ["title","type","venue","town","date_start","date_end","times","repeat","price","tickets","accessible","organiser","name","email","phone","public_contact","website_url_hp"].forEach(function(k){ data[k] = val(k); });
+  data.free = f.elements.free.checked;
+  data.about = r === "flyer" ? document.getElementById("about2").value.trim() : val("about");
+  ["consent_rights","consent_accurate"].forEach(function(k){ data[k] = f.elements[k].checked; });
+
+  var miss = [];
+  if (r === "flyer") {
+    if (!flyer) { showErr("Please choose your flyer, or switch to \"Fill in the details\"."); return; }
+    if (flyer.bad) { showErr("We couldn't read that flyer. Try another file, or email it to newsdesk@deeside.com."); return; }
+    if (!flyer.data) { showErr("Your flyer is still being prepared. Give it a moment and try again."); return; }
+  } else {
+    if (!data.title) miss.push("the name of the event");
+    if (!data.date_start) miss.push("the date");
+    if (!data.venue && !data.town) miss.push("where it is");
+  }
+  if (!data.name) miss.push("your name");
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(data.email)) miss.push("a valid email address");
+  if (!(data.consent_rights && data.consent_accurate)) miss.push("the two confirmations");
+  if (photos.some(function(p){ return !p.data && !p.bad; })) { showErr("Your photos are still being prepared. Give it a moment and try again."); return; }
+  if (miss.length) { showErr("Please add " + miss.join(", ") + "."); return; }
+
+  if (r === "flyer") data.flyer = {data: flyer.data, width: flyer.width, height: flyer.height, name: flyer.name};
+  else data.photos = photos.filter(function(p){ return p.data; }).map(function(p){
+    return {data: p.data, caption: p.el.querySelector(".pc").value.trim(), credit: p.el.querySelector(".pr").value.trim(), width: p.width, height: p.height, name: p.name};
+  });
+
+  var btn = document.getElementById("send"); btn.disabled = true; btn.textContent = "Sending…";
+  document.getElementById("msg").className = "msg";
+  fetch(ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)})
+    .then(function(x){ return x.json().catch(function(){ return {ok: false}; }); })
+    .then(function(x){
+      if (x.ok) {
+        f.hidden = true; document.getElementById("done").hidden = false;
+        document.getElementById("ref").textContent = x.id || "";
+        resizeFrame(true);
+      } else {
+        showErr(x.error || "Sorry, that didn't send. Please try again, or email newsdesk@deeside.com.");
+        btn.disabled = false; btn.textContent = "Send my event";
+      }
+    })
+    .catch(function(){
+      showErr("Sorry, that didn't send. Check your connection and try again, or email newsdesk@deeside.com.");
+      btn.disabled = false; btn.textContent = "Send my event";
+    });
+});
+})();
+</script>
+</body>
+</html>

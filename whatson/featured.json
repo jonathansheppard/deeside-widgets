@@ -1,8 +1,15 @@
 {
- "note": "Lead first, then two side picks. Event ids from events.json. Edit to change the featured block.",
+ "note": "ids: featured shows (Picks box, first one leads). boxes: sidebar boxes made from the listings; title + match (words, separated by |) + limit. Change freely.",
  "ids": [
   "theatrclwyd-549373APBNGBVRQVBQTHDMSHHTRRRSLPJ",
   "storyhouse-320801AMRSSJLMQBQSKDRTHCTNNQHJPJR",
   "venuecymru-1173669839"
+ ],
+ "boxes": [
+  {
+   "title": "Panto season",
+   "match": "panto|pantomime|pinocchio|rapunzel|aladdin|sleeping beauty|cinderella|jack and the beanstalk|snow white|peter pan|dick whittington|beauty and the beast|mother goose|puss in boots|ice queen",
+   "limit": 6
+  }
  ]
 }

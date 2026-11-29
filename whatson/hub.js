@@ -1,11 +1,13 @@
 /* Deeside.com What's On hub (29 Nov 2026). Page deeside.com/whats-on (template new-fullwide.php), content:
    <div id="dwh"></div><script src="https://jonathansheppard.github.io/deeside-widgets/whatson/hub.js" defer></script>
-   Listings: whatson/events.json (Mac Mini whatson_fetch.py, 05:50 and 17:50). Stories: WordPress tags
-   "What's On" (whats-on-stories) and "Food and drink" (food-and-drink). Featured picks: whatson/featured.json (optional). */
+   Layout follows deeside.com/business: lead story + latest stories (WordPress category "What's On", slug whats-on-news),
+   sidebar (send us your event, flexible boxes from featured.json, picks, email sign-up), then the listings.
+   Listings: whatson/events.json (Mac Mini whatson_fetch.py, 05:50 and 17:50). Food: tag food-and-drink.
+   Picks and sidebar boxes: whatson/featured.json. */
 (function () {
   var root = document.getElementById('dwh'); if (!root) return;
   var BASE = 'https://jonathansheppard.github.io/deeside-widgets/whatson/';
-  var TAG_STORIES = 'whats-on-stories', TAG_FOOD = 'food-and-drink';
+  var CAT_STORIES = 'whats-on-news', TAG_FOOD = 'food-and-drink';
   var FLYER = 'mailto:newsdesk@deeside.com?subject=' + encodeURIComponent("What's On: event flyer") +
     '&body=' + encodeURIComponent('Attach a photo of your flyer or poster. Tell us your name and whether you are the organiser.');
   var P = '#5b33d6';
@@ -69,6 +71,29 @@
     '#dwh .band{margin-top:44px;background:#f5f2fd;border:1px solid #ddd5f2;border-top:4px solid ' + P + ';padding:22px 24px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}',
     '#dwh .band h2{margin:0;font-size:22px;font-weight:800;color:#222}#dwh .band p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#333;max-width:620px}',
     '#dwh .note{margin:26px 0 0;font-size:13px;color:#555}',
+    '#dwh .top{display:grid;grid-template-columns:2fr 1fr;gap:28px;align-items:start}',
+    '#dwh .leadst{position:relative;display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#2b2b2b}',
+    '#dwh .leadst img{width:100%;height:100%;object-fit:cover;display:block}',
+    '#dwh .leadst .ov{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.82))}',
+    '#dwh .chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:3px;background:' + P + ';color:#fff}',
+    '#dwh .leadst h2{margin:10px 0 6px;font-size:30px;font-weight:800;line-height:1.2;color:#fff}',
+    '#dwh .leadst .d{font-size:13px;color:#e6e6e6}',
+    '#dwh .leadst:hover h2{text-decoration:underline}',
+    '#dwh .grid{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}',
+    '#dwh .card{display:flex;flex-direction:column;border:1px solid #e1e4dd;border-radius:10px;overflow:hidden;background:#fff}',
+    '#dwh .card .img{aspect-ratio:16/9}#dwh .card .bd{padding:12px 14px 16px;display:flex;flex-direction:column;gap:8px}',
+    '#dwh .card h3{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:#222}#dwh .card .d{font-size:13px;color:#555}',
+    '#dwh .card:hover h3{color:' + P + '}',
+    '#dwh .wbox{border:1px solid #e1e4dd;border-radius:10px;padding:16px 18px;background:#fff}',
+    '#dwh .wbox h3{margin:0 0 6px;font-size:18px;font-weight:800;color:#222;border-bottom:2px solid #222;padding-bottom:7px}',
+    '#dwh .dbox{background:#221f2b;border-radius:10px;padding:18px;color:#fff}#dwh .dbox h3{margin:0;font-size:19px;font-weight:800;color:#fff}',
+    '#dwh .dbox p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#e4e0f0}',
+    '#dwh .sig label{display:block;font-size:13px;font-weight:700;margin-top:10px;color:#333}',
+    '#dwh .sig input{width:100%;min-height:42px;margin-top:4px;padding:0 10px;border:1px solid #c4c9be;font:15px "Open Sans",sans-serif}',
+    '#dwh .sig button{margin-top:10px;min-height:42px;padding:0 18px;border:0;background:' + P + ';color:#fff;font:700 14px "Open Sans",sans-serif;cursor:pointer}',
+    '#dwh .sig small{display:block;margin-top:8px;font-size:12px;color:#555}',
+    '#dwh section.lst-sec{margin-top:44px}',
+    '@media (max-width:760px){#dwh .top,#dwh .grid{grid-template-columns:1fr}#dwh .leadst h2{font-size:23px}}',
     '@media (max-width:760px){#dwh .feat,#dwh .cols{grid-template-columns:1fr}#dwh .stories{grid-template-columns:1fr}',
     '#dwh .row{grid-template-columns:84px minmax(0,1fr)}#dwh .row .b,#dwh .row .so{grid-column:2}#dwh .lead h2{font-size:23px}}'
   ].join('\n');
@@ -114,13 +139,27 @@
     '<div class="sp">Put your venue or event in front of Deeside.com readers. <a href="https://www.deeside.com/advertise/">Sponsor this section</a></div>' +
     '<div class="intro"><p>Shows, gigs, family days and events across Flintshire, Wrexham, Chester and North Wales.</p><span class="dt">' +
     LONG_DAY[today.getDay()] + ' ' + today.getDate() + ' ' + LONG_MON[today.getMonth()] + ' ' + YR + '</span></div>' +
-    '<div class="feat" id="dwh-feat"></div>' +
+    '<div class="top"><div id="dwh-main">' +
+    '<div id="dwh-lead"></div>' +
+    '<h2 class="sec" style="margin-top:28px">Latest from What\'s On</h2><p class="hint">Culture, shows and things to do. Supplied stories are checked and edited by Deeside.com.</p>' +
+    '<div class="grid" id="dwh-feats"></div></div>' +
+    '<aside aria-label="More">' +
+    '<div class="dbox"><h3>Send us your event</h3><p>Shows, gigs, fairs, club nights, coffee mornings. Take a photo of the flyer and send it in. We check every listing before it goes up.</p>' +
+    '<a class="btn" href="' + FLYER + '">Send us a flyer</a></div>' +
+    '<div id="dwh-boxes" style="display:flex;flex-direction:column;gap:24px"></div>' +
+    '<div class="wbox" id="dwh-picks"></div>' +
+    '<div class="wbox sig"><h3>Get Deeside in your inbox</h3><p style="margin:6px 0 0;font-size:14.5px;color:#333">The top stories, roads, trains and cheapest fuel near you, at 7am. Free.</p>' +
+    '<form action="https://app.kit.com/forms/10138030/subscriptions" method="post"><label for="dwh-em">Email address</label>' +
+    '<input id="dwh-em" type="email" name="email_address" placeholder="Your email address" required><button type="submit">Sign up</button></form>' +
+    '<small>Unsubscribe any time. Emails are sent by Kit. <a href="https://www.deeside.com/privacy-policy-further-information/">Privacy policy</a></small></div>' +
+    '</aside></div>' +
+    '<section class="lst-sec" aria-label="Listings">' +
     '<div class="ql" role="group" aria-label="Quick links">' +
     '<button type="button" data-ql="weekend">This weekend</button><button type="button" data-ql="free">Free</button>' +
     '<button type="button" data-ql="xmas">Christmas</button><button type="button" data-ql="family">Family</button>' +
     '<button type="button" data-ql="access">Accessible performances</button><button type="button" data-ql="cinema">Cinema</button></div>' +
     '<div class="cols"><section aria-label="Coming up" id="dwh-list">' +
-    '<h2 class="sec">Coming up</h2><p class="hint">Choose a date, an area or a type of event.</p>' +
+    '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 14 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
     '<div class="f" role="group" aria-label="When"><button type="button" data-when="all" aria-pressed="true">All dates</button>' +
     '<button type="button" data-when="weekend" aria-pressed="false">This weekend</button><button type="button" data-when="week" aria-pressed="false">Next 7 days</button></div>' +
     '<div class="f" role="group" aria-label="Where and what">' +
@@ -131,12 +170,8 @@
     '<div class="q"><label for="dwh-q">Search</label><input id="dwh-q" type="search" placeholder="Show, venue or town" autocomplete="off"></div>' +
     '<p class="cnt" id="dwh-cnt" aria-live="polite">Loading listings</p><div id="dwh-rows"></div>' +
     '<button type="button" class="more" id="dwh-more" hidden>Show more</button></section>' +
-    '<aside aria-label="More">' +
-    '<div class="box"><h3>List your event</h3><p>Church fairs, club nights, coffee mornings and school fetes. Take a photo of the flyer and send it in. We check every listing before it goes up.</p>' +
-    '<a class="btn" href="' + FLYER + '">Send us a flyer</a></div>' +
-    '<div class="lst" id="dwh-new"></div><div class="lst" id="dwh-ven"></div></aside></div>' +
+    '<aside aria-label="Venues"><div class="lst" id="dwh-new"></div><div class="lst" id="dwh-ven"></div></aside></div></section>' +
     '<section class="blk" aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="stories" id="dwh-food"></div></section>' +
-    '<section class="blk" aria-label="Latest stories" id="dwh-st-wrap"><h2 class="sec">Latest stories</h2><div class="stories" id="dwh-stories"></div></section>' +
     '<div class="band"><div><h2>Running something local?</h2><p>Send us a photo of the flyer or a screenshot of the post with the date, time, place, price and a contact. We check it before it goes on the page. Community events are listed free.</p></div>' +
     '<a class="btn" href="' + FLYER + '">Send us a flyer</a></div>' +
     '<p class="note">Listings come from the venues and are updated twice a day. Times, prices and availability can change, so check with the venue before you go.</p>';
@@ -162,6 +197,27 @@
         '<span class="lab">' + esc(whenShort(e)) + ' · ' + esc(e.venue.split(' (')[0]) + '</span><h3>' + esc(title(e)) + (price(e) ? ', ' + esc(price(e)) : '') + '</h3></a>';
     }).join('') + '</div>';
     return h;
+  }
+
+  function miniRow(e) {
+    return '<a class="it" href="' + esc(e.link) + '" target="_blank" rel="noopener"><b>' + esc(title(e)) + '</b><span>' +
+      esc(e.venue.split(' (')[0]) + ', ' + esc(e.town) + ' · ' + esc(whenShort(e)) + (price(e) ? ' · ' + esc(price(e)) : '') + (e.status === 'Sold out' ? ' · sold out' : '') + '</span></a>';
+  }
+  function picksBox(cfg) {
+    var ids = cfg.ids || [], pick = ids.map(function (id) { return all.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    if (!pick.length) return '';
+    var L = pick[0];
+    return '<h3>Our picks</h3><a href="' + esc(L.link) + '" target="_blank" rel="noopener" style="display:block;margin:8px 0 4px">' + img(L.image, '') + '</a>' +
+      '<div class="lst">' + pick.map(miniRow).join('') + '</div>';
+  }
+  function matchBox(b) {
+    var re; try { re = new RegExp('\\b(' + b.match + ')\\b', 'i'); } catch (x) { return ''; }
+    var seen = {}, items = all.filter(function (e) { return e.category !== 'cinema' && re.test(e.title); })
+      .sort(function (a, c) { return up(a)[0] < up(c)[0] ? -1 : 1; })
+      .filter(function (e) { var k = title(e).toLowerCase() + '|' + e.venue.split(' (')[0]; if (seen[k]) return false; seen[k] = 1; return true; })
+      .slice(0, b.limit || 6);
+    if (!items.length) return '';
+    return '<div class="wbox"><h3>' + esc(b.title) + '</h3><div class="lst">' + items.map(miniRow).join('') + '</div></div>';
   }
 
   function listRows() {
@@ -242,7 +298,9 @@
     fetch(BASE + 'featured.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
   ]).then(function (res) {
     all = (res[0].events || []).filter(function (e) { return e.status !== 'Past or cancelled'; });
-    document.getElementById('dwh-feat').innerHTML = featured(res[1] || {});
+    var cfg = res[1] || {};
+    document.getElementById('dwh-picks').innerHTML = picksBox(cfg);
+    document.getElementById('dwh-boxes').innerHTML = (cfg.boxes || []).map(matchBox).join('');
     listRows(); sideLists();
   }).catch(function () { cnt.textContent = 'Listings could not be loaded just now. Please try again later.'; });
 
@@ -250,8 +308,19 @@
     document.getElementById('dwh-food').innerHTML = (food || []).map(storyCard).join('') +
       '<a class="tool" href="https://hygiene.deeside.com/"><span class="lab">Tool</span><h3>Food hygiene ratings: check a café, pub or takeaway before you go</h3></a>';
   });
-  tagPosts(TAG_STORIES, 3).then(function (ps) {
-    if (!ps || !ps.length) { document.getElementById('dwh-st-wrap').hidden = true; return; }
-    document.getElementById('dwh-stories').innerHTML = ps.map(storyCard).join('');
+  fetch('/wp-json/wp/v2/categories?slug=' + CAT_STORIES + '&_fields=id').then(function (r) { return r.json(); }).then(function (c) {
+    if (!c[0]) return [];
+    return fetch('/wp-json/wp/v2/posts?categories=' + c[0].id + '&per_page=7&_embed=wp:featuredmedia&_fields=link,title,date,_links,_embedded').then(function (r) { return r.json(); });
+  }).catch(function () { return []; }).then(function (ps) {
+    ps = ps || [];
+    if (!ps.length) { document.getElementById('dwh-main').hidden = true; return; }
+    var L = ps[0], m = L._embedded && L._embedded['wp:featuredmedia'] && L._embedded['wp:featuredmedia'][0];
+    var src = m && m.media_details && m.media_details.sizes && ((m.media_details.sizes.large || m.media_details.sizes.medium_large || {}).source_url) || (m && m.source_url);
+    var t = document.createElement('div'); t.innerHTML = L.title.rendered; var dt = new Date(L.date);
+    document.getElementById('dwh-lead').innerHTML = '<a class="leadst" href="' + esc(L.link) + '">' + (src ? '<img src="' + esc(src) + '" alt="">' : '') +
+      '<span class="ov"><span class="chip">Latest</span><h2>' + esc(t.textContent) + '</h2><span class="d">' + dt.getDate() + ' ' + LONG_MON[dt.getMonth()] + ' ' + dt.getFullYear() + '</span></span></a>';
+    document.getElementById('dwh-feats').innerHTML = ps.slice(1).map(function (p) {
+      var c = storyCard(p); return c.replace('<a href=', '<a class="card" href=').replace('<h3>', '<span class="bd"><h3>').replace('</span></a>', '</span></span></a>');
+    }).join('');
   });
 })();

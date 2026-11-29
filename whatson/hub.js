@@ -8,8 +8,7 @@
   var root = document.getElementById('dwh'); if (!root) return;
   var BASE = 'https://jonathansheppard.github.io/deeside-widgets/whatson/';
   var CAT_STORIES = 'whats-on-news', TAG_FOOD = 'food-and-drink';
-  var FLYER = 'mailto:newsdesk@deeside.com?subject=' + encodeURIComponent("What's On: event flyer") +
-    '&body=' + encodeURIComponent('Attach a photo of your flyer or poster. Tell us your name and whether you are the organiser.');
+  var FLYER = 'https://www.deeside.com/send-us-your-event/';
   var P = '#5b33d6';
 
   var css = [
@@ -145,11 +144,11 @@
     LONG_DAY[today.getDay()] + ' ' + today.getDate() + ' ' + LONG_MON[today.getMonth()] + ' ' + YR + '</span></div>' +
     '<div class="top"><div id="dwh-main">' +
     '<div id="dwh-lead"></div>' +
-    '<h2 class="sec" style="margin-top:28px">Latest from What\'s On</h2><p class="hint">Culture, shows and things to do. Supplied stories are checked and edited by Deeside.com.</p>' +
+    '<h2 class="sec" style="margin-top:28px">Latest stories</h2><p class="hint">Culture, shows and things to do. Supplied stories are checked and edited by Deeside.com.</p>' +
     '<div class="grid" id="dwh-feats"></div></div>' +
     '<aside aria-label="More">' +
-    '<div class="dbox"><h3>Send us your event</h3><p>Shows, gigs, fairs, club nights, coffee mornings. Take a photo of the flyer and send it in. We check every listing before it goes up.</p>' +
-    '<a class="btn" href="' + FLYER + '">Send us a flyer</a></div>' +
+    '<div class="dbox"><h3>Send us your event</h3><p>Shows, gigs, fairs, walks, club nights, coffee mornings. Send a photo of the flyer or fill in the details. We check every listing before it goes up.</p>' +
+    '<a class="btn" href="' + FLYER + '">Send us your event</a></div>' +
     '<div id="dwh-boxes" style="display:flex;flex-direction:column;gap:24px"></div>' +
     '<div class="wbox" id="dwh-picks"></div>' +
     '<div class="wbox sig"><h3>Get Deeside in your inbox</h3><p style="margin:6px 0 0;font-size:14.5px;color:#333">The top stories, roads, trains and cheapest fuel near you, at 7am. Free.</p>' +
@@ -177,8 +176,8 @@
     '<button type="button" class="more" id="dwh-more" hidden>Show more</button></section>' +
     '<aside aria-label="Venues"><div class="lst" id="dwh-new"></div><div class="lst" id="dwh-ven"></div></aside></div></section>' +
     '<section class="blk" aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="stories" id="dwh-food"></div></section>' +
-    '<div class="band"><div><h2>Running something local?</h2><p>Send us a photo of the flyer or a screenshot of the post with the date, time, place, price and a contact. We check it before it goes on the page. Community events are listed free.</p></div>' +
-    '<a class="btn" href="' + FLYER + '">Send us a flyer</a></div>' +
+    '<div class="band"><div><h2>Running something local?</h2><p>Send us a photo of the flyer, or fill in the date, time, place and price. We check it before it goes on the page. Community events are listed free.</p></div>' +
+    '<a class="btn" href="' + FLYER + '">Send us your event</a></div>' +
     '<p class="note">Listings come from the venues and are updated twice a day. Times, prices and availability can change, so check with the venue before you go.</p>';
 
   var rows = document.getElementById('dwh-rows'), cnt = document.getElementById('dwh-cnt'), more = document.getElementById('dwh-more');

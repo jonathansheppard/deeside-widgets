@@ -212,7 +212,7 @@
   }
   function matchBox(b) {
     var re; try { re = new RegExp('\\b(' + b.match + ')\\b', 'i'); } catch (x) { return ''; }
-    var seen = {}, items = all.filter(function (e) { return e.category !== 'cinema' && re.test(e.title); })
+    var seen = {}, items = all.filter(function (e) { return e.category !== 'cinema' && re.test(e.title) && !/\bschools?\b/i.test(e.title); })
       .sort(function (a, c) { return up(a)[0] < up(c)[0] ? -1 : 1; })
       .filter(function (e) { var k = title(e).toLowerCase() + '|' + e.venue.split(' (')[0]; if (seen[k]) return false; seen[k] = 1; return true; })
       .slice(0, b.limit || 6);

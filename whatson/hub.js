@@ -271,7 +271,7 @@
   function tagPosts(slug, n) {
     return fetch('/wp-json/wp/v2/tags?slug=' + slug + '&_fields=id').then(function (r) { return r.json(); }).then(function (t) {
       if (!t[0]) return [];
-      return fetch('/wp-json/wp/v2/posts?tags=' + t[0].id + '&per_page=' + n + '&_embed=wp:featuredmedia&_fields=link,title,date,_links,_embedded').then(function (r) { return r.json(); });
+      return fetch('/wp-json/wp/v2/posts?categories_exclude=3377&tags=' + t[0].id + '&per_page=' + n + '&_embed=wp:featuredmedia&_fields=link,title,date,_links,_embedded').then(function (r) { return r.json(); });
     }).catch(function () { return []; });
   }
 
@@ -310,7 +310,7 @@
   });
   fetch('/wp-json/wp/v2/categories?slug=' + CAT_STORIES + '&_fields=id').then(function (r) { return r.json(); }).then(function (c) {
     if (!c[0]) return [];
-    return fetch('/wp-json/wp/v2/posts?categories=' + c[0].id + '&per_page=7&_embed=wp:featuredmedia&_fields=link,title,date,_links,_embedded').then(function (r) { return r.json(); });
+    return fetch('/wp-json/wp/v2/posts?categories_exclude=3377&categories=' + c[0].id + '&per_page=7&_embed=wp:featuredmedia&_fields=link,title,date,_links,_embedded').then(function (r) { return r.json(); });
   }).catch(function () { return []; }).then(function (ps) {
     ps = ps || [];
     if (!ps.length) { document.getElementById('dwh-main').hidden = true; return; }

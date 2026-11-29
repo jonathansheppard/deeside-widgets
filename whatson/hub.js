@@ -34,6 +34,10 @@
     '#dwh .ql{margin:24px 0 0;padding:12px 0;border-top:1px solid #e1e4dd;border-bottom:1px solid #e1e4dd;display:flex;flex-wrap:wrap;gap:6px 24px}',
     '#dwh .ql button{background:none;border:0;padding:6px 0;font:700 15px "Open Sans",sans-serif;color:' + P + ';cursor:pointer}',
     '#dwh .ql button:hover{text-decoration:underline}',
+    '#dwh .ql .tt{font-size:15px;font-weight:800;color:#222;padding:6px 6px 6px 0}',
+    '#dwh .ql2{margin-top:0;border-top:0}#dwh .ql2 button{font-weight:600;color:#333}',
+    '#dwh .ql button[aria-pressed="true"]{text-decoration:underline;color:#222}',
+    '#dwh .clr{margin-left:10px;background:none;border:0;font:600 13px "Open Sans",sans-serif;color:' + P + ';cursor:pointer;text-decoration:underline}',
     '#dwh .cols{margin-top:30px;display:grid;grid-template-columns:2fr 1fr;gap:28px;align-items:start}',
     '#dwh h2.sec{margin:0;font-size:24px;font-weight:800;color:#222;border-bottom:3px solid #222;padding-bottom:8px}',
     '#dwh .hint{margin:8px 0 12px;font-size:14px;color:#555}',
@@ -133,7 +137,7 @@
   function weekend() { var wd = today.getDay(), f = new Date(today); if (wd === 6) f.setDate(f.getDate() - 1); else if (wd === 0) f.setDate(f.getDate() - 2); else f.setDate(f.getDate() + (5 - wd)); var s = new Date(f); s.setDate(f.getDate() + 2); var a = ymd(f) < ymd(today) ? ymd(today) : ymd(f); return [a, ymd(s)]; }
   function within(e, a, b) { return up(e).some(function (s) { var k = s.slice(0, 10); return k >= a && k <= b; }); }
 
-  var all = [], state = { when: 'all', area: {}, flag: {}, q: '', shown: 25 };
+  var all = [], state = { when: 'all', area: {}, flag: {}, type: '', q: '', shown: 25 };
 
   root.innerHTML =
     '<div class="sp">Put your venue or event in front of Deeside.com readers. <a href="https://www.deeside.com/advertise/">Sponsor this section</a></div>' +
@@ -154,10 +158,11 @@
     '<small>Unsubscribe any time. Emails are sent by Kit. <a href="https://www.deeside.com/privacy-policy-further-information/">Privacy policy</a></small></div>' +
     '</aside></div>' +
     '<section class="lst-sec" aria-label="Listings">' +
-    '<div class="ql" role="group" aria-label="Quick links">' +
-    '<button type="button" data-ql="weekend">This weekend</button><button type="button" data-ql="free">Free</button>' +
-    '<button type="button" data-ql="xmas">Christmas</button><button type="button" data-ql="family">Family</button>' +
-    '<button type="button" data-ql="access">Accessible performances</button><button type="button" data-ql="cinema">Cinema</button></div>' +
+    '<div class="ql" role="group" aria-label="Things to do"><span class="tt">Things to do</span>' +
+    ['Family', 'Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops', 'Food and drink', 'Cinema'].map(function (t) {
+      return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '</div>' +
+    '<div class="ql ql2" role="group" aria-label="Quick links"><button type="button" data-ql="weekend">This weekend</button><button type="button" data-ql="free">Free</button>' +
+    '<button type="button" data-ql="xmas">Christmas</button><button type="button" data-ql="access">Accessible performances</button></div>' +
     '<div class="cols"><section aria-label="Coming up" id="dwh-list">' +
     '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 14 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
     '<div class="f" role="group" aria-label="When"><button type="button" data-when="all" aria-pressed="true">All dates</button>' +
@@ -222,7 +227,9 @@
 
   function listRows() {
     var list = all.filter(function (e) {
-      if (!!state.flag.cinema !== (e.category === 'cinema')) return false;
+      var wantCin = !!state.flag.cinema || state.type === 'Cinema';
+      if (wantCin !== (e.category === 'cinema')) return false;
+      if (state.type && (e.types || []).indexOf(state.type) < 0) return false;
       var areas = Object.keys(state.area).filter(function (k) { return state.area[k]; });
       if (areas.length && areas.indexOf(e.area) < 0) return false;
       if (state.flag.free && !e.free) return false;
@@ -234,7 +241,8 @@
       if (state.q && (e.title + ' ' + e.venue + ' ' + e.town).toLowerCase().indexOf(state.q) < 0) return false;
       return true;
     }).sort(function (a, b) { return up(a)[0] < up(b)[0] ? -1 : 1; });
-    cnt.textContent = list.length ? list.length + (list.length === 1 ? ' event' : ' events') : 'No events match';
+    cnt.innerHTML = (state.type ? esc(state.type) + ': ' : '') + (list.length ? list.length + (list.length === 1 ? ' event' : ' events') : 'no events match') +
+      (state.type ? ' <button type="button" class="clr" data-clear="1">Show everything</button>' : '');
     rows.innerHTML = list.length ? list.slice(0, state.shown).map(function (e) {
       var sold = e.status === 'Sold out', pr = price(e), ac = access(e, 2);
       return '<div class="row"><span class="w">' + esc(whenShort(e)) + '</span><span><span class="t">' + esc(title(e)) + '</span>' +
@@ -278,9 +286,12 @@
   root.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b || !root.contains(b)) return;
     if (b.id === 'dwh-more') { state.shown += 25; listRows(); return; }
+    if (b.dataset.clear) { state.type = ''; root.querySelectorAll('[data-ql]').forEach(function (x) { x.removeAttribute('aria-pressed'); }); state.shown = 25; listRows(); return; }
     if (b.dataset.ql) {
-      state.when = b.dataset.ql === 'weekend' ? 'weekend' : 'all'; state.flag = {}; state.area = {};
-      if (b.dataset.ql !== 'weekend') state.flag[b.dataset.ql] = true;
+      var ty = b.dataset.ql.indexOf('type:') === 0 ? b.dataset.ql.slice(5) : '';
+      state.when = b.dataset.ql === 'weekend' ? 'weekend' : 'all'; state.flag = {}; state.area = {}; state.type = ty;
+      if (!ty && b.dataset.ql !== 'weekend') state.flag[b.dataset.ql] = true;
+      root.querySelectorAll('[data-ql]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       root.querySelectorAll('[data-when]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.when === state.when ? 'true' : 'false'); });
       root.querySelectorAll('[data-flag],[data-area]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.flag && state.flag[x.dataset.flag] ? 'true' : 'false'); });
       state.shown = 25; listRows(); document.getElementById('dwh-list').scrollIntoView({ behavior: 'smooth' }); return;

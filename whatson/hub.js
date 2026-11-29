@@ -87,7 +87,7 @@
     '#dwh .card .img{aspect-ratio:16/9}#dwh .card .bd{padding:12px 14px 16px;display:flex;flex-direction:column;gap:8px}',
     '#dwh .card h3{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:#222}#dwh .card .d{font-size:13px;color:#555}',
     '#dwh .card:hover h3{color:' + P + '}',
-    '#dwh .wbox{border:1px solid #e1e4dd;border-radius:10px;padding:16px 18px;background:#fff}',
+    '#dwh .wbox{border:1px solid #e1e4dd;border-radius:10px;padding:16px 18px;background:#fff}.wbox:empty,#dwh-boxes:empty{display:none}',
     '#dwh .wbox h3{margin:0 0 6px;font-size:18px;font-weight:800;color:#222;border-bottom:2px solid #222;padding-bottom:7px}',
     '#dwh .dbox{background:#221f2b;border-radius:10px;padding:18px;color:#fff}#dwh .dbox h3{margin:0;font-size:19px;font-weight:800;color:#fff}',
     '#dwh .dbox p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#e4e0f0}',

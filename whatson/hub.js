@@ -164,7 +164,7 @@
   function dayStr(x, yr) { return DAYS[x.getDay()] + ' ' + x.getDate() + ' ' + MON[x.getMonth()] + (yr && x.getFullYear() !== YR ? ' ' + x.getFullYear() : ''); }
   function up(e) { var ds = (e.dates && e.dates.length ? e.dates : [e.start]).filter(function (s) { return s && d(s) >= today; }); return ds.length ? ds : [e.start]; }
   function lastDate(e) { return d((e.dates && e.dates.length ? e.dates[e.dates.length - 1] : e.end) || e.start); }
-  function run(e) { if (e.open_end) return true; var u = up(e); return u.length > 1 && ymd(d(u[0])) !== ymd(lastDate(e)); }
+  function run(e) { if (e.open_end || e.span) return true; var u = up(e); return u.length > 1 && ymd(d(u[0])) !== ymd(lastDate(e)); }
   function whenShort(e) { var u = up(e), f = d(u[0]); if (run(e)) return (d(e.start) < today ? 'On now' : dayStr(f, true)); return dayStr(f, true); }
   function whenLong(e) {
     var u = up(e), f = d(u[0]), l = lastDate(e);

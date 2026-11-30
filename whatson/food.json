@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T07:10:02+00:00",
+ "updated": "2026-11-30T19:10:02+00:00",
  "records_from": "2026-11-01",
  "source": "Food Standards Agency food hygiene ratings (Open Government Licence)",
  "new": [
@@ -103,6 +103,15 @@
    "first_seen": ""
   },
   {
+   "name": "The Coffi Van",
+   "type": "Food van",
+   "town": "",
+   "postcode": "CH7",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
    "name": "Starbucks",
    "type": "Restaurant or café",
    "town": "CH8 8RF",
@@ -130,7 +139,7 @@
    "first_seen": ""
   },
   {
-   "name": "Royal Shawarma",
+   "name": "Royal shawarma",
    "type": "Takeaway",
    "town": "Queensferry",
    "postcode": "CH5 1SX",
@@ -193,6 +202,15 @@
    "first_seen": ""
   },
   {
+   "name": "KFC",
+   "type": "Restaurant or café",
+   "town": "Queensferry",
+   "postcode": "CH5 1SX",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
    "name": "Just Steak in-it",
    "type": "Food van",
    "town": "",
@@ -206,6 +224,24 @@
    "type": "Food van",
    "town": "Caergwrle",
    "postcode": "LL12 9DT",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Hawarden Golf Club",
+   "type": "Pub or bar",
+   "town": "Hawarden",
+   "postcode": "CH5 3EH",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Fully Loaded Grill",
+   "type": "Food van",
+   "town": "Sealand",
+   "postcode": "CH5 2SB",
    "rating": "Awaiting inspection",
    "inspected": "",
    "first_seen": ""
@@ -267,6 +303,87 @@
  ],
  "fives": [
   {
+   "name": "The Genuine Dining Company Ltd",
+   "type": "Restaurant or café",
+   "town": "Northop",
+   "postcode": "CH7 6WD",
+   "rating": "5",
+   "inspected": "2026-11-26",
+   "first_seen": ""
+  },
+  {
+   "name": "The Master Fryer",
+   "type": "Takeaway",
+   "town": "Queensferry",
+   "postcode": "CH5 1SX",
+   "rating": "5",
+   "inspected": "2026-11-24",
+   "first_seen": ""
+  },
+  {
+   "name": "The Mess Tin",
+   "type": "Takeaway",
+   "town": "Higher Kinnerton",
+   "postcode": "CH4 9AQ",
+   "rating": "5",
+   "inspected": "2026-11-17",
+   "first_seen": ""
+  },
+  {
+   "name": "Brunch",
+   "type": "Restaurant or café",
+   "town": "Ewloe",
+   "postcode": "CH5 3DT",
+   "rating": "5",
+   "inspected": "2026-11-16",
+   "first_seen": ""
+  },
+  {
+   "name": "Dine a Design Catering",
+   "type": "Restaurant or café",
+   "town": "Mostyn",
+   "postcode": "CH8 9DQ",
+   "rating": "5",
+   "inspected": "2026-11-16",
+   "first_seen": ""
+  },
+  {
+   "name": "Misty Waters Bar & Grill",
+   "type": "Restaurant or café",
+   "town": "CH8 8RQ",
+   "postcode": "CH8 8RQ",
+   "rating": "5",
+   "inspected": "2026-11-13",
+   "first_seen": ""
+  },
+  {
+   "name": "On the Corner",
+   "type": "Restaurant or café",
+   "town": "Caerwys",
+   "postcode": "CH7 5AL",
+   "rating": "5",
+   "inspected": "2026-11-13",
+   "first_seen": ""
+  },
+  {
+   "name": "Clocktower",
+   "type": "Restaurant or café",
+   "town": "Holywell",
+   "postcode": "CH8 9DZ",
+   "rating": "5",
+   "inspected": "2026-11-12",
+   "first_seen": ""
+  },
+  {
+   "name": "The Old Bank Cafe",
+   "type": "Restaurant or café",
+   "town": "Queensferry",
+   "postcode": "CH5 1SX",
+   "rating": "5",
+   "inspected": "2026-11-11",
+   "first_seen": ""
+  },
+  {
    "name": "Daleside Garden Centre",
    "type": "Restaurant or café",
    "town": "Hawarden",
@@ -274,92 +391,11 @@
    "rating": "5",
    "inspected": "2026-11-09",
    "first_seen": ""
-  },
-  {
-   "name": "Fields and flowers play cafe LTD",
-   "type": "Restaurant or café",
-   "town": "Saltney",
-   "postcode": "CH4 0BL",
-   "rating": "5",
-   "inspected": "2026-11-06",
-   "first_seen": ""
-  },
-  {
-   "name": "Alexander's",
-   "type": "Restaurant or café",
-   "town": "Mold",
-   "postcode": "CH7 1BH",
-   "rating": "5",
-   "inspected": "2026-11-05",
-   "first_seen": ""
-  },
-  {
-   "name": "Belvedere Italian Restaurant",
-   "type": "Restaurant or café",
-   "town": "Mold",
-   "postcode": "CH7 1HQ",
-   "rating": "5",
-   "inspected": "2026-11-04",
-   "first_seen": ""
-  },
-  {
-   "name": "Eastern Red",
-   "type": "Restaurant or café",
-   "town": "Mold",
-   "postcode": "CH7 1EJ",
-   "rating": "5",
-   "inspected": "2026-11-04",
-   "first_seen": ""
-  },
-  {
-   "name": "The Genuine Dining Company",
-   "type": "Restaurant or café",
-   "town": "Talacre",
-   "postcode": "CH8 9RD",
-   "rating": "5",
-   "inspected": "2026-10-30",
-   "first_seen": ""
-  },
-  {
-   "name": "Caffinaafi (The VC Hub)",
-   "type": "Restaurant or café",
-   "town": "Connah's Quay",
-   "postcode": "CH5 4PJ",
-   "rating": "5",
-   "inspected": "2026-10-28",
-   "first_seen": ""
-  },
-  {
-   "name": "Slim Chickens",
-   "type": "Restaurant or café",
-   "town": "Broughton",
-   "postcode": "CH4 0DP",
-   "rating": "5",
-   "inspected": "2026-10-23",
-   "first_seen": ""
-  },
-  {
-   "name": "Oh Crepe",
-   "type": "Food van",
-   "town": "",
-   "postcode": "CH7",
-   "rating": "5",
-   "inspected": "2026-10-22",
-   "first_seen": ""
-  },
-  {
-   "name": "River View Snacks",
-   "type": "Restaurant or café",
-   "town": "Connah's Quay",
-   "postcode": "CH5 4DS",
-   "rating": "5",
-   "inspected": "2026-10-20",
-   "first_seen": ""
   }
  ],
  "counts": {
-  "places": 622,
-  "awaiting": 29,
-  "five": 502
+  "places": 623,
+  "awaiting": 33,
+  "five": 500
  }
 }

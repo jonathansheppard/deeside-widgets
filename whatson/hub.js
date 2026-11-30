@@ -519,23 +519,48 @@
   })();
   var foodData = fetch(BASE + 'food.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
 
-  tagPosts(TAG_FOOD, 2).then(function (food) {
+  // Story slots. With the Deeside Things to do plugin on, the page reads its ticks:
+  // Lead = top story, Eat and drink = food section, every other tick = Stories grid.
+  // Without the plugin it falls back to the What's On category and Food and drink tag.
+  var F = '&_embed=wp:featuredmedia&_fields=id,link,title,date,_links,_embedded';
+  var ttd = fetch('/wp-json/wp/v2/things-to-do?per_page=50&_fields=id,slug').then(function (r) { return r.ok ? r.json() : false; })
+    .then(function (a) { if (!a || !a.length) return false; var m = {}; a.forEach(function (t) { m[t.slug] = t.id; }); return m; }).catch(function () { return false; });
+  function postsIn(ids, n) {
+    ids = ids.filter(Boolean); if (!ids.length) return Promise.resolve([]);
+    return fetch('/wp-json/wp/v2/posts?categories_exclude=3377&things-to-do=' + ids.join(',') + '&per_page=' + n + F).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  }
+  function catPosts(slug, n) {
+    return fetch('/wp-json/wp/v2/categories?slug=' + slug + '&_fields=id').then(function (r) { return r.json(); }).then(function (c) {
+      if (!c[0]) return [];
+      return fetch('/wp-json/wp/v2/posts?categories_exclude=3377&categories=' + c[0].id + '&per_page=' + n + F).then(function (r) { return r.json(); });
+    }).catch(function () { return []; });
+  }
+  function showFood(food) {
     document.getElementById('dwh-food').innerHTML = (food || []).map(storyCard).join('') +
       '<a class="tool" href="https://hygiene.deeside.com/"><span class="lab">Tool</span><h3>Food hygiene ratings: check a café, pub or takeaway before you go</h3></a>';
-  });
-  fetch('/wp-json/wp/v2/categories?slug=' + CAT_STORIES + '&_fields=id').then(function (r) { return r.json(); }).then(function (c) {
-    if (!c[0]) return [];
-    return fetch('/wp-json/wp/v2/posts?categories_exclude=3377&categories=' + c[0].id + '&per_page=7&_embed=wp:featuredmedia&_fields=link,title,date,_links,_embedded').then(function (r) { return r.json(); });
-  }).catch(function () { return []; }).then(function (ps) {
-    ps = ps || [];
-    if (!ps.length) { document.getElementById('dwh-main').hidden = true; return; }
-    var L = ps[0], m = L._embedded && L._embedded['wp:featuredmedia'] && L._embedded['wp:featuredmedia'][0];
+  }
+  function showStories(L, rest) {
+    if (!L) { document.getElementById('dwh-main').hidden = true; return; }
+    var m = L._embedded && L._embedded['wp:featuredmedia'] && L._embedded['wp:featuredmedia'][0];
     var src = m && m.media_details && m.media_details.sizes && ((m.media_details.sizes.large || m.media_details.sizes.medium_large || {}).source_url) || (m && m.source_url);
     var t = document.createElement('div'); t.innerHTML = L.title.rendered; var dt = new Date(L.date);
     document.getElementById('dwh-lead').innerHTML = '<a class="leadst" href="' + esc(L.link) + '">' + (src ? '<img src="' + esc(src) + '" alt="">' : '') +
       '<span class="ov"><span class="chip">Latest</span><h2>' + esc(t.textContent) + '</h2><span class="d">' + dt.getDate() + ' ' + LONG_MON[dt.getMonth()] + ' ' + dt.getFullYear() + '</span></span></a>';
-    document.getElementById('dwh-feats').innerHTML = ps.slice(1).map(function (p) {
+    document.getElementById('dwh-feats').innerHTML = rest.filter(function (p) { return p.id !== L.id; }).slice(0, 6).map(function (p) {
       var c = storyCard(p); return c.replace('<a href=', '<a class="card" href=').replace('<h3>', '<span class="bd"><h3>').replace('</span></a>', '</span></span></a>');
     }).join('');
+  }
+  ttd.then(function (T) {
+    if (!T) {
+      tagPosts(TAG_FOOD, 2).then(showFood);
+      catPosts(CAT_STORIES, 7).then(function (ps) { ps = ps || []; showStories(ps[0], ps.slice(1)); });
+      return;
+    }
+    postsIn([T['eat-drink']], 2).then(showFood);
+    var grid = Object.keys(T).filter(function (k) { return k !== 'lead' && k !== 'eat-drink'; }).map(function (k) { return T[k]; });
+    Promise.all([postsIn([T.lead], 1), postsIn(grid, 7)]).then(function (r) {
+      var L = r[0][0] || r[1][0];
+      showStories(L, r[1]);
+    });
   });
 })();

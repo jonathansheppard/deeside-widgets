@@ -295,8 +295,16 @@
       if (k <= ymd(wk)) return g.week.push(e);
       g.later.push(e);
     });
+    var merged = {};
+    ['today', 'tom', 'wend', 'week'].forEach(function (k, i, ks) {       // fold small groups into the next one
+      var nx = ks[i + 1] || 'later';
+      if (g[k].length && g[k].length < 3) {
+        g[nx] = g[k].concat(g[nx]); g[k] = []; merged[nx] = true;
+        if (k === 'today' && nx === 'tom') { B[2][1] = 'Today and tomorrow'; B[2][2] = ''; }
+      }
+    });
     return B.filter(function (b) { return g[b[0]].length; }).map(function (b) {
-      var showDay = ['wend', 'week', 'later', 'onnow'].indexOf(b[0]) >= 0;
+      var showDay = merged[b[0]] || ['wend', 'week', 'later', 'onnow'].indexOf(b[0]) >= 0;
       return '<h3 class="dh">' + b[1] + (b[2] ? ' <small>' + b[2] + '</small>' : '') + '</h3><div class="eg">' + g[b[0]].map(function (e) { return card(e, showDay); }).join('') + '</div>';
     }).join('');
   }

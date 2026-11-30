@@ -78,9 +78,9 @@
     '#dwh .eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}',
     '#dwh a.ec{display:flex;flex-direction:column;background:#fff;border:1px solid #e1e4dd;color:#222;text-decoration:none}',
     '#dwh a.ec:hover h4{color:' + P + '}',
-    '#dwh .ec .im{position:relative;aspect-ratio:16/10;background:#f5f2fd;overflow:hidden}#dwh .ec .im img{width:100%;height:100%;object-fit:cover;display:block}',
+    '#dwh .ec .im{position:relative;aspect-ratio:16/10;background:#f5f2fd;overflow:hidden}#dwh .ec .im img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}',
     '#dwh .ec .im .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-weight:800;font-size:15px;color:' + P + '}',
-    '#dwh .ec .st{position:absolute;left:0;bottom:0;background:#a23b00;color:#fff;font-size:12px;font-weight:700;padding:3px 8px}',
+    '#dwh .ec .st{position:absolute;z-index:2;left:0;bottom:0;background:#a23b00;color:#fff;font-size:12px;font-weight:700;padding:3px 8px}',
     '#dwh .ec .st.few{background:#222}',
     '#dwh .ec .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}',
     '#dwh .ec .lb{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:' + P + '}',
@@ -263,8 +263,8 @@
 
   var WD = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
   function weekly(e) {
-    var u = up(e); if (u.length < 4) return '';
-    var k = d(u[0]).getDay(); if (!u.slice(0, 8).every(function (s) { return d(s).getDay() === k; })) return '';
+    var u = up(e); if (u.length < 3) return '';
+    var k = d(u[0]).getDay(); if (!u.slice(0, 8).every(function (s, i) { return d(s).getDay() === k && (!i || (d(s) - d(u[i - 1])) / 864e5 >= 6); })) return '';
     return 'Every ' + WD[k].slice(0, -1);
   }
   function label(e) { var t = (e.types || [])[0]; return t === 'Shows and theatre' ? 'Theatre' : (t || (e.category === 'cinema' ? 'Cinema' : '')); }
@@ -281,21 +281,26 @@
   }
   function cardsView(list) {
     var tom = new Date(today); tom.setDate(tom.getDate() + 1);
-    var groups = [], idx = {}, regular = [], onnow = [];
+    var w = weekend(), wk = new Date(today); wk.setDate(wk.getDate() + 7);
+    var B = [['onnow', 'On now', 'runs you can still catch'], ['today', 'Today', dayStr(today)], ['tom', 'Tomorrow', dayStr(tom)],
+             ['wend', 'This weekend', ''], ['week', 'Next seven days', ''], ['later', 'Coming up', ''], ['reg', 'Every week', 'quizzes, clubs and regular nights']];
+    var g = {}; B.forEach(function (b) { g[b[0]] = []; });
     list.forEach(function (e) {
-      if (weekly(e)) { regular.push(e); return; }
-      if (run(e) && d(e.start) < today) { onnow.push(e); return; }
+      if (weekly(e)) return g.reg.push(e);
+      if (run(e) && d(e.start) < today) return g.onnow.push(e);
       var k = up(e)[0].slice(0, 10);
-      if (!idx[k]) { idx[k] = { k: k, items: [] }; groups.push(idx[k]); }
-      idx[k].items.push(e);
+      if (k === ymd(today)) return g.today.push(e);
+      if (k === ymd(tom)) return g.tom.push(e);
+      if (k >= w[0] && k <= w[1]) return g.wend.push(e);
+      if (k <= ymd(wk)) return g.week.push(e);
+      g.later.push(e);
     });
-    function head(k) { var x = d(k + 'T12:00:00'); return k === ymd(today) ? 'Today <small>' + dayStr(x) + '</small>' : (k === ymd(tom) ? 'Tomorrow <small>' + dayStr(x) + '</small>' : LONG_DAY[x.getDay()] + ' ' + x.getDate() + ' ' + LONG_MON[x.getMonth()] + (x.getFullYear() !== YR ? ' ' + x.getFullYear() : '')); }
-    var out = '';
-    if (onnow.length) out += '<h3 class="dh">On now <small>runs you can still catch</small></h3><div class="eg">' + onnow.map(function (e) { return card(e); }).join('') + '</div>';
-    groups.forEach(function (g) { out += '<h3 class="dh">' + head(g.k) + '</h3><div class="eg">' + g.items.map(function (e) { return card(e); }).join('') + '</div>'; });
-    if (regular.length) out += '<h3 class="dh">Every week <small>quizzes, clubs and regular nights</small></h3><div class="eg">' + regular.map(function (e) { return card(e); }).join('') + '</div>';
-    return out;
+    return B.filter(function (b) { return g[b[0]].length; }).map(function (b) {
+      var showDay = ['wend', 'week', 'later', 'onnow'].indexOf(b[0]) >= 0;
+      return '<h3 class="dh">' + b[1] + (b[2] ? ' <small>' + b[2] + '</small>' : '') + '</h3><div class="eg">' + g[b[0]].map(function (e) { return card(e, showDay); }).join('') + '</div>';
+    }).join('');
   }
+
 
   function listRows() {
     var list = all.filter(function (e) {

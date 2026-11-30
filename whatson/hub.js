@@ -162,7 +162,9 @@
     '#dwh #dwh-lstband > aside{position:sticky;top:90px}',
     '#dwh .ql .mo{display:none}@media (max-width:760px){#dwh .ql .mo{display:inline-block}}',
     '#dwh .bnd aside .wx{margin:0;display:block;border:0;background:none}#dwh .bnd aside .wx div{border:0;border-bottom:1px solid #e1e4dd;padding:9px 0}#dwh .bnd aside .wx div:last-child{border-bottom:0}',
-    '#dwh .walks{grid-template-columns:repeat(2,minmax(0,1fr))}#dwh #dwh-wst{margin-bottom:22px}',
+    '#dwh .walks{grid-template-columns:repeat(2,minmax(0,1fr))}#dwh #dwh-wst{margin-bottom:8px}',
+    '#dwh h3.sub{margin:28px 0 0;font-size:19px;font-weight:800;color:#222;border-bottom:1px solid #222;padding-bottom:6px}#dwh .sst:empty + #dwh-walks-sub h3.sub{margin-top:16px}',
+    '#dwh .lnkp{margin:18px 0 0}#dwh .lnk{background:none;border:0;padding:0;font:700 15px "Open Sans",sans-serif;color:' + P + ';cursor:pointer;text-decoration:underline}',
     '@media (max-width:760px){#dwh .bnd{grid-template-columns:1fr;gap:24px;margin-top:32px}#dwh .sst{grid-template-columns:1fr}#dwh .sst .sm a{grid-template-columns:96px minmax(0,1fr)}#dwh #dwh-lstband > aside{display:none}#dwh .walks{grid-template-columns:1fr}}',
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -219,17 +221,21 @@
     '<div class="lst" id="dwh-new"></div>' +
     '<div id="dwh-boxes" style="display:flex;flex-direction:column;gap:24px"></div></aside></div>' +
     '<div class="ql" role="group" aria-label="Things to do"><span class="tt">Things to do</span>' +
-    ['Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops'].map(function (t) {
-      return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '<button type="button" data-go="dwh-walks-sec">Walks</button><button type="button" data-go="dwh-food-sec">Eat and drink</button><button type="button" class="mo" data-go="dwh-list">Full listings</button></div>' +
+    ['Shows and theatre', 'Music and nightlife', 'Comedy'].map(function (t) {
+      return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '<button type="button" data-go="dwh-days-sec">Days out</button>' +
+    '<button type="button" data-ql="type:Talks and workshops">Talks and workshops</button><button type="button" data-go="dwh-walks-sub">Walks</button><button type="button" data-go="dwh-food-sec">Eat and drink</button><button type="button" class="mo" data-go="dwh-list">Full listings</button></div>' +
     // Band 2: story sections from the Things to do ticks, with picks and the sign-up beside them
     '<div class="bnd" id="dwh-secband"><div id="dwh-secs"></div>' +
     '<aside aria-label="Our picks" id="dwh-secside"><div class="wbox" id="dwh-picks"></div>' +
     '</aside></div>' +
-    // Band 3: walks, with the weather and tides beside them
-    '<div class="bnd" id="dwh-walks-sec"><section aria-label="Walks"><h2 class="sec">Walks</h2>' +
+    // Band 3: days out (stories ticked Days out or Walks and outdoors, then the walks), with the weather and tides beside them
+    '<div class="bnd" id="dwh-days-sec"><section aria-label="Days out"><h2 class="sec">Days out</h2>' +
+    '<div class="sst" id="dwh-wst"></div>' +
+    '<div id="dwh-walks-sub"><h3 class="sub">Walks</h3>' +
     '<p class="hint">Five of the best near Deeside, from a stroll to a proper climb. Start points, toilets, food, dogs and buggies on every walk.</p>' +
-    '<div class="sst" id="dwh-wst"></div><div class="walks" id="dwh-walks"></div><p class="wsrc" id="dwh-wsrc"></p></section>' +
-    '<aside aria-label="Weather"><div class="wbox"><h3>Weather for a walk</h3><div class="wx" id="dwh-wx"></div></div>' +
+    '<div class="walks" id="dwh-walks"></div><p class="wsrc" id="dwh-wsrc"></p></div>' +
+    '<p class="lnkp"><button type="button" class="lnk" data-ql="type:Days out">See all days out in the listings</button></p></section>' +
+    '<aside aria-label="Weather"><div class="wbox"><h3>Weather for a day out</h3><div class="wx" id="dwh-wx"></div></div>' +
     '<div class="wbox sig"><h3>Get Deeside in your inbox</h3><p style="margin:6px 0 0;font-size:14.5px;color:#333">The top stories, roads, trains and cheapest fuel near you, at 7am. Free.</p>' +
     '<form action="https://app.kit.com/forms/10138030/subscriptions" method="post"><label for="dwh-em">Email address</label>' +
     '<input id="dwh-em" type="email" name="email_address" placeholder="Your email address" required><button type="submit">Sign up</button></form>' +
@@ -513,7 +519,7 @@
     document.getElementById('dwh-wx').innerHTML = wxBox(wx.forecast, wx.tides);
     document.getElementById('dwh-walks').innerHTML = (W.walks || []).map(function (w) { return walkCard(w, wx.tides); }).join('');
     if (W.checked) { var c = new Date(W.checked + 'T12:00:00'); document.getElementById('dwh-wsrc').textContent = 'Walk details checked ' + c.getDate() + ' ' + LONG_MON[c.getMonth()] + ' ' + c.getFullYear() + ' against Natural Resources Wales, the Wales Coast Path, Flintshire County Council and the sites themselves. Weather: Met Office. Tides: Admiralty.'; }
-  }).catch(function () { var s = document.getElementById('dwh-walks-sec'); if (s) s.hidden = true; });
+  }).catch(function () { var s = document.getElementById('dwh-walks-sub'); if (s) s.hidden = true; });
 
 
   function foodBoxes(F) {
@@ -552,7 +558,7 @@
   // Shows and gigs, Family, Days out, Cinema, Top rated = their own sections (shown once they have 2 stories).
   // Without the plugin it falls back to the What's On category and Food and drink tag.
   var F = '&_embed=wp:featuredmedia&_fields=id,link,title,date,_links,_embedded';
-  var SECS = [['shows', 'Shows and gigs'], ['family', 'Family'], ['days-out', 'Days out'], ['cinema', 'Cinema'], ['top-rated', 'Top rated']];
+  var SECS = [['shows', 'Shows and gigs'], ['family', 'Family'], ['cinema', 'Cinema'], ['top-rated', 'Top rated']];
   var ttd = fetch('/wp-json/wp/v2/things-to-do?per_page=50&_fields=id,slug').then(function (r) { return r.ok ? r.json() : false; })
     .then(function (a) { if (!a || !a.length) return false; var m = {}; a.forEach(function (t) { m[t.slug] = t.id; }); return m; }).catch(function () { return false; });
   function postsIn(ids, n) {
@@ -597,7 +603,7 @@
   }
   // No story sections yet: our picks move down beside the walks, above the sign-up
   function noSections() {
-    var side = document.querySelector('#dwh-walks-sec > aside');
+    var side = document.querySelector('#dwh-days-sec > aside');
     side.insertBefore(document.getElementById('dwh-picks'), side.querySelector('.sig'));
     document.getElementById('dwh-secband').hidden = true;
   }
@@ -608,7 +614,7 @@
       noSections(); return;
     }
     postsIn([T['eat-drink']], 4).then(showFood);
-    postsIn([T.walks], 4).then(function (ps) { fill('dwh-wst', ps); });
+    postsIn([T['days-out'], T.walks], 4).then(function (ps) { fill('dwh-wst', ps.length > 1 ? ps : []); });
     Promise.all([postsIn([T.lead], 1), postsIn([T.stories], 5)].concat(SECS.map(function (s) { return postsIn([T[s[0]]], 5); }))).then(function (r) {
       var seen = {}, L = r[0][0] || r[1][0];
       var latest = r[1].length > 1 ? r[1] : r[1].concat.apply(r[1], r.slice(2));

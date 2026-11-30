@@ -229,23 +229,16 @@
     '<div class="bnd" id="dwh-secband"><div id="dwh-secs"></div>' +
     '<aside aria-label="Our picks" id="dwh-secside"><div class="wbox" id="dwh-picks"></div>' +
     '</aside></div>' +
-    // Band 4: eat and drink, with the hygiene and food events boxes beside them
+    // Band 3: eat and drink, with the hygiene and food events boxes beside them
     '<div class="bnd" id="dwh-food-sec"><section aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="sst" id="dwh-food"></div>' +
     '<div class="mkt" id="dwh-mkt"></div><div class="fbx fev" id="dwh-fev"></div></section>' +
-    '<aside aria-label="Food data"><div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p></aside></div>' +
-    // Band 3: days out (stories ticked Days out or Walks and outdoors, then the walks), with the weather and tides beside them
-    '<div class="bnd" id="dwh-days-sec"><section aria-label="Days out"><h2 class="sec">Days out</h2>' +
-    '<div class="sst" id="dwh-wst"></div>' +
-    '<div id="dwh-walks-sub"><h3 class="sub">Walks</h3>' +
-    '<p class="hint">Five of the best near Deeside, from a stroll to a proper climb. Tap a walk for start points, toilets, dogs and buggies.</p>' +
-    '<div class="walks" id="dwh-walks"></div><p class="wsrc" id="dwh-wsrc"></p></div>' +
-    '<p class="lnkp"><button type="button" class="lnk" data-ql="type:Days out">See all days out in the listings</button></p></section>' +
-    '<aside aria-label="Weather"><div class="wbox"><h3>Weather for a day out</h3><div class="wx" id="dwh-wx"></div></div>' +
+    '<aside aria-label="Food data"><div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p>' +
     '<div class="wbox sig"><h3>Get Deeside in your inbox</h3><p style="margin:6px 0 0;font-size:14.5px;color:#333">The top stories, roads, trains and cheapest fuel near you, at 7am. Free.</p>' +
     '<form action="https://app.kit.com/forms/10138030/subscriptions" method="post"><label for="dwh-em">Email address</label>' +
     '<input id="dwh-em" type="email" name="email_address" placeholder="Your email address" required><button type="submit">Sign up</button></form>' +
-    '<small>Unsubscribe any time. Emails are sent by Kit. <a href="https://www.deeside.com/privacy-policy-further-information/">Privacy policy</a></small></div></aside></div>' +
-    // Band 5: full listings, with venues beside them
+    '<small>Unsubscribe any time. Emails are sent by Kit. <a href="https://www.deeside.com/privacy-policy-further-information/">Privacy policy</a></small></div>' +
+    '</aside></div>' +
+    // Band 4: full listings, with venues beside them
     '<div class="bnd lst-sec" id="dwh-lstband"><section aria-label="Coming up" id="dwh-list">' +
     '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 17 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
     '<div class="tb"><div class="f" role="group" aria-label="When"><button type="button" data-when="all" aria-pressed="true">All dates</button>' +
@@ -259,6 +252,15 @@
     '<p class="cnt" id="dwh-cnt" aria-live="polite">Loading listings</p><div id="dwh-rows"></div>' +
     '<button type="button" class="more" id="dwh-more" hidden>Show more</button></section>' +
     '<aside aria-label="Venues"><div class="lst" id="dwh-ven"></div></aside></div>' +
+    // Band 6: days out (stories ticked Days out or Walks and outdoors, then the walks), with the weather and tides beside them
+    '<div class="bnd" id="dwh-days-sec"><section aria-label="Days out"><h2 class="sec">Days out</h2>' +
+    '<div class="sst" id="dwh-wst"></div>' +
+    '<div id="dwh-walks-sub"><h3 class="sub">Walks</h3>' +
+    '<p class="hint">Five of the best near Deeside, from a stroll to a proper climb. Tap a walk for start points, toilets, dogs and buggies.</p>' +
+    '<div class="walks" id="dwh-walks"></div><p class="wsrc" id="dwh-wsrc"></p></div>' +
+    '<p class="lnkp"><button type="button" class="lnk" data-ql="type:Days out">See all days out in the listings</button></p></section>' +
+    '<aside aria-label="Weather"><div class="wbox"><h3>Weather for a day out</h3><div class="wx" id="dwh-wx"></div></div>' +
+    '</aside></div>' +
     '<div class="band"><div><h2>Running something local?</h2><p>Send us a photo of the flyer, or fill in the date, time, place and price. We check it before it goes on the page. Community events are listed free.</p></div>' +
     '<a class="btn" href="' + FLYER + '">Send us your event</a></div>' +
     '<p class="note">Listings come from the venues and are updated twice a day. Times, prices and availability can change, so check with the venue before you go.</p>';
@@ -606,10 +608,10 @@
       var c = storyCard(p); return c.replace('<a href=', '<a class="card" href=').replace('<h3>', '<span class="bd"><h3>').replace('</span></a>', '</span></span></a>');
     }).join('');
   }
-  // No story sections yet: our picks move down beside the walks, above the sign-up
+  // No story sections yet: our picks move down to the top of the eat and drink sidebar
   function noSections() {
-    var side = document.querySelector('#dwh-days-sec > aside');
-    side.insertBefore(document.getElementById('dwh-picks'), side.querySelector('.sig'));
+    var side = document.querySelector('#dwh-food-sec > aside');
+    side.insertBefore(document.getElementById('dwh-picks'), side.firstChild);
     document.getElementById('dwh-secband').hidden = true;
   }
   ttd.then(function (T) {

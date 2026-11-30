@@ -71,6 +71,23 @@
     '#dwh .stories h3{margin:0;font-size:17px;font-weight:800;line-height:1.3;color:#222}#dwh .stories span.d{font-size:13px;color:#555}',
     '#dwh .tool{border-top:1px solid #e1e4dd;padding-top:12px}',
     '#dwh section.blk{margin-top:44px}',
+    '#dwh .vw{display:flex;gap:0;margin:0 0 4px;float:right}#dwh .vw button{min-height:32px;padding:0 12px;font:600 13px "Open Sans",sans-serif;background:#fff;color:#222;border:1px solid #c4c9be;cursor:pointer}',
+    '#dwh .vw button+button{border-left:0}#dwh .vw button[aria-pressed="true"]{background:#222;color:#fff;border-color:#222}',
+    '#dwh .dh{clear:both;margin:22px 0 10px;font-size:17px;font-weight:800;color:#222;border-bottom:2px solid #222;padding-bottom:6px}#dwh .dh:first-child{margin-top:8px}',
+    '#dwh .dh small{font-size:13px;font-weight:600;color:#555;margin-left:8px}',
+    '#dwh .eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}',
+    '#dwh a.ec{display:flex;flex-direction:column;background:#fff;border:1px solid #e1e4dd;color:#222;text-decoration:none}',
+    '#dwh a.ec:hover h4{color:' + P + '}',
+    '#dwh .ec .im{position:relative;aspect-ratio:16/10;background:#f5f2fd;overflow:hidden}#dwh .ec .im img{width:100%;height:100%;object-fit:cover;display:block}',
+    '#dwh .ec .im .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-weight:800;font-size:15px;color:' + P + '}',
+    '#dwh .ec .st{position:absolute;left:0;bottom:0;background:#a23b00;color:#fff;font-size:12px;font-weight:700;padding:3px 8px}',
+    '#dwh .ec .st.few{background:#222}',
+    '#dwh .ec .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}',
+    '#dwh .ec .lb{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:' + P + '}',
+    '#dwh .ec h4{margin:0;font-size:16px;font-weight:800;line-height:1.3}',
+    '#dwh .ec .m{font-size:13.5px;color:#555}#dwh .ec .tp{font-size:13.5px;font-weight:700;color:#222}#dwh .ec .a{font-size:12.5px;color:#333}',
+    '@media (max-width:980px){#dwh .eg{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+    '@media (max-width:520px){#dwh .eg{gap:10px}#dwh .ec h4{font-size:14.5px}#dwh .ec .bd{padding:8px 9px 10px}}',
     '#dwh .wx{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:0;border:1px solid #ddd5f2;background:#f5f2fd}',
     '#dwh .wx div{flex:1 1 150px;padding:10px 14px;border-right:1px solid #ddd5f2}#dwh .wx div:last-child{border-right:0}',
     '#dwh .wx b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:' + P + '}#dwh .wx span{display:block;font-size:14.5px;color:#222;margin-top:3px}',
@@ -151,7 +168,7 @@
   function weekend() { var wd = today.getDay(), f = new Date(today); if (wd === 6) f.setDate(f.getDate() - 1); else if (wd === 0) f.setDate(f.getDate() - 2); else f.setDate(f.getDate() + (5 - wd)); var s = new Date(f); s.setDate(f.getDate() + 2); var a = ymd(f) < ymd(today) ? ymd(today) : ymd(f); return [a, ymd(s)]; }
   function within(e, a, b) { return up(e).some(function (s) { var k = s.slice(0, 10); return k >= a && k <= b; }); }
 
-  var all = [], state = { when: 'all', area: {}, flag: {}, type: '', q: '', shown: 25 };
+  var all = [], state = { view: 'cards', when: 'all', area: {}, flag: {}, type: '', q: '', shown: 24 };
 
   root.innerHTML =
     '<div class="sp">Put your venue or event in front of Deeside.com readers. <a href="https://www.deeside.com/advertise/">Sponsor this section</a></div>' +
@@ -187,6 +204,7 @@
     '<button type="button" data-flag="xmas" aria-pressed="false">Christmas</button><button type="button" data-flag="access" aria-pressed="false">Accessible</button>' +
     '<button type="button" data-flag="cinema" aria-pressed="false">Cinema</button></div>' +
     '<div class="q"><label for="dwh-q">Search</label><input id="dwh-q" type="search" placeholder="Show, venue or town" autocomplete="off"></div>' +
+    '<div class="vw" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Pictures</button><button type="button" data-view="list" aria-pressed="false">List</button></div>' +
     '<p class="cnt" id="dwh-cnt" aria-live="polite">Loading listings</p><div id="dwh-rows"></div>' +
     '<button type="button" class="more" id="dwh-more" hidden>Show more</button></section>' +
     '<aside aria-label="Venues"><div class="lst" id="dwh-new"></div><div class="lst" id="dwh-ven"></div></aside></div></section>' +
@@ -242,6 +260,43 @@
     return '<div class="wbox"><h3>' + esc(b.title) + '</h3><div class="lst">' + items.map(miniRow).join('') + '</div></div>';
   }
 
+
+  var WD = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+  function weekly(e) {
+    var u = up(e); if (u.length < 4) return '';
+    var k = d(u[0]).getDay(); if (!u.slice(0, 8).every(function (s) { return d(s).getDay() === k; })) return '';
+    return 'Every ' + WD[k].slice(0, -1);
+  }
+  function label(e) { var t = (e.types || [])[0]; return t === 'Shows and theatre' ? 'Theatre' : (t || (e.category === 'cinema' ? 'Cinema' : '')); }
+  function card(e, showDay) {
+    var u = up(e), f = d(u[0]), pr = price(e), ac = access(e, 1), wk = weekly(e), t = tm(f);
+    var when = wk ? wk + (t ? ', ' + t : '') : (run(e) ? (d(e.start) < today ? 'On now' : dayStr(f)) + ' to ' + dayStr(lastDate(e)) : (showDay ? dayStr(f) + (t ? ', ' : '') : '') + t);
+    var st = e.status === 'Sold out' ? '<span class="st">Sold out</span>' : (e.status === 'Few left' ? '<span class="st few">Few tickets left</span>' : '');
+    return '<a class="ec" href="' + esc(e.link) + '" target="_blank" rel="noopener"><span class="im">' +
+      '<span class="ph">' + esc(e.venue.split(' (')[0]) + '</span>' + (e.image ? '<img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + st + '</span>' +
+      '<span class="bd">' + (label(e) ? '<span class="lb">' + esc(label(e)) + '</span>' : '') + '<h4>' + esc(title(e)) + '</h4>' +
+      '<span class="m">' + esc(e.venue.split(' (')[0]) + ', ' + esc(e.town) + '</span>' +
+      ((when || pr) ? '<span class="tp">' + esc([when, pr].filter(Boolean).join(' · ')) + '</span>' : '') +
+      (ac ? '<span class="a">' + esc(ac) + '</span>' : '') + '</span></a>';
+  }
+  function cardsView(list) {
+    var tom = new Date(today); tom.setDate(tom.getDate() + 1);
+    var groups = [], idx = {}, regular = [], onnow = [];
+    list.forEach(function (e) {
+      if (weekly(e)) { regular.push(e); return; }
+      if (run(e) && d(e.start) < today) { onnow.push(e); return; }
+      var k = up(e)[0].slice(0, 10);
+      if (!idx[k]) { idx[k] = { k: k, items: [] }; groups.push(idx[k]); }
+      idx[k].items.push(e);
+    });
+    function head(k) { var x = d(k + 'T12:00:00'); return k === ymd(today) ? 'Today <small>' + dayStr(x) + '</small>' : (k === ymd(tom) ? 'Tomorrow <small>' + dayStr(x) + '</small>' : LONG_DAY[x.getDay()] + ' ' + x.getDate() + ' ' + LONG_MON[x.getMonth()] + (x.getFullYear() !== YR ? ' ' + x.getFullYear() : '')); }
+    var out = '';
+    if (onnow.length) out += '<h3 class="dh">On now <small>runs you can still catch</small></h3><div class="eg">' + onnow.map(function (e) { return card(e); }).join('') + '</div>';
+    groups.forEach(function (g) { out += '<h3 class="dh">' + head(g.k) + '</h3><div class="eg">' + g.items.map(function (e) { return card(e); }).join('') + '</div>'; });
+    if (regular.length) out += '<h3 class="dh">Every week <small>quizzes, clubs and regular nights</small></h3><div class="eg">' + regular.map(function (e) { return card(e); }).join('') + '</div>';
+    return out;
+  }
+
   function listRows() {
     var list = all.filter(function (e) {
       var wantCin = !!state.flag.cinema || state.type === 'Cinema';
@@ -260,13 +315,15 @@
     }).sort(function (a, b) { return up(a)[0] < up(b)[0] ? -1 : 1; });
     cnt.innerHTML = (state.type ? esc(state.type) + ': ' : '') + (list.length ? list.length + (list.length === 1 ? ' event' : ' events') : 'no events match') +
       (state.type ? ' <button type="button" class="clr" data-clear="1">Show everything</button>' : '');
-    rows.innerHTML = list.length ? list.slice(0, state.shown).map(function (e) {
+    if (state.view === 'list') {
+      rows.innerHTML = list.length ? list.slice(0, state.shown).map(function (e) {
       var sold = e.status === 'Sold out', pr = price(e), ac = access(e, 2);
       return '<div class="row"><span class="w">' + esc(whenShort(e)) + '</span><span><span class="t">' + esc(title(e)) + '</span>' +
         '<span class="m">' + esc(e.venue.split(' (')[0]) + ', ' + esc(e.town) + (pr ? ' · ' + esc(pr) : '') + (e.status === 'Few left' ? ' · few tickets left' : '') + '</span>' +
         (ac ? '<span class="a">' + esc(ac) + '</span>' : '') + '</span>' +
         (sold ? '<span class="so">Sold out</span>' : '<a class="b" href="' + esc(e.link) + '" target="_blank" rel="noopener" aria-label="Book ' + esc(title(e)) + '">' + (e.free ? 'Details' : 'Book') + '</a>') + '</div>';
     }).join('') : '<p class="empty">Nothing matches those filters. Try fewer filters or a different search.</p>';
+    } else { rows.innerHTML = list.length ? cardsView(list.slice(0, state.shown)) : '<p class="empty">Nothing matches those filters. Try fewer filters or a different search.</p>'; }
     more.hidden = list.length <= state.shown;
   }
 
@@ -302,9 +359,10 @@
 
   root.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b || !root.contains(b)) return;
-    if (b.id === 'dwh-more') { state.shown += 25; listRows(); return; }
+    if (b.id === 'dwh-more') { state.shown += 24; listRows(); return; }
+    if (b.dataset.view) { state.view = b.dataset.view; root.querySelectorAll('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); listRows(); return; }
     if (b.dataset.go) { var tg = document.getElementById(b.dataset.go); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    if (b.dataset.clear) { state.type = ''; root.querySelectorAll('[data-ql]').forEach(function (x) { x.removeAttribute('aria-pressed'); }); state.shown = 25; listRows(); return; }
+    if (b.dataset.clear) { state.type = ''; root.querySelectorAll('[data-ql]').forEach(function (x) { x.removeAttribute('aria-pressed'); }); state.shown = 24; listRows(); return; }
     if (b.dataset.ql) {
       var ty = b.dataset.ql.indexOf('type:') === 0 ? b.dataset.ql.slice(5) : '';
       state.when = b.dataset.ql === 'weekend' ? 'weekend' : 'all'; state.flag = {}; state.area = {}; state.type = ty;
@@ -312,15 +370,15 @@
       root.querySelectorAll('[data-ql]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       root.querySelectorAll('[data-when]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.when === state.when ? 'true' : 'false'); });
       root.querySelectorAll('[data-flag],[data-area]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.flag && state.flag[x.dataset.flag] ? 'true' : 'false'); });
-      state.shown = 25; listRows(); document.getElementById('dwh-list').scrollIntoView({ behavior: 'smooth' }); return;
+      state.shown = 24; listRows(); document.getElementById('dwh-list').scrollIntoView({ behavior: 'smooth' }); return;
     }
     if (b.dataset.when) { state.when = b.dataset.when; root.querySelectorAll('[data-when]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
     else if (b.dataset.area) { state.area[b.dataset.area] = !state.area[b.dataset.area]; b.setAttribute('aria-pressed', state.area[b.dataset.area] ? 'true' : 'false'); }
     else if (b.dataset.flag) { state.flag[b.dataset.flag] = !state.flag[b.dataset.flag]; b.setAttribute('aria-pressed', state.flag[b.dataset.flag] ? 'true' : 'false'); }
     else return;
-    state.shown = 25; listRows();
+    state.shown = 24; listRows();
   });
-  document.getElementById('dwh-q').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); state.shown = 25; listRows(); });
+  document.getElementById('dwh-q').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); state.shown = 24; listRows(); });
 
   Promise.all([
     fetch(BASE + 'events.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),

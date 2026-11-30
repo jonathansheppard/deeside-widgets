@@ -608,9 +608,9 @@
       var c = storyCard(p); return c.replace('<a href=', '<a class="card" href=').replace('<h3>', '<span class="bd"><h3>').replace('</span></a>', '</span></span></a>');
     }).join('');
   }
-  // No story sections yet: our picks move down to the top of the eat and drink sidebar
+  // No story sections yet: our picks move down to the top of the listings sidebar, above the venues
   function noSections() {
-    var side = document.querySelector('#dwh-food-sec > aside');
+    var side = document.querySelector('#dwh-lstband > aside');
     side.insertBefore(document.getElementById('dwh-picks'), side.firstChild);
     document.getElementById('dwh-secband').hidden = true;
   }

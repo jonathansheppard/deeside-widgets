@@ -116,6 +116,7 @@
     '#dwh .walk dt{color:#555}#dwh .walk dd{margin:0;color:#222}',
     '#dwh .walk .tide{margin-top:10px;padding:8px 10px;background:#f5f2fd;font-size:14px;color:#222}',
     '#dwh .walk .warn{margin-top:10px;font-size:13.5px;color:#7a2e00}',
+    '#dwh .walk details{margin-top:10px}#dwh .walk summary{cursor:pointer;font-size:14px;font-weight:700;color:' + P + '}#dwh .walk .k{margin-top:6px}',
     '#dwh .walk a.go{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:' + P + '}',
     '#dwh .wsrc{margin-top:12px;font-size:12.5px;color:#666}',
     '@media (max-width:760px){#dwh .walks{grid-template-columns:1fr}}',
@@ -228,11 +229,15 @@
     '<div class="bnd" id="dwh-secband"><div id="dwh-secs"></div>' +
     '<aside aria-label="Our picks" id="dwh-secside"><div class="wbox" id="dwh-picks"></div>' +
     '</aside></div>' +
+    // Band 4: eat and drink, with the hygiene and food events boxes beside them
+    '<div class="bnd" id="dwh-food-sec"><section aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="sst" id="dwh-food"></div>' +
+    '<div class="mkt" id="dwh-mkt"></div><div class="fbx fev" id="dwh-fev"></div></section>' +
+    '<aside aria-label="Food data"><div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p></aside></div>' +
     // Band 3: days out (stories ticked Days out or Walks and outdoors, then the walks), with the weather and tides beside them
     '<div class="bnd" id="dwh-days-sec"><section aria-label="Days out"><h2 class="sec">Days out</h2>' +
     '<div class="sst" id="dwh-wst"></div>' +
     '<div id="dwh-walks-sub"><h3 class="sub">Walks</h3>' +
-    '<p class="hint">Five of the best near Deeside, from a stroll to a proper climb. Start points, toilets, food, dogs and buggies on every walk.</p>' +
+    '<p class="hint">Five of the best near Deeside, from a stroll to a proper climb. Tap a walk for start points, toilets, dogs and buggies.</p>' +
     '<div class="walks" id="dwh-walks"></div><p class="wsrc" id="dwh-wsrc"></p></div>' +
     '<p class="lnkp"><button type="button" class="lnk" data-ql="type:Days out">See all days out in the listings</button></p></section>' +
     '<aside aria-label="Weather"><div class="wbox"><h3>Weather for a day out</h3><div class="wx" id="dwh-wx"></div></div>' +
@@ -240,10 +245,6 @@
     '<form action="https://app.kit.com/forms/10138030/subscriptions" method="post"><label for="dwh-em">Email address</label>' +
     '<input id="dwh-em" type="email" name="email_address" placeholder="Your email address" required><button type="submit">Sign up</button></form>' +
     '<small>Unsubscribe any time. Emails are sent by Kit. <a href="https://www.deeside.com/privacy-policy-further-information/">Privacy policy</a></small></div></aside></div>' +
-    // Band 4: eat and drink, with the hygiene and food events boxes beside them
-    '<div class="bnd" id="dwh-food-sec"><section aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="sst" id="dwh-food"></div>' +
-    '<div class="mkt" id="dwh-mkt"></div><div class="fbx fev" id="dwh-fev"></div></section>' +
-    '<aside aria-label="Food data"><div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p></aside></div>' +
     // Band 5: full listings, with venues beside them
     '<div class="bnd lst-sec" id="dwh-lstband"><section aria-label="Coming up" id="dwh-list">' +
     '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 17 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
@@ -508,11 +509,12 @@
     var hi = w.coastal ? tideNext(t, 1) : [];
     return '<article class="walk" id="walk-' + esc(w.id) + '"><h3>' + esc(w.name) + '</h3><div class="tn">' + esc(w.town) + '</div>' +
       '<div class="k">' + esc(w.distance) + ' · ' + esc(w.time) + ' · ' + esc(w.grade) + '</div>' +
-      '<p>' + esc(w.about) + '</p><dl>' + rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
       (w.coastal ? '<div class="tide">Coastal walk. ' + (hi.length ? 'Next high tide at Connah\'s Quay: <b>' + hi[0] + '</b>. ' : '') + 'Keep off the sands and marsh as the tide comes in.</div>' : '') +
       (w.exposed ? '<div class="warn">Exposed summit: it is colder and windier at the top, so check the forecast first.</div>' : '') +
+      '<details><summary>Start, parking, toilets, dogs and buggies</summary>' +
+      '<p>' + esc(w.about) + '</p><dl>' + rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
       (w.seasonal ? '<div class="warn">' + esc(w.seasonal) + '.</div>' : '') +
-      (w.link ? '<a class="go" href="' + esc(w.link) + '"' + (/deeside\.com/.test(w.link) ? '' : ' target="_blank" rel="noopener"') + '>' + esc(w.link_text || 'More') + '</a>' : '') + '</article>';
+      (w.link ? '<a class="go" href="' + esc(w.link) + '"' + (/deeside\.com/.test(w.link) ? '' : ' target="_blank" rel="noopener"') + '>' + esc(w.link_text || 'More') + '</a>' : '') + '</details></article>';
   }
   Promise.all([
     fetch(BASE + 'walks.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),

@@ -34,9 +34,11 @@
     '#dwh .ql button,#dwh .f button{min-height:40px;padding:0 15px;border:1px solid #a9b39d;border-radius:22px;background:#f2f5ee;color:#2d2d2d;font:600 14px "Open Sans",sans-serif;cursor:pointer}',
     '#dwh .ql button:hover,#dwh .f button:hover{border-color:#2d2d2d}',
     '#dwh .ql .tt{font-size:15px;font-weight:800;color:#222;padding:6px 6px 6px 0}',
-    '#dwh .sel{display:flex;flex-wrap:wrap;gap:10px 16px;margin:4px 0 2px}#dwh .sel label{display:flex;align-items:center;gap:8px;font-size:14px;color:#555}',
-    '#dwh .sel select{min-height:40px;padding:0 34px 0 12px;border:1px solid #a9b39d;border-radius:22px;background:#f2f5ee;color:#2d2d2d;font:600 14px "Open Sans",sans-serif;cursor:pointer}',
-    '#dwh .sel select.on{background:#2d2d2d;border-color:#2d2d2d;color:#fff}',
+    '#dwh .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}#dwh .tb .f{margin:0}',
+    '#dwh .sel{display:flex;gap:8px}',
+    '#dwh .sel select{-webkit-appearance:none;appearance:none;min-height:40px;padding:0 34px 0 15px;border:1px solid #a9b39d;border-radius:22px;background:#f2f5ee url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%232d2d2d%27 stroke-width=%272%27/%3E%3C/svg%3E") no-repeat right 14px center;color:#2d2d2d;font:600 14px "Open Sans",sans-serif;cursor:pointer}',
+    '#dwh .sel select:hover{border-color:#2d2d2d}',
+    '#dwh .sel select.on{background-color:#2d2d2d;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%272%27/%3E%3C/svg%3E");border-color:#2d2d2d;color:#fff;font-weight:700}',
     '@media (max-width:760px){#dwh .ql{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#dwh .ql::-webkit-scrollbar{display:none}#dwh .ql button,#dwh .ql .tt{flex:0 0 auto;white-space:nowrap}}',
     '#dwh .ql button[aria-pressed="true"],#dwh .f button[aria-pressed="true"]{background:#2d2d2d;border-color:#2d2d2d;color:#fff;font-weight:700}',
     '#dwh .clr{margin-left:10px;background:none;border:0;font:600 13px "Open Sans",sans-serif;color:' + P + ';cursor:pointer;text-decoration:underline}',
@@ -44,9 +46,9 @@
     '#dwh h2.sec{margin:0;font-size:24px;font-weight:800;color:#222;border-bottom:3px solid #222;padding-bottom:8px}',
     '#dwh .hint{margin:8px 0 12px;font-size:14px;color:#555}',
     '#dwh .f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}',
-    '#dwh button:focus-visible,#dwh a:focus-visible,#dwh input:focus-visible{outline:3px solid #b9a3ff;outline-offset:2px}',
-    '#dwh .q{display:flex;gap:10px;align-items:center;margin:10px 0 6px}#dwh .q label{font-size:14px;color:#555}',
-    '#dwh .q input{flex:1;max-width:360px;min-height:40px;padding:0 12px;border:1px solid #c4c9be;font:500 15px "Open Sans",sans-serif}',
+    '#dwh button:focus-visible,#dwh a:focus-visible,#dwh input:focus-visible,#dwh select:focus-visible{outline:3px solid #b9a3ff;outline-offset:2px}',
+    '#dwh .q{display:flex;gap:12px;align-items:center;margin:0 0 6px}',
+    '#dwh .q input{flex:1;min-width:0;min-height:40px;padding:0 12px;border:1px solid #c4c9be;font:500 15px "Open Sans",sans-serif}',
     '#dwh .cnt{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#555;margin:10px 0 0}',
     '#dwh .row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #e1e4dd}',
     '#dwh .row .w{font-size:14px;font-weight:700;color:' + P + '}',
@@ -88,7 +90,7 @@
     '#dwh .fbx a.more{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:' + P + '}',
     '#dwh .fsrc{margin-top:10px;font-size:12.5px;color:#666}',
     '@media (max-width:860px){#dwh .fbx{grid-template-columns:1fr}}',
-    '#dwh .vw{display:flex;gap:0;margin:0 0 4px;float:right}#dwh .vw button{min-height:32px;padding:0 12px;font:600 13px "Open Sans",sans-serif;background:#fff;color:#222;border:1px solid #c4c9be;cursor:pointer}',
+    '#dwh .vw{display:flex;gap:0;flex:0 0 auto}#dwh .vw button{min-height:40px;padding:0 12px;font:600 13px "Open Sans",sans-serif;background:#fff;color:#222;border:1px solid #c4c9be;cursor:pointer}',
     '#dwh .vw button+button{border-left:0}#dwh .vw button[aria-pressed="true"]{background:#222;color:#fff;border-color:#222}',
     '#dwh .dh{clear:both;margin:22px 0 10px;font-size:17px;font-weight:800;color:#222;border-bottom:2px solid #222;padding-bottom:6px}#dwh .dh:first-child{margin-top:8px}',
     '#dwh .dh small{font-size:13px;font-weight:600;color:#555;margin-left:8px}',
@@ -209,18 +211,18 @@
     '</aside></div>' +
     '<section class="lst-sec" aria-label="Listings">' +
     '<div class="ql" role="group" aria-label="Things to do"><span class="tt">Things to do</span>' +
-    ['Family', 'Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops', 'Cinema'].map(function (t) {
+    ['Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops'].map(function (t) {
       return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '<button type="button" data-go="dwh-walks-sec">Walks</button><button type="button" data-go="dwh-food-sec">Eat and drink</button></div>' +
     '<div class="cols"><section aria-label="Coming up" id="dwh-list">' +
     '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 14 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
-    '<div class="f" role="group" aria-label="When"><button type="button" data-when="all" aria-pressed="true">All dates</button>' +
+    '<div class="tb"><div class="f" role="group" aria-label="When"><button type="button" data-when="all" aria-pressed="true">All dates</button>' +
     '<button type="button" data-when="weekend" aria-pressed="false">This weekend</button><button type="button" data-when="week" aria-pressed="false">Next 7 days</button></div>' +
-    '<div class="sel"><label>Area <select id="dwh-area"><option value="">Anywhere</option>' +
-    ['Flintshire', 'Wrexham', 'Chester and Cheshire', 'Wider North Wales'].map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join('') + '</select></label>' +
-    '<label>Show <select id="dwh-flag"><option value="">Everything</option><option value="free">Free</option><option value="family">Family</option>' +
-    '<option value="xmas">Christmas</option><option value="access">Accessible</option><option value="cinema">Cinema</option></select></label></div>' +
-    '<div class="q"><label for="dwh-q">Search</label><input id="dwh-q" type="search" placeholder="Show, venue or town" autocomplete="off"></div>' +
-    '<div class="vw" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Pictures</button><button type="button" data-view="list" aria-pressed="false">List</button></div>' +
+    '<div class="sel"><select id="dwh-area" aria-label="Area"><option value="">All areas</option>' +
+    ['Flintshire', 'Wrexham', 'Chester and Cheshire', 'Wider North Wales'].map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join('') + '</select>' +
+    '<select id="dwh-flag" aria-label="Type of event"><option value="">All types</option><option value="free">Free</option><option value="family">Family</option>' +
+    '<option value="xmas">Christmas</option><option value="access">Accessible</option><option value="cinema">Cinema</option></select></div></div>' +
+    '<div class="q"><input id="dwh-q" type="search" placeholder="Search by show, venue or town" aria-label="Search listings" autocomplete="off">' +
+    '<div class="vw" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Pictures</button><button type="button" data-view="list" aria-pressed="false">List</button></div></div>' +
     '<p class="cnt" id="dwh-cnt" aria-live="polite">Loading listings</p><div id="dwh-rows"></div>' +
     '<button type="button" class="more" id="dwh-more" hidden>Show more</button></section>' +
     '<aside aria-label="Venues"><div class="lst" id="dwh-new"></div><div class="lst" id="dwh-ven"></div></aside></div></section>' +

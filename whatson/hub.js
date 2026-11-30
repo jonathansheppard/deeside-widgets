@@ -533,7 +533,7 @@
     var fd = function (s) { if (!s) return ''; var x = new Date(s + 'T12:00:00'); return x.getDate() + ' ' + MON[x.getMonth()]; };
     var ev = all.filter(function (e) { return (e.types || []).indexOf('Food and drink') >= 0 || /\b(food|street food|farmers'? market|makers market|christmas market|beer festival|gin festival|tasting)\b/i.test(e.title); })
       .sort(function (a, b) { return up(a)[0] < up(b)[0] ? -1 : 1; }).slice(0, 6);
-    var nw = (F.new || []).slice(0, 8), fv = (F.fives || []).slice(0, 8);
+    var nw = (F.new || []).slice(0, 5), fv = (F.fives || []).slice(0, 5);
     var h = '';
     h += '<div class="lil"><h3>New on the scene</h3><p class="sub">New, or under new owners, and waiting for a first hygiene inspection</p>' +
       (nw.length ? nw.map(function (x) { return '<span class="it"><b>' + esc(x.name) + '</b><span>' + esc(x.type) + (x.town ? ', ' + esc(x.town) : '') + '</span></span>'; }).join('') : '<p class="sub">Nothing new this week.</p>') +

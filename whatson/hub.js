@@ -166,7 +166,7 @@
     '#dwh .walks{grid-template-columns:repeat(2,minmax(0,1fr))}#dwh #dwh-wst{margin-bottom:8px}',
     '#dwh h3.sub{margin:28px 0 0;font-size:19px;font-weight:800;color:#222;border-bottom:1px solid #222;padding-bottom:6px}#dwh .sst:empty + #dwh-walks-sub h3.sub{margin-top:16px}',
     '#dwh .lnkp{margin:18px 0 0}#dwh .lnk{background:none;border:0;padding:0;font:700 15px "Open Sans",sans-serif;color:' + P + ';cursor:pointer;text-decoration:underline}',
-    '@media (max-width:760px){#dwh .bnd{grid-template-columns:1fr;gap:24px;margin-top:32px}#dwh .sst{grid-template-columns:1fr}#dwh .sst .sm a{grid-template-columns:96px minmax(0,1fr)}#dwh #dwh-lstband > aside{display:none}#dwh .walks{grid-template-columns:1fr}}',
+    '@media (max-width:760px){#dwh .bnd{grid-template-columns:1fr;gap:24px;margin-top:32px}#dwh .sst{grid-template-columns:1fr}#dwh .sst .sm a{grid-template-columns:96px minmax(0,1fr)}#dwh #dwh-lstband > aside .lst{display:none}#dwh #dwh-lstband > aside{position:static}#dwh .walks{grid-template-columns:1fr}}',
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -232,12 +232,7 @@
     // Band 3: eat and drink, with the hygiene and food events boxes beside them
     '<div class="bnd" id="dwh-food-sec"><section aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="sst" id="dwh-food"></div>' +
     '<div class="mkt" id="dwh-mkt"></div><div class="fbx fev" id="dwh-fev"></div></section>' +
-    '<aside aria-label="Food data"><div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p>' +
-    '<div class="wbox sig"><h3>Get Deeside in your inbox</h3><p style="margin:6px 0 0;font-size:14.5px;color:#333">The top stories, roads, trains and cheapest fuel near you, at 7am. Free.</p>' +
-    '<form action="https://app.kit.com/forms/10138030/subscriptions" method="post"><label for="dwh-em">Email address</label>' +
-    '<input id="dwh-em" type="email" name="email_address" placeholder="Your email address" required><button type="submit">Sign up</button></form>' +
-    '<small>Unsubscribe any time. Emails are sent by Kit. <a href="https://www.deeside.com/privacy-policy-further-information/">Privacy policy</a></small></div>' +
-    '</aside></div>' +
+    '<aside aria-label="Food data"><div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p></aside></div>' +
     // Band 4: full listings, with venues beside them
     '<div class="bnd lst-sec" id="dwh-lstband"><section aria-label="Coming up" id="dwh-list">' +
     '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 17 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
@@ -251,7 +246,12 @@
     '<div class="vw" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Pictures</button><button type="button" data-view="list" aria-pressed="false">List</button></div></div>' +
     '<p class="cnt" id="dwh-cnt" aria-live="polite">Loading listings</p><div id="dwh-rows"></div>' +
     '<button type="button" class="more" id="dwh-more" hidden>Show more</button></section>' +
-    '<aside aria-label="Venues"><div class="lst" id="dwh-ven"></div></aside></div>' +
+    '<aside aria-label="Venues"><div class="lst" id="dwh-ven"></div>' +
+    '<div class="wbox sig"><h3>Get Deeside in your inbox</h3><p style="margin:6px 0 0;font-size:14.5px;color:#333">The top stories, roads, trains and cheapest fuel near you, at 7am. Free.</p>' +
+    '<form action="https://app.kit.com/forms/10138030/subscriptions" method="post"><label for="dwh-em">Email address</label>' +
+    '<input id="dwh-em" type="email" name="email_address" placeholder="Your email address" required><button type="submit">Sign up</button></form>' +
+    '<small>Unsubscribe any time. Emails are sent by Kit. <a href="https://www.deeside.com/privacy-policy-further-information/">Privacy policy</a></small></div>' +
+    '</aside></div>' +
     // Band 6: days out (stories ticked Days out or Walks and outdoors, then the walks), with the weather and tides beside them
     '<div class="bnd" id="dwh-days-sec"><section aria-label="Days out"><h2 class="sec">Days out</h2>' +
     '<div class="sst" id="dwh-wst"></div>' +

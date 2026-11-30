@@ -1,0 +1,365 @@
+{
+ "updated": "2026-11-30T07:10:02+00:00",
+ "records_from": "2026-11-01",
+ "source": "Food Standards Agency food hygiene ratings (Open Government Licence)",
+ "new": [
+  {
+   "name": "Zaks Preps",
+   "type": "Restaurant or café",
+   "town": "Northop",
+   "postcode": "CH7 6WA",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": "2026-11-11"
+  },
+  {
+   "name": "Wings Club",
+   "type": "Restaurant or café",
+   "town": "Broughton",
+   "postcode": "CH4 0NQ",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Westway Warehouse",
+   "type": "Takeaway",
+   "town": "Sandycroft",
+   "postcode": "CH5 2DH",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Top Steak The Breakfast House",
+   "type": "Restaurant or café",
+   "town": "Mold",
+   "postcode": "CH7 1BH",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "The Waite Collective",
+   "type": "Restaurant or café",
+   "town": "Higher Kinnerton",
+   "postcode": "CH4 9AR",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "The Swan",
+   "type": "Pub or bar",
+   "town": "Higher Kinnerton",
+   "postcode": "CH4 9AJ",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "The Sandwich Corner",
+   "type": "Takeaway",
+   "town": "Sandycroft",
+   "postcode": "CH5 2DT",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "The Ritz Cafe Ltd",
+   "type": "Restaurant or café",
+   "town": "Flint",
+   "postcode": "CH6 5NR",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "The Padel Club Chester",
+   "type": "Restaurant or café",
+   "town": "CH1 4QT",
+   "postcode": "CH1 4QT",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "The Old Blacksmiths Tavern",
+   "type": "Restaurant or café",
+   "town": "CH8 9DX",
+   "postcode": "CH8 9DX",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "The Grazing Gals",
+   "type": "Restaurant or café",
+   "town": "Mostyn",
+   "postcode": "CH8 9DZ",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Starbucks",
+   "type": "Restaurant or café",
+   "town": "CH8 8RF",
+   "postcode": "CH8 8RF",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Smash and Spice",
+   "type": "Takeaway",
+   "town": "Shotton",
+   "postcode": "CH5 1BX",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Searle-Jones Cake Design",
+   "type": "Restaurant or café",
+   "town": "LL12",
+   "postcode": "LL12",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Royal Shawarma",
+   "type": "Takeaway",
+   "town": "Queensferry",
+   "postcode": "CH5 1SX",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Panku Streetfood",
+   "type": "Takeaway",
+   "town": "Queensferry",
+   "postcode": "CH5 1TP",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "PPD Community Hwb CIC",
+   "type": "Restaurant or café",
+   "town": "Penyffordd",
+   "postcode": "CH4 0JE",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Our Growing Space CIC",
+   "type": "Restaurant or café",
+   "town": "Bagillt",
+   "postcode": "CH6 6JN",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Mumbai Lounge",
+   "type": "Restaurant or café",
+   "town": "Buckley",
+   "postcode": "CH7 2JA",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "La Carte",
+   "type": "Food van",
+   "town": "Nercwys",
+   "postcode": "CH7 4EE",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Kebab Station",
+   "type": "Takeaway",
+   "town": "Queensferry",
+   "postcode": "CH5 1SX",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Just Steak in-it",
+   "type": "Food van",
+   "town": "",
+   "postcode": "CH7",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Honeys Roast",
+   "type": "Food van",
+   "town": "Caergwrle",
+   "postcode": "LL12 9DT",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Deadwood Smokehouse",
+   "type": "Restaurant or café",
+   "town": "CH7 1ES",
+   "postcode": "CH7 1ES",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Darkwater",
+   "type": "Restaurant or café",
+   "town": "",
+   "postcode": "CH7",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Cosy Coffee House",
+   "type": "Restaurant or café",
+   "town": "Mold",
+   "postcode": "CH7 1NZ",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Club Spice",
+   "type": "Restaurant or café",
+   "town": "Mold",
+   "postcode": "CH7 1BH",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Caprinos Pizza",
+   "type": "Takeaway",
+   "town": "Shotton",
+   "postcode": "CH5 1BZ",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  },
+  {
+   "name": "Caffi Hyfryd",
+   "type": "Restaurant or café",
+   "town": "CH6 5QL",
+   "postcode": "CH6 5QL",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": ""
+  }
+ ],
+ "fives": [
+  {
+   "name": "Daleside Garden Centre",
+   "type": "Restaurant or café",
+   "town": "Hawarden",
+   "postcode": "CH5 3HF",
+   "rating": "5",
+   "inspected": "2026-11-09",
+   "first_seen": ""
+  },
+  {
+   "name": "Fields and flowers play cafe LTD",
+   "type": "Restaurant or café",
+   "town": "Saltney",
+   "postcode": "CH4 0BL",
+   "rating": "5",
+   "inspected": "2026-11-06",
+   "first_seen": ""
+  },
+  {
+   "name": "Alexander's",
+   "type": "Restaurant or café",
+   "town": "Mold",
+   "postcode": "CH7 1BH",
+   "rating": "5",
+   "inspected": "2026-11-05",
+   "first_seen": ""
+  },
+  {
+   "name": "Belvedere Italian Restaurant",
+   "type": "Restaurant or café",
+   "town": "Mold",
+   "postcode": "CH7 1HQ",
+   "rating": "5",
+   "inspected": "2026-11-04",
+   "first_seen": ""
+  },
+  {
+   "name": "Eastern Red",
+   "type": "Restaurant or café",
+   "town": "Mold",
+   "postcode": "CH7 1EJ",
+   "rating": "5",
+   "inspected": "2026-11-04",
+   "first_seen": ""
+  },
+  {
+   "name": "The Genuine Dining Company",
+   "type": "Restaurant or café",
+   "town": "Talacre",
+   "postcode": "CH8 9RD",
+   "rating": "5",
+   "inspected": "2026-10-30",
+   "first_seen": ""
+  },
+  {
+   "name": "Caffinaafi (The VC Hub)",
+   "type": "Restaurant or café",
+   "town": "Connah's Quay",
+   "postcode": "CH5 4PJ",
+   "rating": "5",
+   "inspected": "2026-10-28",
+   "first_seen": ""
+  },
+  {
+   "name": "Slim Chickens",
+   "type": "Restaurant or café",
+   "town": "Broughton",
+   "postcode": "CH4 0DP",
+   "rating": "5",
+   "inspected": "2026-10-23",
+   "first_seen": ""
+  },
+  {
+   "name": "Oh Crepe",
+   "type": "Food van",
+   "town": "",
+   "postcode": "CH7",
+   "rating": "5",
+   "inspected": "2026-10-22",
+   "first_seen": ""
+  },
+  {
+   "name": "River View Snacks",
+   "type": "Restaurant or café",
+   "town": "Connah's Quay",
+   "postcode": "CH5 4DS",
+   "rating": "5",
+   "inspected": "2026-10-20",
+   "first_seen": ""
+  }
+ ],
+ "counts": {
+  "places": 622,
+  "awaiting": 29,
+  "five": 502
+ }
+}

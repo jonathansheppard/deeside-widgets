@@ -71,6 +71,15 @@
     '#dwh .stories h3{margin:0;font-size:17px;font-weight:800;line-height:1.3;color:#222}#dwh .stories span.d{font-size:13px;color:#555}',
     '#dwh .tool{border-top:1px solid #e1e4dd;padding-top:12px}',
     '#dwh section.blk{margin-top:44px}',
+    '#dwh .fbx{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}',
+    '#dwh .fbx > div{border:1px solid #e1e4dd;border-top:4px solid ' + P + ';background:#fff;padding:14px 16px}',
+    '#dwh .fbx > div.lil{background:#f5f2fd;border-color:#ddd5f2;border-top-color:' + P + '}',
+    '#dwh .fbx h3{margin:0;font-size:18px;font-weight:800;color:#222}#dwh .fbx .sub{margin:4px 0 8px;font-size:13px;color:#555}',
+    '#dwh .fbx .it{display:block;padding:7px 0;border-bottom:1px solid #e1e4dd;color:#222;text-decoration:none}#dwh .fbx .it:last-child{border-bottom:0}',
+    '#dwh .fbx .it b{display:block;font-size:15px}#dwh .fbx .it span{display:block;font-size:13px;color:#555;margin-top:1px}',
+    '#dwh .fbx a.more{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:' + P + '}',
+    '#dwh .fsrc{margin-top:10px;font-size:12.5px;color:#666}',
+    '@media (max-width:860px){#dwh .fbx{grid-template-columns:1fr}}',
     '#dwh .vw{display:flex;gap:0;margin:0 0 4px;float:right}#dwh .vw button{min-height:32px;padding:0 12px;font:600 13px "Open Sans",sans-serif;background:#fff;color:#222;border:1px solid #c4c9be;cursor:pointer}',
     '#dwh .vw button+button{border-left:0}#dwh .vw button[aria-pressed="true"]{background:#222;color:#fff;border-color:#222}',
     '#dwh .dh{clear:both;margin:22px 0 10px;font-size:17px;font-weight:800;color:#222;border-bottom:2px solid #222;padding-bottom:6px}#dwh .dh:first-child{margin-top:8px}',
@@ -191,7 +200,7 @@
     '<section class="lst-sec" aria-label="Listings">' +
     '<div class="ql" role="group" aria-label="Things to do"><span class="tt">Things to do</span>' +
     ['Family', 'Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops', 'Food and drink', 'Cinema'].map(function (t) {
-      return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '<button type="button" data-go="dwh-walks-sec">Walks</button></div>' +
+      return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '<button type="button" data-go="dwh-walks-sec">Walks</button><button type="button" data-go="dwh-food-sec">Eat and drink</button></div>' +
     '<div class="ql ql2" role="group" aria-label="Quick links"><button type="button" data-ql="weekend">This weekend</button><button type="button" data-ql="free">Free</button>' +
     '<button type="button" data-ql="xmas">Christmas</button><button type="button" data-ql="access">Accessible performances</button></div>' +
     '<div class="cols"><section aria-label="Coming up" id="dwh-list">' +
@@ -211,7 +220,8 @@
     '<section class="blk" id="dwh-walks-sec" aria-label="Walks"><h2 class="sec">Walks</h2>' +
     '<p class="hint">Five of the best near Deeside, from a stroll to a proper climb. Start points, toilets, food, dogs and buggies on every walk.</p>' +
     '<div class="wx" id="dwh-wx"></div><div class="walks" id="dwh-walks"></div><p class="wsrc" id="dwh-wsrc"></p></section>' +
-    '<section class="blk" aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="stories" id="dwh-food"></div></section>' +
+    '<section class="blk" id="dwh-food-sec" aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="stories" id="dwh-food"></div>' +
+    '<div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p></section>' +
     '<div class="band"><div><h2>Running something local?</h2><p>Send us a photo of the flyer, or fill in the date, time, place and price. We check it before it goes on the page. Community events are listed free.</p></div>' +
     '<a class="btn" href="' + FLYER + '">Send us your event</a></div>' +
     '<p class="note">Listings come from the venues and are updated twice a day. Times, prices and availability can change, so check with the venue before you go.</p>';
@@ -402,6 +412,7 @@
     document.getElementById('dwh-picks').innerHTML = picksBox(cfg);
     document.getElementById('dwh-boxes').innerHTML = (cfg.boxes || []).map(matchBox).join('');
     listRows(); sideLists();
+    foodData.then(foodBoxes);
   }).catch(function () { cnt.textContent = 'Listings could not be loaded just now. Please try again later.'; });
 
 
@@ -442,7 +453,27 @@
     if (W.checked) { var c = new Date(W.checked + 'T12:00:00'); document.getElementById('dwh-wsrc').textContent = 'Walk details checked ' + c.getDate() + ' ' + LONG_MON[c.getMonth()] + ' ' + c.getFullYear() + ' against Natural Resources Wales, the Wales Coast Path, Flintshire County Council and the sites themselves. Weather: Met Office. Tides: Admiralty.'; }
   }).catch(function () { var s = document.getElementById('dwh-walks-sec'); if (s) s.hidden = true; });
 
-  tagPosts(TAG_FOOD, 1).then(function (food) {
+
+  function foodBoxes(F) {
+    var fd = function (s) { if (!s) return ''; var x = new Date(s + 'T12:00:00'); return x.getDate() + ' ' + MON[x.getMonth()]; };
+    var ev = all.filter(function (e) { return (e.types || []).indexOf('Food and drink') >= 0 || /\b(food|street food|farmers'? market|makers market|christmas market|beer festival|gin festival|tasting)\b/i.test(e.title); })
+      .sort(function (a, b) { return up(a)[0] < up(b)[0] ? -1 : 1; }).slice(0, 6);
+    var nw = (F.new || []).slice(0, 8), fv = (F.fives || []).slice(0, 8);
+    var h = '';
+    h += '<div class="lil"><h3>New on the scene</h3><p class="sub">New, or under new owners, and waiting for a first hygiene inspection</p>' +
+      (nw.length ? nw.map(function (x) { return '<span class="it"><b>' + esc(x.name) + '</b><span>' + esc(x.type) + (x.town ? ', ' + esc(x.town) : '') + '</span></span>'; }).join('') : '<p class="sub">Nothing new this week.</p>') +
+      ((F.new || []).length > 8 ? '<a class="more" href="https://hygiene.deeside.com/">See all ' + F.new.length + '</a>' : '') + '</div>';
+    h += '<div><h3>Top marks lately</h3><p class="sub">The latest places to eat and drink inspected and rated 5</p>' +
+      fv.map(function (x) { return '<span class="it"><b>' + esc(x.name) + '</b><span>' + esc(x.town || x.type) + ', rated 5 on ' + fd(x.inspected) + '</span></span>'; }).join('') +
+      '<a class="more" href="https://hygiene.deeside.com/">Check any café, pub or takeaway</a></div>';
+    h += '<div><h3>Food and drink events</h3><p class="sub">Markets, festivals, tastings and supper clubs</p>' +
+      (ev.length ? ev.map(function (e) { return '<a class="it" href="' + esc(e.link) + '" target="_blank" rel="noopener"><b>' + esc(title(e)) + '</b><span>' + esc(e.venue.split(' (')[0]) + ', ' + esc(whenShort(e)) + '</span></a>'; }).join('') : '<p class="sub">None listed just now.</p>') + '</div>';
+    document.getElementById('dwh-fbx').innerHTML = h;
+    if (F.updated) { var u = new Date(F.updated); document.getElementById('dwh-fsrc').textContent = 'Hygiene ratings: Food Standards Agency, updated ' + u.getDate() + ' ' + LONG_MON[u.getMonth()] + ' ' + u.getFullYear() + '. ' + (F.counts ? F.counts.five + ' of ' + F.counts.places + ' places to eat and drink on our hygiene map are rated 5.' : ''); }
+  }
+  var foodData = fetch(BASE + 'food.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+
+  tagPosts(TAG_FOOD, 2).then(function (food) {
     document.getElementById('dwh-food').innerHTML = (food || []).map(storyCard).join('') +
       '<a class="tool" href="https://hygiene.deeside.com/"><span class="lab">Tool</span><h3>Food hygiene ratings: check a café, pub or takeaway before you go</h3></a>';
   });

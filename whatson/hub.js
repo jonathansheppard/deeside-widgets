@@ -71,6 +71,21 @@
     '#dwh .stories h3{margin:0;font-size:17px;font-weight:800;line-height:1.3;color:#222}#dwh .stories span.d{font-size:13px;color:#555}',
     '#dwh .tool{border-top:1px solid #e1e4dd;padding-top:12px}',
     '#dwh section.blk{margin-top:44px}',
+    '#dwh .wx{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:0;border:1px solid #ddd5f2;background:#f5f2fd}',
+    '#dwh .wx div{flex:1 1 150px;padding:10px 14px;border-right:1px solid #ddd5f2}#dwh .wx div:last-child{border-right:0}',
+    '#dwh .wx b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:' + P + '}#dwh .wx span{display:block;font-size:14.5px;color:#222;margin-top:3px}',
+    '#dwh .walks{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}',
+    '#dwh .walk{border:1px solid #e1e4dd;border-top:4px solid ' + P + ';background:#fff;padding:14px 16px 16px}',
+    '#dwh .walk h3{margin:0;font-size:19px;font-weight:800;color:#222}#dwh .walk .tn{font-size:13px;color:#555;margin-top:2px}',
+    '#dwh .walk .k{margin:10px 0 0;font-size:14.5px;font-weight:700;color:#222}',
+    '#dwh .walk p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#333}',
+    '#dwh .walk dl{margin:10px 0 0;display:grid;grid-template-columns:92px 1fr;gap:5px 10px;font-size:14px}',
+    '#dwh .walk dt{color:#555}#dwh .walk dd{margin:0;color:#222}',
+    '#dwh .walk .tide{margin-top:10px;padding:8px 10px;background:#f5f2fd;font-size:14px;color:#222}',
+    '#dwh .walk .warn{margin-top:10px;font-size:13.5px;color:#7a2e00}',
+    '#dwh .walk a.go{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:' + P + '}',
+    '#dwh .wsrc{margin-top:12px;font-size:12.5px;color:#666}',
+    '@media (max-width:760px){#dwh .walks{grid-template-columns:1fr}}',
     '#dwh .band{margin-top:44px;background:#f5f2fd;border:1px solid #ddd5f2;border-top:4px solid ' + P + ';padding:22px 24px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}',
     '#dwh .band h2{margin:0;font-size:22px;font-weight:800;color:#222}#dwh .band p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#333;max-width:620px}',
     '#dwh .note{margin:26px 0 0;font-size:13px;color:#555}',
@@ -159,7 +174,7 @@
     '<section class="lst-sec" aria-label="Listings">' +
     '<div class="ql" role="group" aria-label="Things to do"><span class="tt">Things to do</span>' +
     ['Family', 'Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops', 'Food and drink', 'Cinema'].map(function (t) {
-      return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '</div>' +
+      return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '<button type="button" data-go="dwh-walks-sec">Walks</button></div>' +
     '<div class="ql ql2" role="group" aria-label="Quick links"><button type="button" data-ql="weekend">This weekend</button><button type="button" data-ql="free">Free</button>' +
     '<button type="button" data-ql="xmas">Christmas</button><button type="button" data-ql="access">Accessible performances</button></div>' +
     '<div class="cols"><section aria-label="Coming up" id="dwh-list">' +
@@ -175,6 +190,9 @@
     '<p class="cnt" id="dwh-cnt" aria-live="polite">Loading listings</p><div id="dwh-rows"></div>' +
     '<button type="button" class="more" id="dwh-more" hidden>Show more</button></section>' +
     '<aside aria-label="Venues"><div class="lst" id="dwh-new"></div><div class="lst" id="dwh-ven"></div></aside></div></section>' +
+    '<section class="blk" id="dwh-walks-sec" aria-label="Walks"><h2 class="sec">Walks</h2>' +
+    '<p class="hint">Five of the best near Deeside, from a stroll to a proper climb. Start points, toilets, food, dogs and buggies on every walk.</p>' +
+    '<div class="wx" id="dwh-wx"></div><div class="walks" id="dwh-walks"></div><p class="wsrc" id="dwh-wsrc"></p></section>' +
     '<section class="blk" aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="stories" id="dwh-food"></div></section>' +
     '<div class="band"><div><h2>Running something local?</h2><p>Send us a photo of the flyer, or fill in the date, time, place and price. We check it before it goes on the page. Community events are listed free.</p></div>' +
     '<a class="btn" href="' + FLYER + '">Send us your event</a></div>' +
@@ -285,6 +303,7 @@
   root.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b || !root.contains(b)) return;
     if (b.id === 'dwh-more') { state.shown += 25; listRows(); return; }
+    if (b.dataset.go) { var tg = document.getElementById(b.dataset.go); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (b.dataset.clear) { state.type = ''; root.querySelectorAll('[data-ql]').forEach(function (x) { x.removeAttribute('aria-pressed'); }); state.shown = 25; listRows(); return; }
     if (b.dataset.ql) {
       var ty = b.dataset.ql.indexOf('type:') === 0 ? b.dataset.ql.slice(5) : '';
@@ -313,6 +332,44 @@
     document.getElementById('dwh-boxes').innerHTML = (cfg.boxes || []).map(matchBox).join('');
     listRows(); sideLists();
   }).catch(function () { cnt.textContent = 'Listings could not be loaded just now. Please try again later.'; });
+
+
+  function tideNext(t, n) {
+    var now = new Date(), ev = ((t && t.events) || []).filter(function (x) { return x.type === 'High' && new Date(x.time) > now; });
+    return ev.slice(0, n || 1).map(function (x) { var w = new Date(x.time); return dayStr(w) + ' ' + (tm(w) || 'midnight') + (x.height ? ' (' + x.height + 'm)' : ''); });
+  }
+  function wxBox(f, t) {
+    var days = (f && f.days) || [], wd = today.getDay(), pick = days.filter(function (x) { var k = new Date(x.date + 'T12:00:00').getDay(); return k === 6 || k === 0; });
+    var lab = 'This weekend';
+    if (pick.length < 2 || wd === 0) { pick = days.filter(function (x) { return x.date >= ymd(today); }).slice(0, 3); lab = 'Next few days'; }
+    var out = pick.slice(0, 3).map(function (x) {
+      var dd = new Date(x.date + 'T12:00:00');
+      return '<div><b>' + DAYS[dd.getDay()] + ' ' + dd.getDate() + ' ' + MON[dd.getMonth()] + '</b><span>' + esc(x.wx) + ', ' + x.min + ' to ' + x.max + '°C, ' + x.rain + '% chance of rain</span></div>';
+    });
+    var hi = tideNext(t, 2);
+    if (hi.length) out.push('<div><b>High tide, Connah\'s Quay</b><span>' + hi.join('<br>') + '</span></div>');
+    return out.length ? out.join('') : '';
+  }
+  function walkCard(w, t) {
+    var rows = [['Start', w.start], ['Toilets', w.toilets], ['Food', w.food], ['Dogs', w.dogs], ['Buggies', w.buggies]];
+    var hi = w.coastal ? tideNext(t, 1) : [];
+    return '<article class="walk" id="walk-' + esc(w.id) + '"><h3>' + esc(w.name) + '</h3><div class="tn">' + esc(w.town) + '</div>' +
+      '<div class="k">' + esc(w.distance) + ' · ' + esc(w.time) + ' · ' + esc(w.grade) + '</div>' +
+      '<p>' + esc(w.about) + '</p><dl>' + rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+      (w.coastal ? '<div class="tide">Coastal walk. ' + (hi.length ? 'Next high tide at Connah\'s Quay: <b>' + hi[0] + '</b>. ' : '') + 'Keep off the sands and marsh as the tide comes in.</div>' : '') +
+      (w.exposed ? '<div class="warn">Exposed summit: it is colder and windier at the top, so check the forecast first.</div>' : '') +
+      (w.seasonal ? '<div class="warn">' + esc(w.seasonal) + '.</div>' : '') +
+      (w.link ? '<a class="go" href="' + esc(w.link) + '"' + (/deeside\.com/.test(w.link) ? '' : ' target="_blank" rel="noopener"') + '>' + esc(w.link_text || 'More') + '</a>' : '') + '</article>';
+  }
+  Promise.all([
+    fetch(BASE + 'walks.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
+    fetch(BASE.replace('/whatson/', '/weather/') + 'weather.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ]).then(function (res) {
+    var W = res[0] || {}, wx = res[1] || {};
+    document.getElementById('dwh-wx').innerHTML = wxBox(wx.forecast, wx.tides);
+    document.getElementById('dwh-walks').innerHTML = (W.walks || []).map(function (w) { return walkCard(w, wx.tides); }).join('');
+    if (W.checked) { var c = new Date(W.checked + 'T12:00:00'); document.getElementById('dwh-wsrc').textContent = 'Walk details checked ' + c.getDate() + ' ' + LONG_MON[c.getMonth()] + ' ' + c.getFullYear() + ' against Natural Resources Wales, the Wales Coast Path, Flintshire County Council and the sites themselves. Weather: Met Office. Tides: Admiralty.'; }
+  }).catch(function () { var s = document.getElementById('dwh-walks-sec'); if (s) s.hidden = true; });
 
   tagPosts(TAG_FOOD, 1).then(function (food) {
     document.getElementById('dwh-food').innerHTML = (food || []).map(storyCard).join('') +

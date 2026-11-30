@@ -319,14 +319,16 @@
   var WD = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
   function weekly(e) {
     var u = up(e); if (u.length < 3) return '';
-    var k = d(u[0]).getDay(); if (!u.slice(0, 8).every(function (s, i) { return d(s).getDay() === k && (!i || (d(s) - d(u[i - 1])) / 864e5 >= 6); })) return '';
-    return 'Every ' + WD[k].slice(0, -1);
+    var k = d(u[0]).getDay(), gap = function (s, i) { return (d(s) - d(u[i - 1])) / 864e5; };
+    if (u.slice(0, 8).every(function (s, i) { return d(s).getDay() === k && (!i || (gap(s, i) >= 6 && gap(s, i) <= 8)); })) return 'Every ' + WD[k].slice(0, -1);
+    if (u.slice(0, 6).every(function (s, i) { return d(s).getDay() === k && (!i || (gap(s, i) >= 27 && gap(s, i) <= 36)); })) return 'Monthly on ' + WD[k].slice(0, -1) + 's, next ' + dayStr(d(u[0]));
+    return '';
   }
   function place(e) { var v = e.venue.split(' (')[0]; return v.toLowerCase().indexOf(String(e.town || '').toLowerCase()) >= 0 ? v : v + ', ' + e.town; }
   function label(e) { var t = (e.types || [])[0]; return t === 'Shows and theatre' ? 'Theatre' : (t || (e.category === 'cinema' ? 'Cinema' : '')); }
   function card(e, showDay) {
     var u = up(e), f = d(u[0]), pr = price(e), ac = access(e, 1), wk = weekly(e), t = tm(f);
-    var when = wk ? wk + (t ? ', ' + t : '') : (e.open_end ? (d(e.start) < today ? 'On now' : 'From ' + dayStr(f)) : run(e) ? (d(e.start) < today ? 'On now' : dayStr(f)) + ' to ' + dayStr(lastDate(e)) : (showDay ? dayStr(f) + (t ? ', ' : '') : '') + t);
+    var when = wk ? wk + (t ? ', ' + t : '') : (e.open_end ? (d(e.start) < today ? 'On now' : 'From ' + dayStr(f, true)) : run(e) ? (d(e.start) < today ? 'On now' : dayStr(f, true)) + ' to ' + dayStr(lastDate(e), true) : (showDay ? dayStr(f) + (t ? ', ' : '') : '') + t);
     var st = e.status === 'Sold out' ? '<span class="st">Sold out</span>' : (e.status === 'Few left' ? '<span class="st few">Few tickets left</span>' : '');
     return '<a class="ec' + (e.image ? '' : ' noimg') + '" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + (e.image ? '<span class="im">' +
       '<span class="ph">' + esc(e.venue.split(' (')[0]) + '</span><img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' + st + '</span>' : '') +
@@ -336,20 +338,21 @@
       (ac ? '<span class="a">' + esc(ac) + '</span>' : '') + '</span></a>';
   }
   function soldLast(arr) { return arr.map(function (e, i) { return [e.status === 'Sold out' ? 1 : 0, i, e]; }).sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }).map(function (x) { return x[2]; }); }
+  function soldLastByDay(arr) { return arr.map(function (e, i) { return [up(e)[0].slice(0, 10), e.status === 'Sold out' ? 1 : 0, i, e]; }).sort(function (x, y) { return (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0) || x[1] - y[1] || x[2] - y[2]; }).map(function (x) { return x[3]; }); }
   function cardsView(list) {
     var tom = new Date(today); tom.setDate(tom.getDate() + 1);
     var w = weekend(), wk = new Date(today), far = new Date(today); wk.setDate(wk.getDate() + 7); far.setDate(far.getDate() + 92);
     var B = [['onnow', 'On now', 'shows already open that you can still catch'], ['today', 'Today', dayStr(today)], ['tom', 'Tomorrow', dayStr(tom)],
              ['wend', 'This weekend', ''], ['week', 'Next seven days', ''], ['later', 'Coming up', ''],
-             ['reg', 'Every week', 'quizzes, clubs and regular nights'], ['season', 'All season', 'tours and trails running for months']];
+             ['reg', 'Regulars', 'weekly and monthly quizzes, clubs and nights'], ['season', 'All season', 'tours and trails running for months']];
     var g = {}; B.forEach(function (b) { g[b[0]] = []; });
     var rest = [];
     list.forEach(function (e) {
       var started = run(e) && d(e.start) < today;
       if (started && e.open_end) return g.onnow.push(e);
+      if (weekly(e)) return g.reg.push(e);
       if (started && lastDate(e) > far) return g.season.push(e);
       if (started) return g.onnow.push(e);
-      if (weekly(e)) return g.reg.push(e);
       rest.push(e);
     });
     g.onnow = g.onnow.slice(0, 9); g.season = g.season.slice(0, 6); g.reg = g.reg.slice(0, 9);
@@ -372,7 +375,7 @@
     state.restLen = rest.length;
     return B.filter(function (b) { return g[b[0]].length; }).map(function (b) {
       var showDay = merged[b[0]] || ['wend', 'week', 'later', 'onnow', 'season'].indexOf(b[0]) >= 0;
-      return '<h3 class="dh">' + b[1] + (b[2] ? ' <small>' + b[2] + '</small>' : '') + '</h3><div class="eg">' + soldLast(g[b[0]]).map(function (e) { return card(e, showDay); }).join('') + '</div>';
+      return '<h3 class="dh">' + b[1] + (b[2] ? ' <small>' + b[2] + '</small>' : '') + '</h3><div class="eg">' + (['today', 'tom', 'wend', 'week', 'later'].indexOf(b[0]) >= 0 ? soldLastByDay(g[b[0]]) : soldLast(g[b[0]])).map(function (e) { return card(e, showDay); }).join('') + '</div>';
     }).join('');
   }
 

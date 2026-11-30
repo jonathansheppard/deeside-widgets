@@ -34,7 +34,10 @@
     '#dwh .ql button,#dwh .f button{min-height:40px;padding:0 15px;border:1px solid #a9b39d;border-radius:22px;background:#f2f5ee;color:#2d2d2d;font:600 14px "Open Sans",sans-serif;cursor:pointer}',
     '#dwh .ql button:hover,#dwh .f button:hover{border-color:#2d2d2d}',
     '#dwh .ql .tt{font-size:15px;font-weight:800;color:#222;padding:6px 6px 6px 0}',
-    '#dwh .ql2{margin-top:0;border-top:0}',
+    '#dwh .sel{display:flex;flex-wrap:wrap;gap:10px 16px;margin:4px 0 2px}#dwh .sel label{display:flex;align-items:center;gap:8px;font-size:14px;color:#555}',
+    '#dwh .sel select{min-height:40px;padding:0 34px 0 12px;border:1px solid #a9b39d;border-radius:22px;background:#f2f5ee;color:#2d2d2d;font:600 14px "Open Sans",sans-serif;cursor:pointer}',
+    '#dwh .sel select.on{background:#2d2d2d;border-color:#2d2d2d;color:#fff}',
+    '@media (max-width:760px){#dwh .ql{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#dwh .ql::-webkit-scrollbar{display:none}#dwh .ql button,#dwh .ql .tt{flex:0 0 auto;white-space:nowrap}}',
     '#dwh .ql button[aria-pressed="true"],#dwh .f button[aria-pressed="true"]{background:#2d2d2d;border-color:#2d2d2d;color:#fff;font-weight:700}',
     '#dwh .clr{margin-left:10px;background:none;border:0;font:600 13px "Open Sans",sans-serif;color:' + P + ';cursor:pointer;text-decoration:underline}',
     '#dwh .cols{margin-top:30px;display:grid;grid-template-columns:2fr 1fr;gap:28px;align-items:start}',
@@ -208,17 +211,14 @@
     '<div class="ql" role="group" aria-label="Things to do"><span class="tt">Things to do</span>' +
     ['Family', 'Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops', 'Cinema'].map(function (t) {
       return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '<button type="button" data-go="dwh-walks-sec">Walks</button><button type="button" data-go="dwh-food-sec">Eat and drink</button></div>' +
-    '<div class="ql ql2" role="group" aria-label="Quick links"><button type="button" data-ql="weekend">This weekend</button><button type="button" data-ql="free">Free</button>' +
-    '<button type="button" data-ql="xmas">Christmas</button><button type="button" data-ql="access">Accessible performances</button></div>' +
     '<div class="cols"><section aria-label="Coming up" id="dwh-list">' +
     '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 14 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
     '<div class="f" role="group" aria-label="When"><button type="button" data-when="all" aria-pressed="true">All dates</button>' +
     '<button type="button" data-when="weekend" aria-pressed="false">This weekend</button><button type="button" data-when="week" aria-pressed="false">Next 7 days</button></div>' +
-    '<div class="f" role="group" aria-label="Where and what">' +
-    ['Flintshire', 'Wrexham', 'Chester and Cheshire', 'Wider North Wales'].map(function (a) { return '<button type="button" data-area="' + a + '" aria-pressed="false">' + a + '</button>'; }).join('') +
-    '<button type="button" data-flag="free" aria-pressed="false">Free</button><button type="button" data-flag="family" aria-pressed="false">Family</button>' +
-    '<button type="button" data-flag="xmas" aria-pressed="false">Christmas</button><button type="button" data-flag="access" aria-pressed="false">Accessible</button>' +
-    '<button type="button" data-flag="cinema" aria-pressed="false">Cinema</button></div>' +
+    '<div class="sel"><label>Area <select id="dwh-area"><option value="">Anywhere</option>' +
+    ['Flintshire', 'Wrexham', 'Chester and Cheshire', 'Wider North Wales'].map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join('') + '</select></label>' +
+    '<label>Show <select id="dwh-flag"><option value="">Everything</option><option value="free">Free</option><option value="family">Family</option>' +
+    '<option value="xmas">Christmas</option><option value="access">Accessible</option><option value="cinema">Cinema</option></select></label></div>' +
     '<div class="q"><label for="dwh-q">Search</label><input id="dwh-q" type="search" placeholder="Show, venue or town" autocomplete="off"></div>' +
     '<div class="vw" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Pictures</button><button type="button" data-view="list" aria-pressed="false">List</button></div>' +
     '<p class="cnt" id="dwh-cnt" aria-live="polite">Loading listings</p><div id="dwh-rows"></div>' +
@@ -425,15 +425,21 @@
       if (!ty && b.dataset.ql !== 'weekend') state.flag[b.dataset.ql] = true;
       root.querySelectorAll('[data-ql]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       root.querySelectorAll('[data-when]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.when === state.when ? 'true' : 'false'); });
-      root.querySelectorAll('[data-flag],[data-area]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.flag && state.flag[x.dataset.flag] ? 'true' : 'false'); });
+      syncSel();
       state.shown = 24; listRows(); document.getElementById('dwh-list').scrollIntoView({ behavior: 'smooth' }); return;
     }
     if (b.dataset.when) { state.when = b.dataset.when; root.querySelectorAll('[data-when]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
-    else if (b.dataset.area) { state.area[b.dataset.area] = !state.area[b.dataset.area]; b.setAttribute('aria-pressed', state.area[b.dataset.area] ? 'true' : 'false'); }
-    else if (b.dataset.flag) { state.flag[b.dataset.flag] = !state.flag[b.dataset.flag]; b.setAttribute('aria-pressed', state.flag[b.dataset.flag] ? 'true' : 'false'); }
     else return;
     state.shown = 24; listRows();
   });
+  var selA = document.getElementById('dwh-area'), selF = document.getElementById('dwh-flag');
+  function syncSel() {
+    selA.value = Object.keys(state.area).filter(function (k) { return state.area[k]; })[0] || '';
+    selF.value = Object.keys(state.flag).filter(function (k) { return state.flag[k]; })[0] || '';
+    selA.classList.toggle('on', !!selA.value); selF.classList.toggle('on', !!selF.value);
+  }
+  selA.addEventListener('change', function () { state.area = {}; if (selA.value) state.area[selA.value] = true; syncSel(); state.shown = 24; listRows(); });
+  selF.addEventListener('change', function () { state.flag = {}; if (selF.value) state.flag[selF.value] = true; syncSel(); state.shown = 24; listRows(); });
   document.getElementById('dwh-q').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); state.shown = 24; listRows(); });
 
   Promise.all([

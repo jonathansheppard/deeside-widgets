@@ -164,10 +164,11 @@
   function dayStr(x, yr) { return DAYS[x.getDay()] + ' ' + x.getDate() + ' ' + MON[x.getMonth()] + (yr && x.getFullYear() !== YR ? ' ' + x.getFullYear() : ''); }
   function up(e) { var ds = (e.dates && e.dates.length ? e.dates : [e.start]).filter(function (s) { return s && d(s) >= today; }); return ds.length ? ds : [e.start]; }
   function lastDate(e) { return d((e.dates && e.dates.length ? e.dates[e.dates.length - 1] : e.end) || e.start); }
-  function run(e) { var u = up(e); return u.length > 1 && ymd(d(u[0])) !== ymd(lastDate(e)); }
+  function run(e) { if (e.open_end) return true; var u = up(e); return u.length > 1 && ymd(d(u[0])) !== ymd(lastDate(e)); }
   function whenShort(e) { var u = up(e), f = d(u[0]); if (run(e)) return (d(e.start) < today ? 'On now' : dayStr(f, true)); return dayStr(f, true); }
   function whenLong(e) {
     var u = up(e), f = d(u[0]), l = lastDate(e);
+    if (e.open_end) return d(e.start) < today ? 'On now' : 'From ' + dayStr(f, true);
     if (run(e)) return (d(e.start) < today ? 'On now, until ' : 'From ' + dayStr(f, true) + ', until ') + l.getDate() + ' ' + LONG_MON[l.getMonth()] + (l.getFullYear() !== YR ? ' ' + l.getFullYear() : '');
     var t = tm(f); return dayStr(f, true) + (t ? ', ' + (e.source === 'chesterraces' ? 'gates ' : '') + t : '');
   }
@@ -298,7 +299,7 @@
   function label(e) { var t = (e.types || [])[0]; return t === 'Shows and theatre' ? 'Theatre' : (t || (e.category === 'cinema' ? 'Cinema' : '')); }
   function card(e, showDay) {
     var u = up(e), f = d(u[0]), pr = price(e), ac = access(e, 1), wk = weekly(e), t = tm(f);
-    var when = wk ? wk + (t ? ', ' + t : '') : (run(e) ? (d(e.start) < today ? 'On now' : dayStr(f)) + ' to ' + dayStr(lastDate(e)) : (showDay ? dayStr(f) + (t ? ', ' : '') : '') + t);
+    var when = wk ? wk + (t ? ', ' + t : '') : (e.open_end ? (d(e.start) < today ? 'On now' : 'From ' + dayStr(f)) : run(e) ? (d(e.start) < today ? 'On now' : dayStr(f)) + ' to ' + dayStr(lastDate(e)) : (showDay ? dayStr(f) + (t ? ', ' : '') : '') + t);
     var st = e.status === 'Sold out' ? '<span class="st">Sold out</span>' : (e.status === 'Few left' ? '<span class="st few">Few tickets left</span>' : '');
     return '<a class="ec' + (e.image ? '' : ' noimg') + '" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + (e.image ? '<span class="im">' +
       '<span class="ph">' + esc(e.venue.split(' (')[0]) + '</span><img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' + st + '</span>' : '') +
@@ -318,6 +319,7 @@
     var rest = [];
     list.forEach(function (e) {
       var started = run(e) && d(e.start) < today;
+      if (started && e.open_end) return g.onnow.push(e);
       if (started && lastDate(e) > far) return g.season.push(e);
       if (started) return g.onnow.push(e);
       if (weekly(e)) return g.reg.push(e);

@@ -240,7 +240,7 @@
     '<aside aria-label="Food data"><div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p></aside></div>' +
     // Band 5: full listings, with venues beside them
     '<div class="bnd lst-sec" id="dwh-lstband"><section aria-label="Coming up" id="dwh-list">' +
-    '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 14 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
+    '<h2 class="sec">What\'s on</h2><p class="hint">Shows and events from 17 venues, updated twice a day. Choose a date, an area or a type of event.</p>' +
     '<div class="tb"><div class="f" role="group" aria-label="When"><button type="button" data-when="all" aria-pressed="true">All dates</button>' +
     '<button type="button" data-when="weekend" aria-pressed="false">This weekend</button><button type="button" data-when="week" aria-pressed="false">Next 7 days</button></div>' +
     '<div class="sel"><select id="dwh-area" aria-label="Area"><option value="">All areas</option>' +

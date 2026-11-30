@@ -71,6 +71,13 @@
     '#dwh .stories h3{margin:0;font-size:17px;font-weight:800;line-height:1.3;color:#222}#dwh .stories span.d{font-size:13px;color:#555}',
     '#dwh .tool{border-top:1px solid #e1e4dd;padding-top:12px}',
     '#dwh section.blk{margin-top:44px}',
+    '@media (max-width:760px){#dwh{display:flex;flex-direction:column}#dwh > *{order:30}#dwh .top,#dwh #dwh-main{display:contents}',
+    '#dwh .sp{order:1}#dwh .intro{order:2}#dwh #dwh-lead{order:3}#dwh section.lst-sec{order:4;margin-top:24px}',
+    '#dwh #dwh-main > h2.sec{order:5;margin-top:40px !important}#dwh #dwh-main > .hint{order:6}#dwh #dwh-feats{order:7}',
+    '#dwh .top > aside{order:8;margin-top:32px}#dwh #dwh-walks-sec{order:9}#dwh #dwh-food-sec{order:10}#dwh .band{order:11}#dwh .note{order:12}}',
+    '#dwh .mkt{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;background:#f5f2fd;border:1px solid #ddd5f2;border-left:4px solid ' + P + ';padding:12px 16px}',
+    '#dwh .mkt b.lb{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:' + P + '}#dwh .mkt .nx{font-size:17px;font-weight:800;color:#222}',
+    '#dwh .mkt span{font-size:14px;color:#333}#dwh .mkt a{font-size:14px;font-weight:700;color:' + P + '}',
     '#dwh .fbx{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}',
     '#dwh .fbx > div{border:1px solid #e1e4dd;border-top:4px solid ' + P + ';background:#fff;padding:14px 16px}',
     '#dwh .fbx > div.lil{background:#f5f2fd;border-color:#ddd5f2;border-top-color:' + P + '}',
@@ -88,6 +95,7 @@
     '#dwh a.ec{display:flex;flex-direction:column;background:#fff;border:1px solid #e1e4dd;color:#222;text-decoration:none}',
     '#dwh a.ec:hover h4{color:' + P + '}',
     '#dwh .ec .im{position:relative;aspect-ratio:16/10;background:#f5f2fd;overflow:hidden}#dwh .ec .im img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}',
+    '#dwh a.ec.noimg .bd{border-top:4px solid ' + P + '}',
     '#dwh .ec .im .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-weight:800;font-size:15px;color:' + P + '}',
     '#dwh .ec .st{position:absolute;z-index:2;left:0;bottom:0;background:#a23b00;color:#fff;font-size:12px;font-weight:700;padding:3px 8px}',
     '#dwh .ec .st.few{background:#222}',
@@ -199,7 +207,7 @@
     '</aside></div>' +
     '<section class="lst-sec" aria-label="Listings">' +
     '<div class="ql" role="group" aria-label="Things to do"><span class="tt">Things to do</span>' +
-    ['Family', 'Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops', 'Food and drink', 'Cinema'].map(function (t) {
+    ['Family', 'Shows and theatre', 'Music and nightlife', 'Comedy', 'Days out', 'Talks and workshops', 'Cinema'].map(function (t) {
       return '<button type="button" data-ql="type:' + t + '">' + t + '</button>'; }).join('') + '<button type="button" data-go="dwh-walks-sec">Walks</button><button type="button" data-go="dwh-food-sec">Eat and drink</button></div>' +
     '<div class="ql ql2" role="group" aria-label="Quick links"><button type="button" data-ql="weekend">This weekend</button><button type="button" data-ql="free">Free</button>' +
     '<button type="button" data-ql="xmas">Christmas</button><button type="button" data-ql="access">Accessible performances</button></div>' +
@@ -221,7 +229,7 @@
     '<p class="hint">Five of the best near Deeside, from a stroll to a proper climb. Start points, toilets, food, dogs and buggies on every walk.</p>' +
     '<div class="wx" id="dwh-wx"></div><div class="walks" id="dwh-walks"></div><p class="wsrc" id="dwh-wsrc"></p></section>' +
     '<section class="blk" id="dwh-food-sec" aria-label="Eat and drink"><h2 class="sec">Eat and drink</h2><div class="stories" id="dwh-food"></div>' +
-    '<div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p></section>' +
+    '<div class="mkt" id="dwh-mkt"></div><div class="fbx" id="dwh-fbx"></div><p class="fsrc" id="dwh-fsrc"></p></section>' +
     '<div class="band"><div><h2>Running something local?</h2><p>Send us a photo of the flyer, or fill in the date, time, place and price. We check it before it goes on the page. Community events are listed free.</p></div>' +
     '<a class="btn" href="' + FLYER + '">Send us your event</a></div>' +
     '<p class="note">Listings come from the venues and are updated twice a day. Times, prices and availability can change, so check with the venue before you go.</p>';
@@ -251,15 +259,24 @@
 
   function miniRow(e) {
     return '<a class="it" href="' + esc(e.link) + '" target="_blank" rel="noopener"><b>' + esc(title(e)) + '</b><span>' +
-      esc(e.venue.split(' (')[0]) + ', ' + esc(e.town) + ' · ' + esc(whenShort(e)) + (price(e) ? ' · ' + esc(price(e)) : '') + (e.status === 'Sold out' ? ' · sold out' : '') + '</span></a>';
+      esc(place(e)) + ' · ' + esc(whenShort(e)) + (price(e) ? ' · ' + esc(price(e)) : '') + (e.status === 'Sold out' ? ' · sold out' : '') + '</span></a>';
   }
   function picksBox(cfg) {
-    var ids = cfg.ids || [], pick = ids.map(function (id) { return all.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    var boxRe = (cfg.boxes || []).map(function (b) { try { return new RegExp('\\b(' + b.match + ')\\b', 'i'); } catch (x) { return null; } }).filter(Boolean);
+    var inBox = function (e) { return boxRe.some(function (r) { return r.test(e.title); }); };
+    var ok = function (e) { return e.image && e.category !== 'cinema' && e.status !== 'Sold out' && !inBox(e) && !weekly(e) && !/\bschools?\b/i.test(e.title); };
+    var pick = (cfg.ids || []).map(function (id) { return all.filter(function (x) { return x.id === id; })[0]; }).filter(function (e) { return e && ok(e); });
+    var soon = new Date(today); soon.setDate(soon.getDate() + 30);
+    var seenV = {}; pick.forEach(function (e) { seenV[e.venue.split(' (')[0]] = 1; });
+    all.filter(function (e) { return ok(e) && d(up(e)[0]) <= soon && /Music|Comedy|Shows|Days out/.test((e.types || []).join(' ')); })
+      .sort(function (a, b) { return (a.area === 'Flintshire' ? 0 : 1) - (b.area === 'Flintshire' ? 0 : 1) || (up(a)[0] < up(b)[0] ? -1 : 1); })
+      .forEach(function (e) { var v = e.venue.split(' (')[0]; if (pick.length < 4 && !seenV[v]) { seenV[v] = 1; pick.push(e); } });
     if (!pick.length) return '';
     var L = pick[0];
     return '<h3>Our picks</h3><a href="' + esc(L.link) + '" target="_blank" rel="noopener" style="display:block;margin:8px 0 4px">' + img(L.image, '') + '</a>' +
       '<div class="lst">' + pick.map(miniRow).join('') + '</div>';
   }
+
   function matchBox(b) {
     var re; try { re = new RegExp('\\b(' + b.match + ')\\b', 'i'); } catch (x) { return ''; }
     var seen = {}, items = all.filter(function (e) { return e.category !== 'cinema' && re.test(e.title) && !/\bschools?\b/i.test(e.title); })
@@ -277,27 +294,37 @@
     var k = d(u[0]).getDay(); if (!u.slice(0, 8).every(function (s, i) { return d(s).getDay() === k && (!i || (d(s) - d(u[i - 1])) / 864e5 >= 6); })) return '';
     return 'Every ' + WD[k].slice(0, -1);
   }
+  function place(e) { var v = e.venue.split(' (')[0]; return v.toLowerCase().indexOf(String(e.town || '').toLowerCase()) >= 0 ? v : v + ', ' + e.town; }
   function label(e) { var t = (e.types || [])[0]; return t === 'Shows and theatre' ? 'Theatre' : (t || (e.category === 'cinema' ? 'Cinema' : '')); }
   function card(e, showDay) {
     var u = up(e), f = d(u[0]), pr = price(e), ac = access(e, 1), wk = weekly(e), t = tm(f);
     var when = wk ? wk + (t ? ', ' + t : '') : (run(e) ? (d(e.start) < today ? 'On now' : dayStr(f)) + ' to ' + dayStr(lastDate(e)) : (showDay ? dayStr(f) + (t ? ', ' : '') : '') + t);
     var st = e.status === 'Sold out' ? '<span class="st">Sold out</span>' : (e.status === 'Few left' ? '<span class="st few">Few tickets left</span>' : '');
-    return '<a class="ec" href="' + esc(e.link) + '" target="_blank" rel="noopener"><span class="im">' +
-      '<span class="ph">' + esc(e.venue.split(' (')[0]) + '</span>' + (e.image ? '<img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + st + '</span>' +
-      '<span class="bd">' + (label(e) ? '<span class="lb">' + esc(label(e)) + '</span>' : '') + '<h4>' + esc(title(e)) + '</h4>' +
-      '<span class="m">' + esc(e.venue.split(' (')[0]) + ', ' + esc(e.town) + '</span>' +
+    return '<a class="ec' + (e.image ? '' : ' noimg') + '" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + (e.image ? '<span class="im">' +
+      '<span class="ph">' + esc(e.venue.split(' (')[0]) + '</span><img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' + st + '</span>' : '') +
+      '<span class="bd">' + (!e.image && st ? st.replace('class="st', 'style="position:static;align-self:flex-start" class="st') : '') + (label(e) ? '<span class="lb">' + esc(label(e)) + '</span>' : '') + '<h4>' + esc(title(e)) + '</h4>' +
+      '<span class="m">' + esc(place(e)) + '</span>' +
       ((when || pr) ? '<span class="tp">' + esc([when, pr].filter(Boolean).join(' · ')) + '</span>' : '') +
       (ac ? '<span class="a">' + esc(ac) + '</span>' : '') + '</span></a>';
   }
+  function soldLast(arr) { return arr.map(function (e, i) { return [e.status === 'Sold out' ? 1 : 0, i, e]; }).sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }).map(function (x) { return x[2]; }); }
   function cardsView(list) {
     var tom = new Date(today); tom.setDate(tom.getDate() + 1);
-    var w = weekend(), wk = new Date(today); wk.setDate(wk.getDate() + 7);
-    var B = [['onnow', 'On now', 'runs you can still catch'], ['today', 'Today', dayStr(today)], ['tom', 'Tomorrow', dayStr(tom)],
-             ['wend', 'This weekend', ''], ['week', 'Next seven days', ''], ['later', 'Coming up', ''], ['reg', 'Every week', 'quizzes, clubs and regular nights']];
+    var w = weekend(), wk = new Date(today), far = new Date(today); wk.setDate(wk.getDate() + 7); far.setDate(far.getDate() + 92);
+    var B = [['onnow', 'On now', 'shows already open that you can still catch'], ['today', 'Today', dayStr(today)], ['tom', 'Tomorrow', dayStr(tom)],
+             ['wend', 'This weekend', ''], ['week', 'Next seven days', ''], ['later', 'Coming up', ''],
+             ['reg', 'Every week', 'quizzes, clubs and regular nights'], ['season', 'All season', 'tours and trails running for months']];
     var g = {}; B.forEach(function (b) { g[b[0]] = []; });
+    var rest = [];
     list.forEach(function (e) {
+      var started = run(e) && d(e.start) < today;
+      if (started && lastDate(e) > far) return g.season.push(e);
+      if (started) return g.onnow.push(e);
       if (weekly(e)) return g.reg.push(e);
-      if (run(e) && d(e.start) < today) return g.onnow.push(e);
+      rest.push(e);
+    });
+    g.onnow = g.onnow.slice(0, 9); g.season = g.season.slice(0, 6); g.reg = g.reg.slice(0, 9);
+    rest.slice(0, state.shown).forEach(function (e) {
       var k = up(e)[0].slice(0, 10);
       if (k === ymd(today)) return g.today.push(e);
       if (k === ymd(tom)) return g.tom.push(e);
@@ -313,11 +340,13 @@
         if (k === 'today' && nx === 'tom') { B[2][1] = 'Today and tomorrow'; B[2][2] = ''; }
       }
     });
+    state.restLen = rest.length;
     return B.filter(function (b) { return g[b[0]].length; }).map(function (b) {
-      var showDay = merged[b[0]] || ['wend', 'week', 'later', 'onnow'].indexOf(b[0]) >= 0;
-      return '<h3 class="dh">' + b[1] + (b[2] ? ' <small>' + b[2] + '</small>' : '') + '</h3><div class="eg">' + g[b[0]].map(function (e) { return card(e, showDay); }).join('') + '</div>';
+      var showDay = merged[b[0]] || ['wend', 'week', 'later', 'onnow', 'season'].indexOf(b[0]) >= 0;
+      return '<h3 class="dh">' + b[1] + (b[2] ? ' <small>' + b[2] + '</small>' : '') + '</h3><div class="eg">' + soldLast(g[b[0]]).map(function (e) { return card(e, showDay); }).join('') + '</div>';
     }).join('');
   }
+
 
 
   function listRows() {
@@ -342,12 +371,12 @@
       rows.innerHTML = list.length ? list.slice(0, state.shown).map(function (e) {
       var sold = e.status === 'Sold out', pr = price(e), ac = access(e, 2);
       return '<div class="row"><span class="w">' + esc(whenShort(e)) + '</span><span><span class="t">' + esc(title(e)) + '</span>' +
-        '<span class="m">' + esc(e.venue.split(' (')[0]) + ', ' + esc(e.town) + (pr ? ' · ' + esc(pr) : '') + (e.status === 'Few left' ? ' · few tickets left' : '') + '</span>' +
+        '<span class="m">' + esc(place(e)) + (pr ? ' · ' + esc(pr) : '') + (e.status === 'Few left' ? ' · few tickets left' : '') + '</span>' +
         (ac ? '<span class="a">' + esc(ac) + '</span>' : '') + '</span>' +
         (sold ? '<span class="so">Sold out</span>' : '<a class="b" href="' + esc(e.link) + '" target="_blank" rel="noopener" aria-label="Book ' + esc(title(e)) + '">' + (e.free ? 'Details' : 'Book') + '</a>') + '</div>';
     }).join('') : '<p class="empty">Nothing matches those filters. Try fewer filters or a different search.</p>';
-    } else { rows.innerHTML = list.length ? cardsView(list.slice(0, state.shown)) : '<p class="empty">Nothing matches those filters. Try fewer filters or a different search.</p>'; }
-    more.hidden = list.length <= state.shown;
+    } else { rows.innerHTML = list.length ? cardsView(list) : '<p class="empty">Nothing matches those filters. Try fewer filters or a different search.</p>'; }
+    more.hidden = (state.view === 'list' ? list.length : (state.restLen || 0)) <= state.shown;
   }
 
   function sideLists() {
@@ -355,7 +384,11 @@
     var fs = nc.map(function (e) { return (e.first_seen || '').slice(0, 10); }).filter(Boolean).sort();
     var fresh = fs.length && fs[fs.length - 1] > fs[0];
     var items, head;
-    if (fresh) { head = 'Just announced'; items = nc.slice().sort(function (a, b) { return (b.first_seen || '') > (a.first_seen || '') ? 1 : -1; }).slice(0, 5); }
+    if (fresh) {
+      head = 'Just announced'; var perV = {};
+      items = nc.filter(function (e) { return !weekly(e); }).sort(function (a, b) { return ((b.first_seen || '').slice(0, 10) > (a.first_seen || '').slice(0, 10) ? 1 : (b.first_seen || '').slice(0, 10) < (a.first_seen || '').slice(0, 10) ? -1 : 0) || (a.area === 'Flintshire' ? -1 : 0) - (b.area === 'Flintshire' ? -1 : 0); })
+        .filter(function (e) { var v = e.venue.split(' (')[0]; perV[v] = (perV[v] || 0) + 1; return perV[v] <= 2; }).slice(0, 5);
+    }
     else { head = 'Booking now for ' + (YR + 1); items = nc.filter(function (e) { return d(e.start).getFullYear() > YR && e.image; }).sort(function (a, b) { return a.start < b.start ? -1 : 1; }); items = items.filter(function (e, i) { return items.findIndex(function (x) { return x.venue.split(' (')[0] === e.venue.split(' (')[0]; }) === i || i < 2; }).slice(0, 5); }
     document.getElementById('dwh-new').innerHTML = '<h3>' + head + '</h3>' + items.map(function (e) {
       return '<a class="it" href="' + esc(e.link) + '" target="_blank" rel="noopener"><b>' + esc(title(e)) + '</b><span>' + esc(e.venue.split(' (')[0]) + ', ' + esc(whenShort(e)) + '</span></a>';
@@ -471,6 +504,17 @@
     document.getElementById('dwh-fbx').innerHTML = h;
     if (F.updated) { var u = new Date(F.updated); document.getElementById('dwh-fsrc').textContent = 'Hygiene ratings: Food Standards Agency, updated ' + u.getDate() + ' ' + LONG_MON[u.getMonth()] + ' ' + u.getFullYear() + '. ' + (F.counts ? F.counts.five + ' of ' + F.counts.places + ' places to eat and drink on our hygiene map are rated 5.' : ''); }
   }
+
+  (function marketDay() {             // Mold street market: every Wednesday and Saturday, 9am to 3.30pm (Flintshire County Council)
+    var n = new Date(), x = new Date(today), h = n.getHours() + n.getMinutes() / 60, wd = x.getDay();
+    var todayOn = (wd === 3 || wd === 6) && h < 15.5;
+    if (!todayOn) { do { x.setDate(x.getDate() + 1); } while (x.getDay() !== 3 && x.getDay() !== 6); }
+    var tom = new Date(today); tom.setDate(tom.getDate() + 1);
+    var when = todayOn ? 'Today, until 3.30pm' : (ymd(x) === ymd(tom) ? 'Tomorrow, ' : '') + LONG_DAY[x.getDay()] + ' ' + x.getDate() + ' ' + LONG_MON[x.getMonth()] + (todayOn ? '' : ', 9am to 3.30pm');
+    document.getElementById('dwh-mkt').innerHTML = '<b class="lb">Market day</b><span class="nx">Mold street market: ' + esc(when) + '</span>' +
+      '<span>70+ stalls on the High Street and Daniel Owen Square, every Wednesday and Saturday. Indoor market Monday to Saturday.</span>' +
+      '<a href="https://www.deeside.com/mold-market/">Our Mold Market guide</a>';
+  })();
   var foodData = fetch(BASE + 'food.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
 
   tagPosts(TAG_FOOD, 2).then(function (food) {

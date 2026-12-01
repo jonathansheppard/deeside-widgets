@@ -329,13 +329,16 @@
   }
   function place(e) { var v = e.venue.split(' (')[0]; return v.toLowerCase().indexOf(String(e.town || '').toLowerCase()) >= 0 ? v : v + ', ' + e.town; }
   function label(e) { var t = (e.types || [])[0]; return t === 'Shows and theatre' ? 'Theatre' : (t || (e.category === 'cinema' ? 'Cinema' : '')); }
+  var FB = { 'Cinema': 'cinema', 'Shows and theatre': 'theatre', 'Music and nightlife': 'music', 'Comedy': 'comedy', 'Talks and workshops': 'talks', 'Days out': 'daysout', 'Family': 'family', 'Food and drink': 'food' };
+  function fallback(e) { var t = (e.types || [])[0] || (e.category === 'cinema' ? 'Cinema' : ''); return BASE + 'fallback/' + (FB[t] || 'general') + '.svg'; }
   function card(e, showDay) {
     var u = up(e), f = d(u[0]), pr = price(e), ac = access(e, 1), wk = weekly(e), t = tm(f);
     var when = wk ? wk + (t ? ', ' + t : '') : (e.open_end ? (d(e.start) < today ? 'On now' : 'From ' + dayStr(f, true)) : run(e) ? (d(e.start) < today ? 'On now' : dayStr(f, true)) + ' to ' + dayStr(lastDate(e), true) : (showDay ? dayStr(f) + (t ? ', ' : '') : '') + t);
     var st = e.status === 'Sold out' ? '<span class="st">Sold out</span>' : (e.status === 'Few left' ? '<span class="st few">Few tickets left</span>' : '');
-    return '<a class="ec' + (e.image ? '' : ' noimg') + '" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + (e.image ? '<span class="im">' +
-      '<span class="ph">' + esc(e.venue.split(' (')[0]) + '</span><img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' + st + '</span>' : '') +
-      '<span class="bd">' + (!e.image && st ? st.replace('class="st', 'style="position:static;align-self:flex-start" class="st') : '') + (label(e) ? '<span class="lb">' + esc(label(e)) + '</span>' : '') + '<h4>' + esc(title(e)) + '</h4>' +
+    var fb = fallback(e);
+    return '<a class="ec" href="' + esc(e.link) + '" target="_blank" rel="noopener"><span class="im">' +
+      '<span class="ph">' + esc(e.venue.split(' (')[0]) + '</span><img src="' + esc(e.image || fb) + '" alt="" loading="lazy" onerror="if(this.src!==\'' + fb + '\')this.src=\'' + fb + '\';else this.remove()">' + st + '</span>' +
+      '<span class="bd">' + (label(e) ? '<span class="lb">' + esc(label(e)) + '</span>' : '') + '<h4>' + esc(title(e)) + '</h4>' +
       '<span class="m">' + esc(place(e)) + '</span>' +
       ((when || pr) ? '<span class="tp">' + esc([when, pr].filter(Boolean).join(' · ')) + '</span>' : '') +
       (ac ? '<span class="a">' + esc(ac) + '</span>' : '') + '</span></a>';

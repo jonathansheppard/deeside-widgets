@@ -4,46 +4,10 @@
  "source": "Food Standards Agency food hygiene ratings (Open Government Licence)",
  "new": [
   {
-   "name": "The Master Fryer",
-   "type": "Takeaway",
-   "town": "Queensferry",
-   "postcode": "CH5 1SX",
-   "rating": "5",
-   "inspected": "2026-11-24",
-   "first_seen": "2026-12-01"
-  },
-  {
    "name": "The Coffi Van",
    "type": "Food van",
    "town": "",
    "postcode": "CH7",
-   "rating": "Awaiting inspection",
-   "inspected": "",
-   "first_seen": "2026-12-01"
-  },
-  {
-   "name": "Royal shawarma",
-   "type": "Takeaway",
-   "town": "Queensferry",
-   "postcode": "CH5 1SX",
-   "rating": "Awaiting inspection",
-   "inspected": "",
-   "first_seen": "2026-12-01"
-  },
-  {
-   "name": "KFC",
-   "type": "Restaurant or café",
-   "town": "Queensferry",
-   "postcode": "CH5 1SX",
-   "rating": "Awaiting inspection",
-   "inspected": "",
-   "first_seen": "2026-12-01"
-  },
-  {
-   "name": "Hawarden Golf Club",
-   "type": "Pub or bar",
-   "town": "Hawarden",
-   "postcode": "CH5 3EH",
    "rating": "Awaiting inspection",
    "inspected": "",
    "first_seen": "2026-12-01"

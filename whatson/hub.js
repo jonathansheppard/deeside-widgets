@@ -6,7 +6,7 @@
    Picks and sidebar boxes: whatson/featured.json. */
 (function () {
   var root = document.getElementById('dwh'); if (!root) return;
-  var BASE = 'https://jonathansheppard.github.io/deeside-widgets/whatson/';
+  var BASE = 'https://65-109-143-26.sslip.io/live/whatson/';
   var CAT_STORIES = 'whats-on-news', TAG_FOOD = 'food-and-drink';
   var FLYER = 'https://www.deeside.com/send-us-your-event/';
   var P = '#5b33d6';

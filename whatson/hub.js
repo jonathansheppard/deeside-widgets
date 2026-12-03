@@ -79,7 +79,6 @@
     '#dwh .mkt span{font-size:14px;color:#333}#dwh .mkt a{font-size:14px;font-weight:700;color:' + P + '}',
     '#dwh .fbx{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}',
     '#dwh .fbx > div{border:1px solid #e1e4dd;border-top:4px solid ' + P + ';background:#fff;padding:14px 16px}',
-    '#dwh .fbx > div.lil{background:#f5f2fd;border-color:#ddd5f2;border-top-color:' + P + '}',
     '#dwh .fbx h3{margin:0;font-size:18px;font-weight:800;color:#222}#dwh .fbx .sub{margin:4px 0 8px;font-size:13px;color:#555}',
     '#dwh .fbx .it{display:block;padding:7px 0;border-bottom:1px solid #e1e4dd;color:#222;text-decoration:none}#dwh .fbx .it:last-child{border-bottom:0}',
     '#dwh .fbx .it b{display:block;font-size:15px}#dwh .fbx .it span{display:block;font-size:13px;color:#555;margin-top:1px}',
@@ -160,13 +159,13 @@
     '#dwh .sst a:hover h3{color:' + P + '}#dwh .sst a:hover{text-decoration:none}',
     '#dwh .bnd .tool{display:block;margin-top:16px;color:#222}#dwh .bnd .tool h3{margin:4px 0 0;font-size:16px;font-weight:800}',
     '#dwh .bnd aside .fbx{grid-template-columns:1fr;margin-top:0}#dwh .fev{grid-template-columns:1fr}#dwh .fev:empty{display:none}',
-    '#dwh #dwh-lstband > aside{position:sticky;top:90px}',
+    '#dwh .bnd > aside{position:sticky;top:90px}',
     '#dwh .ql .mo{display:none}@media (max-width:760px){#dwh .ql .mo{display:inline-block}}',
     '#dwh .bnd aside .wx{margin:0;display:block;border:0;background:none}#dwh .bnd aside .wx div{border:0;border-bottom:1px solid #e1e4dd;padding:9px 0}#dwh .bnd aside .wx div:last-child{border-bottom:0}',
     '#dwh .walks{grid-template-columns:repeat(2,minmax(0,1fr))}#dwh #dwh-wst{margin-bottom:8px}',
     '#dwh h3.sub{margin:28px 0 0;font-size:19px;font-weight:800;color:#222;border-bottom:1px solid #222;padding-bottom:6px}#dwh .sst:empty + #dwh-walks-sub h3.sub{margin-top:16px}',
     '#dwh .lnkp{margin:18px 0 0}#dwh .lnk{background:none;border:0;padding:0;font:700 15px "Open Sans",sans-serif;color:' + P + ';cursor:pointer;text-decoration:underline}',
-    '@media (max-width:760px){#dwh .bnd{grid-template-columns:1fr;gap:24px;margin-top:32px}#dwh .sst{grid-template-columns:1fr}#dwh .sst .sm a{grid-template-columns:96px minmax(0,1fr)}#dwh #dwh-lstband > aside .lst{display:none}#dwh #dwh-lstband > aside{position:static}#dwh .walks{grid-template-columns:1fr}}',
+    '@media (max-width:760px){#dwh .bnd{grid-template-columns:1fr;gap:24px;margin-top:32px}#dwh .sst{grid-template-columns:1fr}#dwh .sst .sm a{grid-template-columns:96px minmax(0,1fr)}#dwh #dwh-lstband > aside .lst{display:none}#dwh .bnd > aside{position:static}#dwh .walks{grid-template-columns:1fr}}',
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -536,11 +535,8 @@
     var fd = function (s) { if (!s) return ''; var x = new Date(s + 'T12:00:00'); return x.getDate() + ' ' + MON[x.getMonth()]; };
     var ev = all.filter(function (e) { return (e.types || []).indexOf('Food and drink') >= 0 || /\b(food|street food|farmers'? market|makers market|christmas market|beer festival|gin festival|tasting)\b/i.test(e.title); })
       .sort(function (a, b) { return up(a)[0] < up(b)[0] ? -1 : 1; }).slice(0, 6);
-    var nw = (F.new || []).slice(0, 5), fv = (F.fives || []).slice(0, 5);
+    var fv = (F.fives || []).slice(0, 5);
     var h = '';
-    h += '<div class="lil"><h3>New on the scene</h3><p class="sub">New, or under new owners, and waiting for a first hygiene inspection</p>' +
-      (nw.length ? nw.map(function (x) { return '<span class="it"><b>' + esc(x.name) + '</b><span>' + esc(x.type) + (x.town ? ', ' + esc(x.town) : '') + '</span></span>'; }).join('') : '<p class="sub">Nothing new this week.</p>') +
-      ((F.new || []).length > 8 ? '<a class="more" href="https://hygiene.deeside.com/">See all ' + F.new.length + '</a>' : '') + '</div>';
     h += '<div><h3>Top marks lately</h3><p class="sub">The latest places to eat and drink inspected and rated 5</p>' +
       fv.map(function (x) { return '<span class="it"><b>' + esc(x.name) + '</b><span>' + esc(x.town || x.type) + ', rated 5 on ' + fd(x.inspected) + '</span></span>'; }).join('') +
       '<a class="more" href="https://hygiene.deeside.com/">Check any café, pub or takeaway</a></div>';
@@ -640,4 +636,12 @@
       if (html) document.getElementById('dwh-secs').innerHTML = html; else noSections();
     });
   });
+  // Sticky sidebars: a short one holds under the header; one taller than the screen scrolls to its foot, then holds
+  (function stickySides() {
+    var sides = [].slice.call(root.querySelectorAll('.bnd > aside'));
+    function set() { sides.forEach(function (a) { a.style.top = window.innerWidth > 760 ? Math.min(90, window.innerHeight - a.offsetHeight - 16) + 'px' : ''; }); }
+    window.addEventListener('resize', set);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(set); sides.forEach(function (a) { ro.observe(a); }); }
+    set();
+  })();
 })();

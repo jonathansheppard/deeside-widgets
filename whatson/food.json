@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T19:10:02+00:00",
+ "updated": "2026-12-10T07:10:02+00:00",
  "records_from": "2026-11-01",
  "source": "Food Standards Agency food hygiene ratings (Open Government Licence)",
  "new": [
@@ -126,6 +126,6 @@
  "counts": {
   "places": 623,
   "awaiting": 33,
-  "five": 500
+  "five": 499
  }
 }

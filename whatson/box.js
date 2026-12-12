@@ -14,9 +14,9 @@
   var MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   var css = '' +
-    '.dswo{background:#fff;border:1px solid #e9ecef;border-top:4px solid #88c425;font-family:"Open Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#212529}' +
+    '.dswo{background:#fff;border:1px solid #e9ecef;border-top:4px solid #5b33d6;font-family:"Open Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#212529}' +
     '.dswo-hd{padding:12px 14px 8px}' +
-    '.dswo-hd small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4d7a0c}' +
+    '.dswo-hd small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4220b0}' +
     '.dswo-hd b{display:block;font-size:18px;font-weight:800;line-height:1.25;color:#2d2d2d;margin-top:2px}' +
     '.dswo ul{list-style:none;margin:0;padding:0 14px}' +
     '.dswo li{border-top:1px solid #e9ecef}' +
@@ -24,8 +24,8 @@
     '.dswo li strong{display:block;font-size:14px;font-weight:700;line-height:1.35}' +
     '.dswo li a:hover strong{text-decoration:underline}' +
     '.dswo li span{display:block;font-size:13px;line-height:1.4;color:#6c757d;margin-top:2px}' +
-    '.dswo li em{font-style:normal;font-weight:700;color:#4d7a0c}' +
-    '.dswo-ft{display:block;margin:4px 14px 0;padding:10px 0 12px;border-top:1px solid #e9ecef;font-size:13px;font-weight:700;color:#4d7a0c !important;text-decoration:none !important}' +
+    '.dswo li em{font-style:normal;font-weight:700;color:#4220b0}' +
+    '.dswo-ft{display:block;margin:4px 14px 0;padding:10px 0 12px;border-top:1px solid #e9ecef;font-size:13px;font-weight:700;color:#4220b0 !important;text-decoration:none !important}' +
     '.dswo-ft:hover{text-decoration:underline !important}' +
     '.dswo.m{border-radius:4px;margin:12px 0 4px}' +
     '.dswo.m .dswo-hd b{font-size:20px}' +

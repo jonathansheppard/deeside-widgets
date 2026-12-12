@@ -14,24 +14,24 @@
   var MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   var css = '' +
-    '.dswo{background:#f5f2fd;border:1px solid #ddd5f2;border-top:4px solid #5b33d6;font-family:"Open Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#212529}' +
+    '.dswo{background:#fff;border:1px solid #e9ecef;border-top:4px solid #88c425;font-family:"Open Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#212529}' +
     '.dswo-hd{padding:12px 14px 8px}' +
-    '.dswo-hd small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4220b0}' +
+    '.dswo-hd small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4d7a0c}' +
     '.dswo-hd b{display:block;font-size:18px;font-weight:800;line-height:1.25;color:#2d2d2d;margin-top:2px}' +
     '.dswo ul{list-style:none;margin:0;padding:0 14px}' +
-    '.dswo li{border-top:1px solid #ddd5f2}' +
+    '.dswo li{border-top:1px solid #e9ecef}' +
     '.dswo li a{display:block;padding:9px 0;text-decoration:none !important;color:#212529 !important}' +
     '.dswo li strong{display:block;font-size:14px;font-weight:700;line-height:1.35}' +
     '.dswo li a:hover strong{text-decoration:underline}' +
-    '.dswo li span{display:block;font-size:13px;line-height:1.4;color:#5c5470;margin-top:2px}' +
-    '.dswo li em{font-style:normal;font-weight:700;color:#4220b0}' +
-    '.dswo-ft{display:block;margin:4px 14px 0;padding:10px 0 12px;border-top:1px solid #ddd5f2;font-size:13px;font-weight:700;color:#4220b0 !important;text-decoration:none !important}' +
+    '.dswo li span{display:block;font-size:13px;line-height:1.4;color:#6c757d;margin-top:2px}' +
+    '.dswo li em{font-style:normal;font-weight:700;color:#4d7a0c}' +
+    '.dswo-ft{display:block;margin:4px 14px 0;padding:10px 0 12px;border-top:1px solid #e9ecef;font-size:13px;font-weight:700;color:#4d7a0c !important;text-decoration:none !important}' +
     '.dswo-ft:hover{text-decoration:underline !important}' +
-    '.dswo.m{border-radius:6px;margin:12px 0 4px}' +
+    '.dswo.m{border-radius:4px;margin:12px 0 4px}' +
     '.dswo.m .dswo-hd b{font-size:20px}' +
     '.dswo.m li strong{font-size:16px}' +
     '.dswo.m li span{font-size:14px}' +
-    '.dswo.m .dswo-ft{display:flex;align-items:center;justify-content:center;min-height:46px;margin:6px 14px 14px;padding:0;border:0;border-radius:6px;background:#5b33d6;color:#fff !important;font-size:16px}';
+    '.dswo.m .dswo-ft{margin:4px 14px 0;padding:10px 0 12px;font-size:15px}';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function d(s) { return new Date(String(s).replace(' ', 'T')); }
@@ -87,7 +87,7 @@
         return '<li><a href="' + esc(e.link) + '" target="_blank" rel="noopener"><strong>' + esc(String(e.title).replace(/\s*\((sold out|cancelled)\)\s*$/i, '')) + '</strong>' +
           '<span><em>' + esc(when(o.at)) + '</em> · ' + esc(place(e)) + (e.status === 'Few left' ? ' · few tickets left' : '') + '</span></a></li>';
       }).join('') +
-      '</ul><a class="dswo-ft" href="' + HUB + '">' + (mobile ? 'More things to do' : 'All things to do &rarr;') + '</a></div>';
+      '</ul><a class="dswo-ft" href="' + HUB + '">' + (mobile ? 'More things to do &rarr;' : 'All things to do &rarr;') + '</a></div>';
   }
 
   function start() {

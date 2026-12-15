@@ -5,8 +5,25 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roadworks and traffic: Deeside and Flintshire</title>
-<script>window.__d = fetch('https://65-109-143-26.sslip.io/live/traffic.json?t=' + Math.floor(Date.now() / 60000)).then(function (r) { return r.json(); });
-window.__r = fetch('https://65-109-143-26.sslip.io/live/roadworks.json?t=' + Math.floor(Date.now() / 600000)).then(function (r) { return r.json(); }).catch(function () { return {items: []}; });</script>
+<script>// Give up on a slow request and try again: 3 seconds, then 6, then 10.
+function getJson(url, onSlow) {
+  var waits = [3000, 6000, 10000];
+  function go(n) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, waits[n]);
+    return fetch(url, {signal: c.signal}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { clearTimeout(t); return d; }, function (e) {
+        clearTimeout(t);
+        if (n + 1 >= waits.length) throw e;
+        if (onSlow) onSlow();
+        return new Promise(function (ok) { setTimeout(ok, 500); }).then(function () { return go(n + 1); });
+      });
+  }
+  return go(0);
+}
+function getTraffic() { return getJson('https://65-109-143-26.sslip.io/live/traffic.json?t=' + Math.floor(Date.now() / 60000), function () { if (window.stillLoading) stillLoading(); }); }
+function getRoadworks() { return getJson('https://65-109-143-26.sslip.io/live/roadworks.json?t=' + Math.floor(Date.now() / 600000)).catch(function () { return null; }); }
+window.__d = getTraffic(); window.__d.catch(function () {});
+window.__r = getRoadworks();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="../house.css?v=4">
@@ -113,7 +130,7 @@ function item(i) {
   if (ev.length) bits.unshift(ev.join('. '));
   return `<div class="it"><span class="rd ${cls}">${esc(i.road || 'Road')}</span><div><b>${tag}${esc(place(i))}</b>${i.tier === 2 ? '<small><span class="tag bd">Chester and border</span></small>' : ''}<small>${esc(bits.join('. '))}</small></div></div>`;
 }
-let council = [], cFilter = 'all';
+let council = [], cFilter = 'all', rwLoading = true;
 const kmJ = (a, b) => { const r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r;
   const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
 const dd = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}) : '';
@@ -132,6 +149,7 @@ function drawCouncil() {
   const box = document.getElementById('g-council');
   const f = {all: () => true, closed: c => c.closure, lights: c => /lights|stop and go|give and take/i.test(c.measure), lanes: c => c.measure === 'Lane closed', soon: c => !c.live}[cFilter];
   const L = council.filter(f);
+  if (rwLoading) { box.innerHTML = '<p class="none">Loading the roadworks list…</p>'; return; }
   if (!council.length) { box.innerHTML = '<p class="none">The council roadworks list is unavailable right now.</p>'; return; }
   if (!L.length) { box.innerHTML = '<p class="none">Nothing in this list right now.</p>'; return; }
   const towns = {};
@@ -197,6 +215,7 @@ function brief() {
   document.getElementById('b-now').innerHTML = `<p><b>Right now:</b> ${esc(nowTxt)}</p>`;
   // Roadworks this week
   const rwBox = document.getElementById('b-rw'), soonBox = document.getElementById('b-soon');
+  if (rwLoading) { rwBox.innerHTML = '<p><b>Roadworks:</b> Loading the roadworks list…</p>'; return; }
   if (!council.length) { rwBox.innerHTML = '<p><b>Roadworks:</b> The council roadworks list is unavailable right now.</p>'; soonBox.innerHTML = ''; document.getElementById('b-src').textContent = ''; return; }
   const wk = addD(7), wkAgo = addD(-7), live = council.filter(c => c.live);
   const tidy = t => (t || '').replace(/\bXRDs?\b/gi, 'crossroads').replace(/\bJct\b\.?/gi, 'junction').replace(/\bRd\b\.?/g, 'Road').replace(/\bLTD\b/g, 'Ltd');
@@ -224,12 +243,14 @@ function draw() {
   const items = data.items.filter(i => all || i.tier === 1);
   const g = k => items.filter(i => i.group === k && !(k === 'works' && councilMatch(i)));
   const c = {now: g('now').length, queues: g('queues').length, works: g('works').length};
-  document.getElementById('sum').innerHTML = `<div><b class="${c.now ? 'bad' : ''}">${c.now}</b><span>incidents and closures</span></div><div><b class="${c.queues ? 'warn' : ''}">${c.queues}</b><span>queues</span></div><div><b>${c.works}</b><span>roadworks</span></div>`;
+  document.getElementById('sum').innerHTML = `<div><b class="${c.now ? 'bad' : ''}">${c.now}</b><span>incidents and closures</span></div><div><b class="${c.queues ? 'warn' : ''}">${c.queues}</b><span>queues</span></div><div><b>${rwLoading ? '…' : c.works}</b><span>roadworks</span></div>`;
   for (const k of ['now', 'queues', 'works']) {
     const L = g(k), lim = showAll[k] ? L.length : 8;
     document.getElementById('g-' + k).innerHTML = L.length ? L.slice(0, lim).map(item).join('') + (L.length > lim ? `<button class="more" data-k="${k}">Show all ${L.length}</button>` : '')
       : `<p class="none">${k === 'now' ? 'No incidents or unplanned closures reported right now.' : k === 'queues' ? 'No queues reported right now.' : 'No roadworks listed.'}</p>`;
   }
+  // Roadworks already on the council list are left out here, so wait for that list first
+  if (rwLoading) document.getElementById('g-works').innerHTML = '<p class="none">Loading roadworks…</p>';
   document.querySelectorAll('.more').forEach(b => b.onclick = () => { showAll[b.dataset.k] = true; draw(); });
   drawCouncil();
   try { brief(); } catch (e) { console.error(e); }
@@ -251,19 +272,32 @@ function drawMap() {
   council.filter(c => c.at).forEach(c => L.circleMarker(c.at, {radius: 5, weight: 2, color: c.closure ? COL.now : '#495057', fillColor: '#fff', fillOpacity: 1})
     .bindPopup(`<b>${esc(c.measure)}: ${esc(c.street)}</b><br>${esc(c.town || '')}<br>${esc(dd(c.start))} to ${esc(dd(c.end))}<br>${esc(c.work)}${c.contractor ? ', ' + esc(c.contractor) : ''}`).addTo(layer));
 }
+// Traffic and roadworks load separately, so a slow one never holds up the other
 function load(p) {
-  const rw = window.__r || fetch('https://65-109-143-26.sslip.io/live/roadworks.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.json()).catch(() => ({items: []}));
+  const rw = window.__r || getRoadworks();
   window.__r = null;
-  Promise.all([p || fetch('https://65-109-143-26.sslip.io/live/traffic.json?t=' + Math.floor(Date.now() / 60000)).then(r => r.json()), rw])
-    .then(([d, r]) => { data = d; council = (r && r.items) || []; rwGen = (r && r.generated) || null; draw(); })
-    .catch(() => { document.getElementById('upd').textContent = 'Live traffic information is unavailable right now.'; size(); });
+  (p || getTraffic()).then(d => { data = d; draw(); }).catch(() => {
+    const msg = 'Live traffic information is unavailable right now.';
+    document.getElementById('upd').textContent = msg;
+    if (!data) document.getElementById('dl').textContent = msg;
+    size();
+  });
+  rw.then(r => {
+    rwLoading = false;
+    if (r) { council = r.items || []; rwGen = r.generated || null; }
+    if (data) draw(); else { drawCouncil(); size(); }
+  });
+}
+function stillLoading() {
+  if (data) return;
+  for (const id of ['dl', 'upd']) document.getElementById(id).textContent = 'Still loading the latest traffic information…';
 }
 function size() { try { parent.postMessage({deesideWidget: 'traffic-page', height: document.getElementById('wrap').offsetHeight + 8}, '*'); } catch (e) {} }
 document.getElementById('border').onchange = draw;
 addEventListener('resize', size);
 if (window.ResizeObserver) new ResizeObserver(size).observe(document.getElementById('wrap'));
 load(window.__d);
-setInterval(load, 120000);
+setInterval(() => load(), 120000);
 </script>
 </body>
 </html>

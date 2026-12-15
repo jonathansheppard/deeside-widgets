@@ -79,7 +79,7 @@ h2 { font-size: 19px; font-weight: 800; color: var(--head); margin-bottom: 4px; 
 <body>
 <script>if (self !== top) document.body.classList.add('embedded');</script>
 <div id="wrap">
-  <div class="top"><h1>Roadworks and traffic: Deeside and Flintshire</h1><p>What is happening on the roads around Deeside and Flintshire right now, and the roadworks planned this week. Updated every five minutes.</p></div>
+  <div class="top"><h1>Roadworks and traffic: Deeside and Flintshire</h1><p>What is happening on the roads around Deeside and Flintshire right now, and the roadworks planned this week. Updated about every 15 minutes.</p></div>
   <div class="brief" id="brief"><p class="dl" id="dl">Loading the latest traffic information…</p><div id="b-now"></div><div id="b-rw"></div><div id="b-soon"></div><p class="bsrc" id="b-src"></p></div>
   <div class="sum" id="sum"><div><b>…</b><span>incidents and closures</span></div><div><b>…</b><span>queues</span></div><div><b>…</b><span>roadworks</span></div></div>
   <p class="upd" id="upd">Loading the latest traffic information…</p>
@@ -98,7 +98,7 @@ h2 { font-size: 19px; font-weight: 800; color: var(--head); margin-bottom: 4px; 
     <li><a href="https://www.deeside.com/wrexham-bidston-line/" target="_top">Wrexham to Bidston trains, live</a></li>
     <li><a href="https://www.waze.com/live-map/" target="_blank" rel="noopener">Waze live map</a> for congestion colours</li>
   </ul></section>
-  <div class="src">Traffic data from TomTom, checked every five minutes. Road closures and temporary lights from <a href="https://www.flintshire.gov.uk/en/Resident/Streetscene/Roadworks/Roadworks-List.aspx" target="_blank" rel="noopener">Flintshire Council's roadworks list</a> and other published roadworks notices, checked hourly. Roadworks dates are planned dates and can change. Deeside.com is not responsible for the accuracy of third-party traffic data.</div>
+  <div class="src">Traffic data from TomTom, checked about every 15 minutes. Road closures and temporary lights from <a href="https://www.flintshire.gov.uk/en/Resident/Streetscene/Roadworks/Roadworks-List.aspx" target="_blank" rel="noopener">Flintshire Council's roadworks list</a> and other published roadworks notices, checked hourly. Roadworks dates are planned dates and can change. Deeside.com is not responsible for the accuracy of third-party traffic data.</div>
 </div>
 <script>
 (function () { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.async = true; s.onload = () => { if (data) drawMap(); }; document.head.appendChild(s); })();
@@ -254,7 +254,7 @@ function draw() {
   document.querySelectorAll('.more').forEach(b => b.onclick = () => { showAll[b.dataset.k] = true; draw(); });
   drawCouncil();
   try { brief(); } catch (e) { console.error(e); }
-  document.getElementById('upd').textContent = 'Updated ' + tm(data.generated) + '. Checked every five minutes.';
+  document.getElementById('upd').textContent = 'Updated ' + tm(data.generated) + '. Checked about every 15 minutes.';
   size();
   drawMap();
 }

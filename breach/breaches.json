@@ -1,0 +1,302 @@
+{
+ "updated": "2026-12-16T11:30",
+ "last_added": "2026-12-15",
+ "strip": "The Range, Wilko and Homebase",
+ "sections": [
+  [
+   "shops",
+   "Shops and supermarkets"
+  ],
+  [
+   "travel",
+   "Airlines and hotels"
+  ],
+  [
+   "money",
+   "Money"
+  ],
+  [
+   "public",
+   "Public bodies and universities"
+  ],
+  [
+   "offline",
+   "Websites taken offline"
+  ],
+  [
+   "earlier",
+   "Earlier this year"
+  ]
+ ],
+ "items": [
+  {
+   "name": "The Range",
+   "section": "shops",
+   "date": "Made public 15 December",
+   "what": [
+    "CDS Superstores, which owns The Range, said someone gained temporary access to part of its computer systems."
+   ],
+   "affected": "Account holders' names, email addresses and phone numbers. Order details, delivery and billing addresses may also have been affected. For card payments, the cardholder name, expiry date, card type and a partly hidden card number may have been affected.",
+   "not_affected": "Full card numbers, security codes, bank account numbers and sort codes.",
+   "do": "Change your password for The Range, and anywhere else you use the same one.",
+   "link_text": "The Range: questions and answers",
+   "link": "https://www.therange.co.uk/important-security-update-faqs/",
+   "password": "The Range"
+  },
+  {
+   "name": "Wilko and Homebase",
+   "section": "shops",
+   "date": "Made public 15 December",
+   "what": [
+    "Part of the same incident. Both brands are run by CDS Superstores."
+   ],
+   "affected": "Names, email addresses, phone numbers, order numbers and delivery addresses may have been affected.",
+   "not_affected": "Account information and card details.",
+   "do": "No need to change your password. Watch for scam messages about orders.",
+   "link_text": "The Range: questions and answers",
+   "link": "https://www.therange.co.uk/important-security-update-faqs/",
+   "password": ""
+  },
+  {
+   "name": "Sainsbury's Food to Order",
+   "section": "shops",
+   "date": "Made public 15 December",
+   "what": [
+    "The site used to pre-order party and Christmas food was accessed. The main groceries website and app were not affected."
+   ],
+   "affected": "Names, email addresses, home addresses and phone numbers may have been accessed.",
+   "not_affected": "Passwords, Nectar details and payment card numbers.",
+   "do": "Sainsbury's says customers do not need to take any action and orders will go ahead as planned.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Boots Online Doctor",
+   "section": "shops",
+   "date": "Made public 11 December",
+   "what": [
+    "Customers were told of a cyber incident affecting the online doctor service."
+   ],
+   "affected": "Home addresses, security questions and answers, and Advantage Card numbers may have been accessed. So may health information, including medicines prescribed and consultation history.",
+   "not_affected": "Boots said there was no evidence that payment details or passwords were accessed.",
+   "do": "Boots advised customers to change their password as a precaution, and to change the security question anywhere else they use it.",
+   "link_text": "",
+   "link": "",
+   "password": "Boots Online Doctor (and your security question)"
+  },
+  {
+   "name": "Gumtree",
+   "section": "shops",
+   "date": "Made public 12 December",
+   "what": [
+    "Someone gained access to part of Gumtree's systems and copied account data."
+   ],
+   "affected": "Names, contact details and passwords in scrambled form.",
+   "not_affected": "Gumtree said no financial or card data was involved.",
+   "do": "Change your Gumtree password, and anywhere else you use the same one.",
+   "link_text": "",
+   "link": "",
+   "password": "Gumtree"
+  },
+  {
+   "name": "Tesco Whoosh",
+   "section": "shops",
+   "date": "Made public 10 December",
+   "what": [
+    "The breach was at Stuart, a delivery firm used for Whoosh rapid orders, not at Tesco itself."
+   ],
+   "affected": "Some customers' names, addresses, phone numbers and dates of birth may have been accessed.",
+   "not_affected": "Tesco said payment details and passwords were not taken.",
+   "do": "Watch for scam calls and texts that use your name, address or date of birth.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Ryanair",
+   "section": "travel",
+   "date": "Made public 11 December",
+   "what": [
+    "The breach was at Apexx, an outside payments company."
+   ],
+   "affected": "Names, contact details and booking reference numbers of about 500,000 passengers.",
+   "not_affected": "Ryanair said no payment data was accessed.",
+   "do": "Be wary of any message quoting your booking reference. Check bookings only in the app or on the official website.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Jet2",
+   "section": "travel",
+   "date": "Made public 11 December",
+   "what": [
+    "Also caught up in the Apexx breach."
+   ],
+   "affected": "About 75,000 customers were affected. Payment details were accessed for 23 of them.",
+   "not_affected": "",
+   "do": "Jet2 said it has contacted the 23 people whose payment details were accessed.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Wizz Air",
+   "section": "travel",
+   "date": "Made public 11 December",
+   "what": [
+    "Someone gained access to customer account information on 10 December."
+   ],
+   "affected": "Email addresses and passwords in scrambled form.",
+   "not_affected": "",
+   "do": "Change your Wizz Air password, and anywhere else you use the same one.",
+   "link_text": "",
+   "link": "",
+   "password": "Wizz Air"
+  },
+  {
+   "name": "Travelodge",
+   "section": "travel",
+   "date": "Made public 13 December",
+   "what": [
+    "The booking system was accessed. Online changes and cancellations were switched off as a precaution."
+   ],
+   "affected": "Names, phone numbers, postal and email addresses, hotel locations and stay dates may have been accessed.",
+   "not_affected": "Travelodge said there was no sign that card or financial details were taken.",
+   "do": "Ignore WhatsApp messages about your booking. Travelodge says it will never ask you to verify a booking or pay by email, phone or message.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Premier Inn",
+   "section": "travel",
+   "date": "Made public 11 December",
+   "what": [
+    "Someone gained access to guest booking information."
+   ],
+   "affected": "Names, phone numbers, email addresses, hotel locations and stay dates.",
+   "not_affected": "Premier Inn said no payment information was accessed.",
+   "do": "Do not pay through a link in a message. Call the hotel on the number on its official website.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "AJ Bell",
+   "section": "money",
+   "date": "Made public 14 December",
+   "what": [
+    "The investment platform said information on a small number of customers could be seen by an outsider."
+   ],
+   "affected": "AJ Bell has not published what type of information was involved.",
+   "not_affected": "AJ Bell said customers' money and investments are secure.",
+   "do": "AJ Bell is contacting the customers affected.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Hargreaves Lansdown",
+   "section": "money",
+   "date": "Made public 9 December",
+   "what": [
+    "The investment firm said some client data was accessed."
+   ],
+   "affected": "Names, dates of birth, National Insurance numbers, contact details and account information such as balances.",
+   "not_affected": "The firm said bank details, ID documents and passwords were not taken.",
+   "do": "Do not act on unexpected calls about your investments. The firm says it will never ask for login details or ask you to move money.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "University of Liverpool",
+   "section": "public",
+   "date": "First reported 25 November",
+   "what": [
+    "The university confirmed on 30 November that some of its data had been compromised. On 3 December it said data had been published by an outsider and it was checking whether it was genuine."
+   ],
+   "affected": "The university is still working out what was taken and who is affected.",
+   "not_affected": "",
+   "do": "Staff and students were told to reset their passwords. The university says it will contact people affected where appropriate.",
+   "link_text": "University of Liverpool: incident updates",
+   "link": "https://www.liverpool.ac.uk/incident-response/",
+   "password": ""
+  },
+  {
+   "name": "Department for Work and Pensions",
+   "section": "public",
+   "date": "Detected 26 November",
+   "what": [
+    "A cyber attack led the DWP to take benefit and pension services offline. Most are now back."
+   ],
+   "affected": "The DWP said some back-end system credentials were accessed.",
+   "not_affected": "The DWP said it had found no evidence that customer data or passwords were accessed. Payments continue as normal.",
+   "do": "You do not need to call unless a payment is missing. The DWP says it never asks for personal or financial information by text or email.",
+   "link_text": "GOV.UK: DWP services update",
+   "link": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+   "password": ""
+  },
+  {
+   "name": "New Look",
+   "section": "offline",
+   "date": "Made public 11 December",
+   "what": [
+    "New Look paused sales on its website and app while it investigates a cyber incident. Shops are open.",
+    "It has not been confirmed whether customer data was affected."
+   ],
+   "affected": "",
+   "not_affected": "",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Travis Perkins",
+   "section": "offline",
+   "date": "Website down from 10 December",
+   "what": [
+    "The builders' merchant brought in outside specialists after a cyber incident took its customer website offline. It is still trading.",
+    "It has not been confirmed whether customer data was affected."
+   ],
+   "affected": "",
+   "not_affected": "",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Asos",
+   "section": "earlier",
+   "date": "October",
+   "what": [
+    "Asos said an unauthorised party had accessed some personal data, including names and contact details."
+   ],
+   "affected": "",
+   "not_affected": "",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Manchester Airport",
+   "section": "earlier",
+   "date": "August",
+   "what": [
+    "Manchester Airports Group said data on about 8.7 million customers across Manchester, Stansted and East Midlands airports was accessed.",
+    "It was mostly email addresses, phone numbers, vehicle registrations and postcodes linked to terminal wifi sign-ups."
+   ],
+   "affected": "",
+   "not_affected": "",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  }
+ ]
+}

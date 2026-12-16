@@ -35,14 +35,17 @@
   function strip(el, d) {
     var age = (Date.now() - new Date(d.last_added + 'T00:00:00Z').getTime()) / 864e5;
     if (!(age <= 14) || !d.strip) { el.style.display = 'none'; return; }
+    var n = d.items.length, p = d.items.filter(function (x) { return x.password; }).length;
+    var nums = n + ' on the list' + (p ? ', ' + p + ' where you should change your password' : '');
     if (el.getAttribute('data-slim')) {
-      el.innerHTML = '<a href="' + PAGE + '" style="display:block;background:#fff;padding:10px 14px;text-decoration:none;color:#212529;font:400 14px/1.4 \'Open Sans\',-apple-system,\'Segoe UI\',Roboto,Arial,sans-serif"><b style="font-weight:700;color:#4d7a0c">Data breach watch:</b> who has been hit and what to do</a>';
+      el.innerHTML = '<a href="' + PAGE + '" style="display:block;background:#fff;padding:10px 14px;text-decoration:none;color:#212529;font:400 14px/1.4 \'Open Sans\',-apple-system,\'Segoe UI\',Roboto,Arial,sans-serif"><b style="font-weight:700;color:#4d7a0c">Data breach watch:</b> ' + nums + '</a>';
       return;
     }
     var u = when(d.updated);
     el.innerHTML = '<a href="' + PAGE + '" style="display:block;background:#fff;border:1px solid #e9ecef;border-top:4px solid #88c425;padding:12px 14px;margin:0 0 16px;text-decoration:none;color:#212529;font-family:\'Open Sans\',-apple-system,\'Segoe UI\',Roboto,Arial,sans-serif;line-height:1.45">' +
       '<b style="display:block;font-size:17px;font-weight:800;color:#2d2d2d">Data breach watch</b>' +
       '<span style="display:block;font-size:15px;margin-top:2px">Latest: ' + esc(d.strip) + '</span>' +
+      '<span style="display:block;font-size:15px">' + nums + '</span>' +
       '<span style="display:block;font-size:14px;font-weight:700;color:#4d7a0c;margin-top:6px;text-decoration:underline">See who has been hit and what to do</span>' +
       '<span style="display:block;font-size:12px;color:#6c757d;margin-top:4px">Updated ' + esc(u.date + ', ' + u.time) + '</span></a>';
   }

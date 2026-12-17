@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T11:30",
- "last_added": "2026-12-15",
- "strip": "The Range, Wilko and Homebase",
+ "updated": "2026-12-17T09:24",
+ "last_added": "2026-12-17",
+ "strip": "Liverpool FC, Lakeland and The Wimbledon Shop",
  "sections": [
   [
    "shops",
@@ -29,6 +29,48 @@
   ]
  ],
  "items": [
+  {
+   "name": "Liverpool FC",
+   "section": "shops",
+   "date": "Made public 16 December",
+   "what": [
+    "The breach was at Yotpo, an outside company the club uses for customer reviews. The club says supporters' personal information was accessed and downloaded."
+   ],
+   "affected": "Names, email addresses, phone numbers and postal addresses may have been taken, and in some cases details of previous orders.",
+   "not_affected": "The club said Yotpo did not have access to passwords, payment card details or bank details.",
+   "do": "Be alert to suspicious emails and texts about an order, refund or delivery. To check an order, go directly to the club's official online store or app.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Lakeland",
+   "section": "shops",
+   "date": "Made public 16 December",
+   "what": [
+    "The incident was at an outside provider used by Lakeland and other retailers. Lakeland says some customer information was accessed."
+   ],
+   "affected": "Names, email addresses, postal addresses, phone numbers and Lakeland order details may have been accessed.",
+   "not_affected": "Lakeland said payment details, login details and passwords were not included.",
+   "do": "Lakeland says you do not need to take any action. Be cautious of messages or calls claiming to be from Lakeland, even if they quote a real order number.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "The Wimbledon Shop",
+   "section": "shops",
+   "date": "Made public 15 December",
+   "what": [
+    "The incident was at Yotpo, an outside company the shop uses for product reviews. The All England Club says it is still finding out which customers are affected."
+   ],
+   "affected": "Names, email addresses, phone numbers, details of products bought or reviewed, and reviews may have been affected.",
+   "not_affected": "The club said payment card details, bank details and passwords were not shared with Yotpo.",
+   "do": "Be cautious of unexpected emails, texts or calls about past purchases or reviews. Do not click unfamiliar links.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
   {
    "name": "The Range",
    "section": "shops",

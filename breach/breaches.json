@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-17T09:24",
- "last_added": "2026-12-17",
- "strip": "Liverpool FC, Lakeland and The Wimbledon Shop",
+ "updated": "2026-12-18T12:46",
+ "last_added": "2026-12-18",
+ "strip": "Filter by Molly-Mae",
  "sections": [
   [
    "shops",
@@ -29,6 +29,20 @@
   ]
  ],
  "items": [
+  {
+   "name": "Filter by Molly-Mae",
+   "section": "shops",
+   "date": "Made public 13 December",
+   "what": [
+    "The incident was at Yotpo, an outside company used for the brand's loyalty and rewards scheme. Filter by Molly-Mae says information relating to some of its customers was affected."
+   ],
+   "affected": "Names, email addresses, phone numbers and postal addresses may have been accessed, and in some cases order details.",
+   "not_affected": "The company said passwords, payment card details and bank account information were not included, based on Yotpo's investigation so far.",
+   "do": "Be alert to emails, texts or calls about orders, deliveries or refunds. Do not click suspicious links or give out passwords, payment details or security codes.",
+   "link_text": "Filter by Molly-Mae: customer data security notice",
+   "link": "https://www.filterbymollymae.com/pages/customer-data-security-notice",
+   "password": ""
+  },
   {
    "name": "Liverpool FC",
    "section": "shops",
@@ -244,13 +258,13 @@
    "section": "money",
    "date": "Made public 9 December",
    "what": [
-    "The investment firm said some client data was accessed."
+    "The investment firm said some client data was obtained by an outsider. It says the incident has been contained and client money and investments are safe."
    ],
    "affected": "Names, dates of birth, National Insurance numbers, contact details and account information such as balances.",
-   "not_affected": "The firm said bank details, ID documents and passwords were not taken.",
-   "do": "Do not act on unexpected calls about your investments. The firm says it will never ask for login details or ask you to move money.",
-   "link_text": "",
-   "link": "",
+   "not_affected": "The firm said it has found no evidence that bank details, ID documents or passwords were taken.",
+   "do": "Be wary of unexpected contact claiming to be from the firm and never share login details. It is offering 12 months of free credit and identity monitoring, and is contacting those affected with how to register.",
+   "link_text": "Hargreaves Lansdown: service update",
+   "link": "https://www.hl.co.uk/status",
    "password": ""
   },
   {
@@ -286,14 +300,14 @@
    "section": "offline",
    "date": "Made public 11 December",
    "what": [
-    "New Look paused sales on its website and app while it investigates a cyber incident. Shops are open.",
-    "It has not been confirmed whether customer data was affected."
+    "New Look paused online sales while it investigated a cyber incident. Its website is now back and taking orders, but sales on its app are still paused. Shops are open.",
+    "The company says it is working to establish the extent to which customer data has been affected."
    ],
    "affected": "",
    "not_affected": "",
-   "do": "",
-   "link_text": "",
-   "link": "",
+   "do": "New Look says you do not need to take any action at this stage and it will email you if that changes. It says it will never contact you on social media, or call you, to ask for payment.",
+   "link_text": "New Look: incident questions and answers",
+   "link": "https://help-uk.newlook.com/hc/en-gb/articles/41369329379741-Incident-FAQs",
    "password": ""
   },
   {

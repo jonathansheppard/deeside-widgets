@@ -186,7 +186,7 @@ const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
     const s = data.stations.find(x => x.crs === stn) || data.stations.find(x => x.crs === 'SHT');
     document.getElementById('lupd').textContent = 'Updated ' + new Date(data.generated).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) + '. Refreshes every minute.';
     const c = data.cancelled_today || [];
-    document.getElementById('lcx').innerHTML = c.length ? `<div class="cxl"><b>${c.length} train${c.length > 1 ? 's' : ''} cancelled today</b>${c.map(x => esc(`${x.std} ${x.from} to ${x.to}${x.reason ? ': ' + why(x.reason).toLowerCase().replace(/^./, m => m) : ''}`)).join('<br>')}</div>` : '';
+    document.getElementById('lcx').innerHTML = c.length ? `<div class="cxl"><b>${c.length} train${c.length > 1 ? 's' : ''} cancelled today</b>${c.map(x => esc(`${x.std} from ${x.from} to ${x.to}${x.reason ? ': ' + why(x.reason).toLowerCase().replace(/^./, m => m) : ''}`)).join('<br>')}<small>Times are when each train was due to leave its starting station. From National Rail Enquiries live departures.</small></div>` : '';
     document.getElementById('ln').innerHTML = list(s.north, s.crs === 'BID');
     document.getElementById('ls').innerHTML = list(s.south, s.crs === 'WXC');
   }

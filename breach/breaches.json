@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T12:46",
+ "updated": "2026-12-18T17:25",
  "last_added": "2026-12-18",
- "strip": "Filter by Molly-Mae",
+ "strip": "Tala, Linzi, Scamp & Dude, Nobody's Child",
  "sections": [
   [
    "shops",
@@ -29,6 +29,62 @@
   ]
  ],
  "items": [
+  {
+   "name": "Tala",
+   "section": "shops",
+   "date": "Made public 17 December",
+   "what": [
+    "The incident was at Yotpo, an outside company that runs Tala's reviews programme. Tala told customers that unauthorised access to Yotpo's systems on 10 December led to customer data being downloaded."
+   ],
+   "affected": "",
+   "not_affected": "Tala said payment details and Tala account passwords are safe and not affected.",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Linzi",
+   "section": "shops",
+   "date": "Made public 17 December",
+   "what": [
+    "The incident was at Yotpo, an outside company that supports Linzi's loyalty programme."
+   ],
+   "affected": "Based on Yotpo's investigation so far, email addresses, names, phone numbers, postal addresses, country, and order and product details may have been affected.",
+   "not_affected": "",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Scamp & Dude",
+   "section": "shops",
+   "date": "Customers told by 18 December",
+   "what": [
+    "The incident was at Yotpo, an outside company. Scamp & Dude told customers that an unauthorised third party has claimed to have accessed Yotpo data from an internal system."
+   ],
+   "affected": "Names, phone numbers and email addresses.",
+   "not_affected": "Scamp & Dude said payment card details and account passwords were not included.",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Nobody's Child",
+   "section": "shops",
+   "date": "Customers told by 18 December",
+   "what": [
+    "The incident was at an outside provider. Nobody's Child told customers that on 12 December the provider said an unauthorised party had gained access to one of its systems and downloaded data, including some information about Nobody's Child customers."
+   ],
+   "affected": "",
+   "not_affected": "",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
   {
    "name": "Filter by Molly-Mae",
    "section": "shops",

@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T17:25",
- "last_added": "2026-12-18",
- "strip": "Tala, Linzi, Scamp & Dude, Nobody's Child",
+ "updated": "2026-12-19T08:24",
+ "last_added": "2026-12-19",
+ "strip": "HyperJar, Fenwick, TM Lewin, Tala, Linzi",
  "sections": [
   [
    "shops",
@@ -29,6 +29,34 @@
   ]
  ],
  "items": [
+  {
+   "name": "Fenwick",
+   "section": "shops",
+   "date": "Customers told by 18 December",
+   "what": [
+    "The incident was at Yotpo, an outside company that supports Fenwick's loyalty programme and processes some customer order information."
+   ],
+   "affected": "",
+   "not_affected": "",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "TM Lewin",
+   "section": "shops",
+   "date": "Customers told 18 December",
+   "what": [
+    "The incident was at Yotpo, an outside service provider used by the shirtmaker."
+   ],
+   "affected": "",
+   "not_affected": "",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
   {
    "name": "Tala",
    "section": "shops",
@@ -293,6 +321,21 @@
    "do": "Do not pay through a link in a message. Call the hotel on the number on its official website.",
    "link_text": "",
    "link": "",
+   "password": ""
+  },
+  {
+   "name": "HyperJar",
+   "section": "money",
+   "date": "Customers told 14 December",
+   "what": [
+    "The incident was at the outside company HyperJar uses to process card transactions. HyperJar says an unauthorised third party accessed card and personal data of some HyperJar cardholders through that company's systems. It says its own systems were not breached.",
+    "HyperJar blocked card payments and transfers on 12 December and wrote to all customers on 14 December to tell them whether or not they had been affected. It has reported the incident to the ICO."
+   ],
+   "affected": "",
+   "not_affected": "",
+   "do": "",
+   "link_text": "HyperJar: about the incident 12-13 December",
+   "link": "https://community.hyperjar.com/hc/en-us/articles/58563174789139-About-the-incident-12-13-December",
    "password": ""
   },
   {

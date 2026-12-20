@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-19T08:24",
- "last_added": "2026-12-19",
- "strip": "HyperJar, Fenwick, TM Lewin, Tala, Linzi",
+ "updated": "2026-12-20T08:25",
+ "last_added": "2026-12-20",
+ "strip": "Ann Summers, Simba Sleep, HyperJar, Fenwick, TM Lewin",
  "sections": [
   [
    "shops",
@@ -29,6 +29,34 @@
   ]
  ],
  "items": [
+  {
+   "name": "Simba Sleep",
+   "section": "shops",
+   "date": "Customers told by 18 December",
+   "what": [
+    "The incident was at Yotpo, an outside company that supports Simba's customer reviews programme. Yotpo told Simba on 12 December that personal data relating to its customers had been affected. Simba has reported the incident to the ICO."
+   ],
+   "affected": "Customer names, email addresses and telephone numbers.",
+   "not_affected": "Simba said Yotpo confirmed that addresses, passwords, payment card details and bank account information were not included.",
+   "do": "Be alert to unexpected emails, texts and calls, even if they mention a previous purchase. Do not click suspicious links or give out passwords, payment details or security codes. If unsure, contact Simba through its official website.",
+   "link_text": "Simba Sleep: customer data security notice",
+   "link": "https://help.simbasleep.com/hc/en-us",
+   "password": ""
+  },
+  {
+   "name": "Ann Summers",
+   "section": "shops",
+   "date": "Customers told 16 December",
+   "what": [
+    "The incident was at an outside company that collects and checks product reviews for Ann Summers. On 12 December Ann Summers was told that an unauthorised third party had gained access to the provider's systems and downloaded data. It has reported the incident to the ICO and says its own systems were not affected."
+   ],
+   "affected": "Names, email addresses, order numbers and purchase history.",
+   "not_affected": "Ann Summers said it did not share delivery and billing addresses, phone numbers, account passwords or payment details with the provider.",
+   "do": "Ann Summers says there is no action you need to take on your account. Be cautious of contact that appears to be from Ann Summers about an order, refund, review or account problem, even if it quotes a genuine order number.",
+   "link_text": "Ann Summers: security incident update",
+   "link": "https://support.annsummers.com/hc/en-gb/articles/32700266187420-Ann-Summers-Security-Incident-Update",
+   "password": ""
+  },
   {
    "name": "Fenwick",
    "section": "shops",

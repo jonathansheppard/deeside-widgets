@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-20T08:25",
- "last_added": "2026-12-20",
- "strip": "Ann Summers, Simba Sleep, HyperJar, Fenwick, TM Lewin",
+ "updated": "2026-12-21T08:24",
+ "last_added": "2026-12-21",
+ "strip": "Eurostar, Ann Summers, Simba Sleep, HyperJar, Fenwick",
  "sections": [
   [
    "shops",
@@ -277,6 +277,20 @@
    "affected": "Some customers' names, addresses, phone numbers and dates of birth may have been accessed.",
    "not_affected": "Tesco said payment details and passwords were not taken.",
    "do": "Watch for scam calls and texts that use your name, address or date of birth.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Eurostar",
+   "section": "travel",
+   "date": "Made public 20 December",
+   "what": [
+    "Eurostar said a data security incident on 17 December involved an app run by one of its suppliers. It says it took immediate action to contain the incident, launched an investigation and has told all the customers affected."
+   ],
+   "affected": "",
+   "not_affected": "Eurostar said no customer payment, passport or password information was compromised.",
+   "do": "",
    "link_text": "",
    "link": "",
    "password": ""

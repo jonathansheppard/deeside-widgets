@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T08:24",
+ "updated": "2026-12-21T17:25",
  "last_added": "2026-12-21",
- "strip": "Eurostar, Ann Summers, Simba Sleep, HyperJar, Fenwick",
+ "strip": "HMRC, Eurostar, Ann Summers, Simba Sleep, HyperJar",
  "sections": [
   [
    "shops",
@@ -290,7 +290,7 @@
    ],
    "affected": "",
    "not_affected": "Eurostar said no customer payment, passport or password information was compromised.",
-   "do": "",
+   "do": "Be cautious about unexpected emails, texts or calls about your Eurostar journey, or asking you to confirm payment, passwords or personal details. Do not follow links or open attachments in suspicious messages. To check a booking, go directly to the official Eurostar website or app.",
    "link_text": "",
    "link": "",
    "password": ""
@@ -406,6 +406,20 @@
    "do": "Be wary of unexpected contact claiming to be from the firm and never share login details. It is offering 12 months of free credit and identity monitoring, and is contacting those affected with how to register.",
    "link_text": "Hargreaves Lansdown: service update",
    "link": "https://www.hl.co.uk/status",
+   "password": ""
+  },
+  {
+   "name": "HMRC",
+   "section": "public",
+   "date": "Made public 18 December",
+   "what": [
+    "HMRC said someone gained unauthorised access in late 2023 to some customer contact records held in an old data centre. It was alerted in January 2024 and reported it to the ICO the next month. It has accepted the findings of the ICO's report, which has now been published."
+   ],
+   "affected": "8.5 million customer contact records, limited to names, addresses and details of when customers had contacted HMRC.",
+   "not_affected": "HMRC said no personal or business tax accounts were accessed, and it has found no evidence of fraud or financial loss to taxpayers linked to the incident.",
+   "do": "HMRC says customers do not need to contact it about this incident.",
+   "link_text": "GOV.UK: HMRC's response to the 2023 data incident",
+   "link": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report/hmrcs-response-to-the-information-commission-report-on-a-2023-data-incident",
    "password": ""
   },
   {

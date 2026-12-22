@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T17:25",
- "last_added": "2026-12-21",
- "strip": "HMRC, Eurostar, Ann Summers, Simba Sleep, HyperJar",
+ "updated": "2026-12-22T08:25",
+ "last_added": "2026-12-22",
+ "strip": "Rolex, HMRC, Eurostar, Ann Summers, Simba Sleep",
  "sections": [
   [
    "shops",
@@ -29,6 +29,20 @@
   ]
  ],
  "items": [
+  {
+   "name": "Rolex",
+   "section": "shops",
+   "date": "Customers told by 19 December",
+   "what": [
+    "The Rolex Watch Company Ltd told UK customers that Rolex SA, which runs some of its IT systems, said in early December that an unknown third party had gained unauthorised access and exported data. It has told the data protection authorities."
+   ],
+   "affected": "First and last names, phone numbers, postal addresses and email addresses. For each customer, only part of this may be affected.",
+   "not_affected": "Rolex said no passwords or banking data were accessed.",
+   "do": "Stay alert in the coming months to unexpected emails, calls or texts mentioning the incident or Rolex, even if they seem to come from a known source. Do not open links or attachments in an unexpected request; check it using contact details you find yourself. Rolex says it will never ask for passwords, bank details or payments in connection with the incident.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
   {
    "name": "Simba Sleep",
    "section": "shops",
@@ -284,15 +298,15 @@
   {
    "name": "Eurostar",
    "section": "travel",
-   "date": "Made public 20 December",
+   "date": "Made public 19 December",
    "what": [
     "Eurostar said a data security incident on 17 December involved an app run by one of its suppliers. It says it took immediate action to contain the incident, launched an investigation and has told all the customers affected."
    ],
    "affected": "",
    "not_affected": "Eurostar said no customer payment, passport or password information was compromised.",
-   "do": "Be cautious about unexpected emails, texts or calls about your Eurostar journey, or asking you to confirm payment, passwords or personal details. Do not follow links or open attachments in suspicious messages. To check a booking, go directly to the official Eurostar website or app.",
-   "link_text": "",
-   "link": "",
+   "do": "Be cautious about unexpected emails, texts or calls about your Eurostar journey, or asking you to confirm payment, passwords or personal details. Do not follow links or open attachments in suspicious messages. To check a booking, go directly to the official Eurostar website or app. If you think you have replied to a fake request, contact your bank or the service provider promptly.",
+   "link_text": "Eurostar: information on data security incident",
+   "link": "https://press.eurostar.com/information-on-data-security-incident/?lang=eng&country=UK",
    "password": ""
   },
   {
@@ -385,13 +399,13 @@
    "section": "money",
    "date": "Made public 14 December",
    "what": [
-    "The investment platform said information on a small number of customers could be seen by an outsider."
+    "The investment platform said an unauthorised third party accessed certain personal and account information of a very small proportion of its customers. It is still establishing the full extent with outside forensic specialists, and has told the FCA, the ICO and the NCSC."
    ],
-   "affected": "AJ Bell has not published what type of information was involved.",
-   "not_affected": "AJ Bell said customers' money and investments are secure.",
-   "do": "AJ Bell is contacting the customers affected.",
-   "link_text": "",
-   "link": "",
+   "affected": "AJ Bell has not said exactly what information was involved. Its email tells each customer whether they may have been affected.",
+   "not_affected": "AJ Bell said investments and cash remain safe, and it does not believe login details were accessible.",
+   "do": "AJ Bell says you do not need to do anything specifically because of the incident. It asks customers to be alert to unexpected emails, calls or texts claiming to be from AJ Bell, check them using the contact details on its website, and log in through ajbell.co.uk or the app rather than a search engine.",
+   "link_text": "AJ Bell: security incident update",
+   "link": "https://www.ajbell.co.uk/security/incident",
    "password": ""
   },
   {

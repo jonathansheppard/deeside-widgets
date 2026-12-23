@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T08:24",
+ "updated": "2026-12-23T17:24",
  "last_added": "2026-12-23",
- "strip": "Barbour, Rolex, HMRC, Eurostar, Ann Summers",
+ "strip": "Fidelity, Barbour, Rolex, HMRC, Eurostar",
  "sections": [
   [
    "shops",
@@ -391,6 +391,20 @@
    "do": "Do not pay through a link in a message. Call the hotel on the number on its official website.",
    "link_text": "",
    "link": "",
+   "password": ""
+  },
+  {
+   "name": "Fidelity",
+   "section": "money",
+   "date": "Made public 23 December",
+   "what": [
+    "Fidelity International said an unauthorised third party obtained some personal information of its Personal Investing customers through a platform used to email customers, which is separate from the platforms it uses to manage investments. It says the access was removed immediately and money and investments remain safe and secure."
+   ],
+   "affected": "Name, email address, date of birth and postcode. Fidelity is contacting affected customers directly.",
+   "not_affected": "Fidelity said money and investments were not affected.",
+   "do": "Fidelity says there is no specific action you need to take and you do not need to change your password. Stay alert to unexpected emails, calls or messages claiming to be from Fidelity, particularly those asking for passwords, security codes or urgent action involving money. If unsure, check using the contact details on its official website. Fidelity says it will never ask for your online login details by phone, email or message.",
+   "link_text": "Fidelity: information about a security issue",
+   "link": "https://www.fidelity.co.uk/customer-communication/",
    "password": ""
   },
   {

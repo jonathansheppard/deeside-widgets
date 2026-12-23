@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-22T08:25",
- "last_added": "2026-12-22",
- "strip": "Rolex, HMRC, Eurostar, Ann Summers, Simba Sleep",
+ "updated": "2026-12-23T08:24",
+ "last_added": "2026-12-23",
+ "strip": "Barbour, Rolex, HMRC, Eurostar, Ann Summers",
  "sections": [
   [
    "shops",
@@ -29,6 +29,20 @@
   ]
  ],
  "items": [
+  {
+   "name": "Barbour",
+   "section": "shops",
+   "date": "Customers told 22 December",
+   "what": [
+    "The incident was at Yotpo, an outside company Barbour used until July 2026 to manage customer reviews."
+   ],
+   "affected": "Names, email addresses, telephone numbers and details of previous Barbour orders.",
+   "not_affected": "Barbour said passwords, payment details and bank information were not involved.",
+   "do": "",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
   {
    "name": "Rolex",
    "section": "shops",

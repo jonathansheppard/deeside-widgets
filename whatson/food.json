@@ -1,8 +1,44 @@
 {
- "updated": "2026-12-18T07:10:02+00:00",
+ "updated": "2026-12-23T07:10:02+00:00",
  "records_from": "2026-11-01",
  "source": "Food Standards Agency food hygiene ratings (Open Government Licence)",
  "new": [
+  {
+   "name": "Wine Box",
+   "type": "Pub or bar",
+   "town": "Mold",
+   "postcode": "CH7 1AJ",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "name": "Red Lion",
+   "type": "Pub or bar",
+   "town": "Penyffordd",
+   "postcode": "CH4 0JR",
+   "rating": "5",
+   "inspected": "2026-12-04",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "name": "Phillys",
+   "type": "Takeaway",
+   "town": "Flint",
+   "postcode": "CH6 5LG",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "name": "Ellis's Darts Ltd",
+   "type": "Pub or bar",
+   "town": "CH5 4DS",
+   "postcode": "CH5 4DS",
+   "rating": "Awaiting inspection",
+   "inspected": "",
+   "first_seen": "2026-12-23"
+  },
   {
    "name": "The Coffi Van",
    "type": "Food van",
@@ -33,99 +69,99 @@
  ],
  "fives": [
   {
-   "name": "The Genuine Dining Company Ltd",
+   "name": "Connah's Quay Town FC",
    "type": "Restaurant or café",
-   "town": "Northop",
-   "postcode": "CH7 6WD",
+   "town": "Connah's Quay",
+   "postcode": "CH5 4BR",
    "rating": "5",
-   "inspected": "2026-11-26",
+   "inspected": "2026-12-17",
    "first_seen": ""
   },
   {
-   "name": "The Master Fryer",
-   "type": "Takeaway",
-   "town": "Queensferry",
-   "postcode": "CH5 1SX",
+   "name": "R&R Burgers t/a Car Park",
+   "type": "Food van",
+   "town": "CH7 3JQ",
+   "postcode": "CH7 3JQ",
    "rating": "5",
-   "inspected": "2026-11-24",
+   "inspected": "2026-12-17",
    "first_seen": ""
   },
   {
-   "name": "The Mess Tin",
-   "type": "Takeaway",
-   "town": "Higher Kinnerton",
-   "postcode": "CH4 9AQ",
-   "rating": "5",
-   "inspected": "2026-11-17",
-   "first_seen": ""
-  },
-  {
-   "name": "Brunch",
-   "type": "Restaurant or café",
-   "town": "Ewloe",
-   "postcode": "CH5 3DT",
-   "rating": "5",
-   "inspected": "2026-11-16",
-   "first_seen": ""
-  },
-  {
-   "name": "Dine a Design Catering",
-   "type": "Restaurant or café",
-   "town": "Mostyn",
-   "postcode": "CH8 9DQ",
-   "rating": "5",
-   "inspected": "2026-11-16",
-   "first_seen": ""
-  },
-  {
-   "name": "Misty Waters Bar & Grill",
-   "type": "Restaurant or café",
-   "town": "CH8 8RQ",
-   "postcode": "CH8 8RQ",
-   "rating": "5",
-   "inspected": "2026-11-13",
-   "first_seen": ""
-  },
-  {
-   "name": "On the Corner",
-   "type": "Restaurant or café",
-   "town": "Caerwys",
-   "postcode": "CH7 5AL",
-   "rating": "5",
-   "inspected": "2026-11-13",
-   "first_seen": ""
-  },
-  {
-   "name": "Clocktower",
+   "name": "Bengal Balti",
    "type": "Restaurant or café",
    "town": "Holywell",
-   "postcode": "CH8 9DZ",
+   "postcode": "CH8 7NJ",
    "rating": "5",
-   "inspected": "2026-11-12",
+   "inspected": "2026-12-16",
    "first_seen": ""
   },
   {
-   "name": "The Old Bank Cafe",
+   "name": "Sandwiched",
    "type": "Restaurant or café",
+   "town": "Flint",
+   "postcode": "CH6 5AD",
+   "rating": "5",
+   "inspected": "2026-12-16",
+   "first_seen": ""
+  },
+  {
+   "name": "Starbucks",
+   "type": "Restaurant or café",
+   "town": "CH8 8RF",
+   "postcode": "CH8 8RF",
+   "rating": "5",
+   "inspected": "2026-12-16",
+   "first_seen": ""
+  },
+  {
+   "name": "Cool Dogs",
+   "type": "Food van",
+   "town": "Sealand",
+   "postcode": "CH1 6BS",
+   "rating": "5",
+   "inspected": "2026-12-15",
+   "first_seen": ""
+  },
+  {
+   "name": "Divine Television Foundation Ltd",
+   "type": "Hotel or B&B",
+   "town": "CH8 8PE",
+   "postcode": "CH8 8PE",
+   "rating": "5",
+   "inspected": "2026-12-15",
+   "first_seen": ""
+  },
+  {
+   "name": "Smash'd It",
+   "type": "Takeaway",
    "town": "Queensferry",
    "postcode": "CH5 1SX",
    "rating": "5",
-   "inspected": "2026-11-11",
+   "inspected": "2026-12-15",
    "first_seen": ""
   },
   {
-   "name": "Daleside Garden Centre",
+   "name": "Wings Club",
    "type": "Restaurant or café",
-   "town": "Hawarden",
-   "postcode": "CH5 3HF",
+   "town": "Broughton",
+   "postcode": "CH4 0NQ",
    "rating": "5",
-   "inspected": "2026-11-09",
+   "inspected": "2026-12-11",
+   "first_seen": ""
+  },
+  {
+   "name": "Lletty Hotel",
+   "type": "Pub or bar",
+   "town": "Mostyn",
+   "postcode": "CH8 9HF",
+   "rating": "5",
+   "inspected": "2026-12-10",
    "first_seen": ""
   }
  ],
  "counts": {
-  "places": 623,
-  "awaiting": 31,
-  "five": 499
+  "places": 624,
+  "awaiting": 28,
+  "five": 506
  }
 }

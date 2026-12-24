@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T17:24",
- "last_added": "2026-12-23",
- "strip": "Fidelity, Barbour, Rolex, HMRC, Eurostar",
+ "updated": "2026-12-24T08:40",
+ "last_added": "2026-12-24",
+ "strip": "Manière De Voir, Fidelity, Barbour, Rolex, HMRC",
  "sections": [
   [
    "shops",
@@ -29,6 +29,20 @@
   ]
  ],
  "items": [
+  {
+   "name": "Manière De Voir",
+   "section": "shops",
+   "date": "Customers told from 18 December",
+   "what": [
+    "The incident was at Yotpo, an outside company Manière De Voir uses for services including its loyalty programme, which confirmed on 12 December that an unauthorised third party had accessed an internal Yotpo system and downloaded data. Manière De Voir has reported it to the ICO and is emailing affected customers in stages."
+   ],
+   "affected": "Names, email addresses, phone numbers, order numbers, order dates and product names. Not every record contains all of these.",
+   "not_affected": "Manière De Voir said Yotpo told it that postal addresses, country, passwords, payment card or bank details and government ID numbers were not included.",
+   "do": "Be cautious with links or attachments in messages you were not expecting. Never give passwords, one-time security codes or payment details in response to unexpected messages or calls. If you are not sure a message is genuine, go to the Manière De Voir website or app directly instead of using links in the message.",
+   "link_text": "Manière De Voir: Yotpo data incident",
+   "link": "https://www.manieredevoir.com/pages/yotpo-data-incident",
+   "password": ""
+  },
   {
    "name": "Barbour",
    "section": "shops",

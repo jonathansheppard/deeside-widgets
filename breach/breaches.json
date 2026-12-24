@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T08:40",
+ "updated": "2026-12-24T17:24",
  "last_added": "2026-12-24",
- "strip": "Manière De Voir, Fidelity, Barbour, Rolex, HMRC",
+ "strip": "Casio, Manière De Voir, Fidelity, Barbour, Rolex",
  "sections": [
   [
    "shops",
@@ -29,6 +29,20 @@
   ]
  ],
  "items": [
+  {
+   "name": "Casio",
+   "section": "shops",
+   "date": "Made public 22 December",
+   "what": [
+    "The incident was at Yotpo, an outside company whose tool Casio uses for customer reviews and collecting marketing information on its online shops in Japan, the US and the UK. Casio was told on 14 December that some customer data may have been leaked. It says its own systems were not accessed and it has stopped using the tool until it is confirmed safe."
+   ],
+   "affected": "Email addresses, names and phone numbers, in some cases only some of these. About 1.35 million records across Japan, the US and the UK may be involved. Casio says it will email affected customers individually.",
+   "not_affected": "Casio said credit card details were not included, as its online shops do not hold them.",
+   "do": "Casio warns the data could be used to send phishing or spam emails. If you get a suspicious email, do not open links or attachments in it, and delete it.",
+   "link_text": "Casio: notice on the Yotpo incident (in Japanese)",
+   "link": "https://www.casio.co.jp/release/2026/1222-yotpo/",
+   "password": ""
+  },
   {
    "name": "Manière De Voir",
    "section": "shops",

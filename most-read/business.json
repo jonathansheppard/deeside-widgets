@@ -1,16 +1,11 @@
 {
- "updated": "2026-12-24T19:40:03+00:00",
+ "updated": "2026-12-25T06:40:02+00:00",
  "days": 7,
  "stories": [
   {
    "title": "Flintshire Council to commission £15m of supported accommodation for homeless people",
    "url": "https://www.deeside.com/flintshire-council-to-commission-15m-of-supported-accommodation-for-homeless-people/",
-   "views": 612
-  },
-  {
-   "title": "Deeside-based Iceland opens store with its own pub in China",
-   "url": "https://www.deeside.com/deeside-based-iceland-opens-store-with-its-own-pub-in-china/",
-   "views": 182
+   "views": 613
   },
   {
    "title": "Biffa and Smiths News named to collect bottles and cans under Wales deposit return scheme",
@@ -20,12 +15,17 @@
   {
    "title": "Deeside Toyota centre&#8217;s programme has helped more than 217 Welsh firms since 2020",
    "url": "https://www.deeside.com/deeside-toyota-centres-programme-has-helped-more-than-217-welsh-firms-since-2020/",
-   "views": 74
+   "views": 75
   },
   {
-   "title": "Talacre holiday park gets go-ahead for new pool, arcade and sports lounge",
-   "url": "https://www.deeside.com/talacre-holiday-park-gets-go-ahead-for-new-pool-arcade-and-sports-lounge/",
-   "views": 64
+   "title": "Deeside-based Iceland opens store with its own pub in China",
+   "url": "https://www.deeside.com/deeside-based-iceland-opens-store-with-its-own-pub-in-china/",
+   "views": 49
+  },
+  {
+   "title": "Deeside snack maker Calbee signs deal to take its crisps across Europe",
+   "url": "https://www.deeside.com/deeside-snack-maker-calbee-signs-deal-to-take-its-crisps-across-europe/",
+   "views": 33
   }
  ]
 }

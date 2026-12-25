@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T17:24",
- "last_added": "2026-12-24",
- "strip": "Casio, Manière De Voir, Fidelity, Barbour, Rolex",
+ "updated": "2026-12-25T17:35",
+ "last_added": "2026-12-25",
+ "strip": "Gradcracker, Casio, Manière De Voir, Fidelity, Barbour",
  "sections": [
   [
    "shops",
@@ -519,6 +519,21 @@
    "link_text": "GOV.UK: DWP services update",
    "link": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
    "password": ""
+  },
+  {
+   "name": "Gradcracker",
+   "section": "offline",
+   "date": "Breach on 24 December",
+   "what": [
+    "The graduate jobs website says that on 24 December someone gained unauthorised access to its systems and copied personal data. The website is temporarily unavailable while it works to bring it back safely.",
+    "Gradcracker has reported this to the ICO and is emailing people affected."
+   ],
+   "affected": "Contact details, account activity and passwords in hashed (scrambled) form.",
+   "not_affected": "",
+   "do": "If you used your Gradcracker password anywhere else, change it now, and watch out for scam messages. Questions can go to dataprotection@gradcracker.com.",
+   "link_text": "Gradcracker: notice on its website",
+   "link": "https://www.gradcracker.com/",
+   "password": "Anywhere else you used your Gradcracker password"
   },
   {
    "name": "New Look",

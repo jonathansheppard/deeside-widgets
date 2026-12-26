@@ -4,6 +4,7 @@ d=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'breach
 bad=[]
 secs={s[0] for s in d['sections']}; names=set()
 if not re.match(r'^\d{4}-\d\d-\d\dT\d\d:\d\d$',d['updated']): bad.append('updated must be YYYY-MM-DDTHH:MM')
+if not re.match(r'^\d{4}-\d\d-\d\dT\d\d:\d\d$',d.get('checked','')): bad.append('checked must be YYYY-MM-DDTHH:MM')
 if not re.match(r'^\d{4}-\d\d-\d\d$',d['last_added']): bad.append('last_added must be YYYY-MM-DD')
 if not d['strip'] or len(d['strip'])>60: bad.append('strip must be 1 to 60 characters')
 for x in d['items']:

@@ -13,8 +13,8 @@
     var h = +m[4], mins = m[5] === '00' ? '' : '.' + m[5];
     return { date: +m[3] + ' ' + months[+m[2] - 1], year: m[1], time: (h % 12 || 12) + mins + (h < 12 ? 'am' : 'pm') };
   }
-  /* Time of the last check, only when it is later than the last change. */
-  function checked(d) { return d.checked && d.checked > d.updated ? when(d.checked) : ''; }
+  /* Time of the last check, only when it is later than the last change and under 24 hours old. */
+  function checked(d) { return d.checked && d.checked > d.updated && Date.now() - new Date(d.checked + ':00Z').getTime() < 864e5 ? when(d.checked) : ''; }
   function row(label, t) { return t ? '<p><b>' + label + '</b> ' + esc(t) + '</p>' : ''; }
   function item(x) {
     return '<div class="dbw-item"><h3>' + esc(x.name) + '</h3><p class="dbw-date">' + esc(x.date) + '</p>' +

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-27T17:24",
- "checked": "2026-12-27T17:24",
+ "updated": "2026-12-28T08:24",
+ "checked": "2026-12-28T08:24",
  "last_added": "2026-12-27",
  "strip": "Vodafone, Gradcracker, Casio, Manière De Voir, Fidelity",
  "sections": [
@@ -37,11 +37,11 @@
    "what": [
     "Vodafone said that on 22 December it identified unauthorised access to limited parts of its digital environment and immediately took the affected systems offline. It says its investigation confirmed that an unauthorised third party accessed limited information about some customers, and it has told UK authorities and regulators."
    ],
-   "affected": "Vodafone has not said publicly what information was involved. It says it has contacted affected customers directly about the information that may have been accessed and steps they can take to protect themselves.",
+   "affected": "Vodafone's email to affected customers lists their email address and personal contact details, partial details of a payment card used with Vodafone, bank account details (account number and sort code) and details about their Vodafone account, including recent purchases. Vodafone says it has contacted affected customers directly about the information that may have been accessed and steps they can take to protect themselves.",
    "not_affected": "Vodafone said the incident has not affected communication services.",
    "do": "",
-   "link_text": "",
-   "link": "",
+   "link_text": "Vodafone: protecting yourself from fraud",
+   "link": "https://www.vodafone.co.uk/privacy/protecting-you",
    "password": ""
   },
   {

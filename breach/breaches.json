@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-28T08:24",
- "checked": "2026-12-28T08:24",
- "last_added": "2026-12-27",
- "strip": "Vodafone, Gradcracker, Casio, Manière De Voir, Fidelity",
+ "updated": "2026-12-30T17:24",
+ "checked": "2026-12-30T17:24",
+ "last_added": "2026-12-30",
+ "strip": "EMP, Vodafone, Gradcracker, Casio, Manière De Voir",
  "sections": [
   [
    "shops",
@@ -30,6 +30,20 @@
   ]
  ],
  "items": [
+  {
+   "name": "EMP",
+   "section": "shops",
+   "date": "Made public 22 December",
+   "what": [
+    "The online shop for band merchandise and alternative clothing says unauthorised third parties briefly gained access to customer data held in its systems. It says it stopped the access straight away, added security measures and is working with the relevant authorities. Orders, deliveries and customer accounts are working as usual."
+   ],
+   "affected": "Name, address and email address, and phone number if stored. It may also include order details, such as payment and delivery methods. EMP has emailed customers whose data it has confirmed was accessed, saying exactly which data was affected, but says it cannot rule out that other customers are also affected.",
+   "not_affected": "",
+   "do": "Carefully check the sender of any unexpected emails, texts or calls claiming to be from EMP, even if they mention your customer number. Do not click suspicious links or open attachments from unknown sources. EMP says it will never ask for your password by email, text or phone. Questions can go to dataprotection-info@emp.de.",
+   "link_text": "EMP: important data protection information",
+   "link": "https://www.emp.co.uk/terms-datenschutz-information.html",
+   "password": ""
+  },
   {
    "name": "Vodafone",
    "section": "shops",

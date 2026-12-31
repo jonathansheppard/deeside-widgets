@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-30T17:24",
- "checked": "2026-12-30T17:24",
- "last_added": "2026-12-30",
- "strip": "EMP, Vodafone, Gradcracker, Casio, Manière De Voir",
+ "updated": "2026-12-31T08:24",
+ "checked": "2026-12-31T08:24",
+ "last_added": "2026-12-31",
+ "strip": "TUI Airways, Zen Internet, EMP, Vodafone, Gradcracker",
  "sections": [
   [
    "shops",
@@ -30,6 +30,20 @@
   ]
  ],
  "items": [
+  {
+   "name": "Zen Internet",
+   "section": "shops",
+   "date": "Customers told 30 December",
+   "what": [
+    "The broadband provider has emailed some customers to say their personal data was accessed by an unauthorised third party. It says it took immediate action to secure the affected system, has reported the incident to the ICO and Ofcom, and has taken additional steps to strengthen the security of the system."
+   ],
+   "affected": "Limited direct debit information, including the account payee name and partial account details, including the last 4 digits of both the account number and sort code.",
+   "not_affected": "Zen says the system accessed does not hold any customer passwords.",
+   "do": "Watch for scams. Be wary of unexpected calls, texts or emails, even if they mention details about you or claim to be from Zen. Zen says it will never ask for your password. If you are unsure a contact is from Zen, contact it using the details on its website.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
   {
    "name": "EMP",
    "section": "shops",
@@ -362,6 +376,20 @@
    "affected": "Some customers' names, addresses, phone numbers and dates of birth may have been accessed.",
    "not_affected": "Tesco said payment details and passwords were not taken.",
    "do": "Watch for scam calls and texts that use your name, address or date of birth.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "TUI Airways",
+   "section": "travel",
+   "date": "Made public 30 December",
+   "what": [
+    "TUI Airways has emailed customers to say that between 6 and 11 December 2026 an unauthorised third party gained access to its flight reservation system through an outside supplier used to manage flight bookings, and obtained booking and passenger information."
+   ],
+   "affected": "Booking and passenger information.",
+   "not_affected": "",
+   "do": "Check your card and bank statements for payments you do not recognise, and tell your bank straight away if you notice any unusual transactions.",
    "link_text": "",
    "link": "",
    "password": ""

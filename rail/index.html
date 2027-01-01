@@ -144,7 +144,7 @@ const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   document.getElementById('stats').innerHTML = `
     <div class="s"><div class="big ${c ? 'bad' : ''}">${c}<span> of ${tt}</span></div><div class="lbl">trains cancelled in full or in part${raW ? `, ${raW} of them removed from the timetable in advance` : ''}</div></div>
     <div class="s"><div class="big">${pct(w3, tt)}<span>%</span></div><div class="lbl">ran within 3 minutes of the timetable</div></div>
-    <div class="s"><div class="big">${cA}<span> of ${ttA}</span></div><div class="lbl">cancelled since tracking began on ${fd(all[0].day, {day: 'numeric', month: 'long'})}${raA ? `, ${raA} of them removed in advance` : ''}</div></div>`;
+    <div class="s"><div class="big">${cA}<span> of ${ttA}</span></div><div class="lbl">cancelled since ${fd(all[0].day, {day: 'numeric', month: 'long'})}${raA ? `, ${raA} of them removed in advance` : ''}</div></div>`;
   const days = all.slice(-28), max = Math.max(4, ...days.map(cv));
   document.getElementById('chart').innerHTML = `
     <div class="bars">${days.map(x => { const n = cv(x); return `<div class="bar" title="${fd(x.day, {weekday: 'long', day: 'numeric', month: 'short'})}: ${n} of ${x.timetabled} cancelled${ra(x) ? `, ${ra(x)} removed in advance` : ''}">${n ? `<b>${n}</b><i style="height:${Math.round(n / max * 100)}%"></i>` : '<i class="zero"></i>'}</div>`; }).join('')}</div>

@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-01T08:24",
- "checked": "2027-01-01T08:24",
+ "updated": "2027-01-01T17:24",
+ "checked": "2027-01-01T17:24",
  "last_added": "2027-01-01",
- "strip": "Circle Health Group, TUI Airways, Zen Internet, EMP",
+ "strip": "Accor, Circle Health Group, TUI Airways, Zen Internet",
  "sections": [
   [
    "shops",
@@ -376,6 +376,21 @@
    "affected": "Some customers' names, addresses, phone numbers and dates of birth may have been accessed.",
    "not_affected": "Tesco said payment details and passwords were not taken.",
    "do": "Watch for scam calls and texts that use your name, address or date of birth.",
+   "link_text": "",
+   "link": "",
+   "password": ""
+  },
+  {
+   "name": "Accor",
+   "section": "travel",
+   "date": "Breach on 28 and 29 December",
+   "what": [
+    "The hotel group behind ibis, Novotel, Mercure and other brands has emailed some ALL loyalty members to say its cybersecurity teams detected on 29 December that unauthorised access to a limited number of hotel reservations had occurred between 28 and 29 December.",
+    "Accor says it contained the incident, disabled the service used by the third party, strengthened its safeguards and has told the relevant data protection authority."
+   ],
+   "affected": "Where it was part of your reservation: name, email address, postal address and phone number; reservation references, customer identifiers, ALL membership number and status; hotel, dates of stay, room type and reservation details; amounts, transaction information, card type and masked card number; IP address and transaction identifiers.",
+   "not_affected": "Accor says no passwords were included, and any card numbers affected are masked.",
+   "do": "Be particularly wary of messages or calls asking you to pay an outstanding balance, confirm payment details or make an urgent payment to keep a booking, even if they mention the right hotel or dates. Do not click links or open attachments in suspicious messages, and never give your payment details, password or verification code. Check any unusual request with your hotel using the contact details on its official website, and check bookings on Accor's website or the ALL app. Contact your bank immediately if you have paid or given payment details to a suspicious person. Accor says you may also change your ALL password as an extra precaution. Questions can go to data.privacy@accor.com.",
    "link_text": "",
    "link": "",
    "password": ""

@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-31T08:24",
- "checked": "2026-12-31T08:24",
- "last_added": "2026-12-31",
- "strip": "TUI Airways, Zen Internet, EMP, Vodafone, Gradcracker",
+ "updated": "2027-01-01T08:24",
+ "checked": "2027-01-01T08:24",
+ "last_added": "2027-01-01",
+ "strip": "Circle Health Group, TUI Airways, Zen Internet, EMP",
  "sections": [
   [
    "shops",
@@ -385,9 +385,10 @@
    "section": "travel",
    "date": "Made public 30 December",
    "what": [
-    "TUI Airways has emailed customers to say that between 6 and 11 December 2026 an unauthorised third party gained access to its flight reservation system through an outside supplier used to manage flight bookings, and obtained booking and passenger information."
+    "TUI Airways has emailed customers to say that between 6 and 11 December 2026 an unauthorised third party gained access to its flight reservation system through an outside supplier used to manage flight bookings, and obtained booking and passenger information.",
+    "TUI says it immediately secured the system, launched an investigation with independent cybersecurity specialists and told the relevant data protection authorities. It says its priority has been to identify and directly inform affected customers."
    ],
-   "affected": "Booking and passenger information.",
+   "affected": "Booking and passenger information. A TUI spokesperson said the data involved may include contact details, booking information and, in some cases, limited payment or travel document details.",
    "not_affected": "",
    "do": "Check your card and bank statements for payments you do not recognise, and tell your bank straight away if you notice any unusual transactions.",
    "link_text": "",
@@ -575,6 +576,21 @@
    "do": "You do not need to call unless a payment is missing. The DWP says it never asks for personal or financial information by text or email.",
    "link_text": "GOV.UK: DWP services update",
    "link": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+   "password": ""
+  },
+  {
+   "name": "Circle Health Group",
+   "section": "offline",
+   "date": "Made public 31 December",
+   "what": [
+    "The private hospital group, which also treats NHS patients, says it has been the subject of a cyber incident. Its systems first identified a threat on 26 December and it shut down some IT services to protect patients and partner organisations. It says its hospitals remain open and it is working to safely restore systems as soon as possible.",
+    "Circle says it has not detected any further suspicious activity since the initial incident and is in contact with the appropriate UK regulators, including the ICO."
+   ],
+   "affected": "Circle says it is doing everything it can to understand whether patients will be affected.",
+   "not_affected": "",
+   "do": "Circle asks patients to keep attending their appointments at its hospitals as planned, unless it contacts them directly.",
+   "link_text": "",
+   "link": "",
    "password": ""
   },
   {

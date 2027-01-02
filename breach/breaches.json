@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01T17:24",
- "checked": "2027-01-01T17:24",
+ "updated": "2027-01-02T08:40",
+ "checked": "2027-01-02T08:40",
  "last_added": "2027-01-01",
  "strip": "Accor, Circle Health Group, TUI Airways, Zen Internet",
  "sections": [
@@ -603,9 +603,9 @@
    ],
    "affected": "Circle says it is doing everything it can to understand whether patients will be affected.",
    "not_affected": "",
-   "do": "Circle asks patients to keep attending their appointments at its hospitals as planned, unless it contacts them directly.",
-   "link_text": "",
-   "link": "",
+   "do": "Circle asks patients with an appointment in the next three days to keep attending its hospitals as planned, unless it contacts them directly. It says it will contact patients or relatives, where necessary, about longer term, ongoing and planned care.",
+   "link_text": "Circle Health Group notice",
+   "link": "https://www.circlehealthgroup.co.uk/",
    "password": ""
   },
   {
